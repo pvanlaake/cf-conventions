@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Untitled :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<div class="sect1">
+<h2 id="parametric-v-coord"><a class="anchor" href="#parametric-v-coord"></a>Appendix D: Parametric Vertical Coordinates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The definitions given here allow an application to compute dimensional coordinate values from the parametric vertical coordinate values (usually dimensionless) and associated variables.
+The formulas are expressed for a gridpoint <code>(n,k,j,i)</code> where <code>i</code> and <code>j</code> are the horizontal indices, <code>k</code> is the vertical index and <code>n</code> is the time index.
+A coordinate variable is associated with its definition by the value of the <code>standard_name</code> attribute.
+The terms in the definition are associated with file variables by the <code>formula_terms</code> attribute.
+The <code>formula_terms</code> attribute takes a string value, the string being comprised of blank-separated elements of the form "<code>term: variable</code>", where <code>term</code> is a case-insensitive keyword that represents one of the terms in the definition, and <code>variable</code> is the name of the variable in a netCDF file that contains the values for that term.
+The order of elements is not significant.</p>
+</div>
+<div class="paragraph">
+<p>The gridpoint indices are not formally part of the definitions, but are included to illustrate the indices that <em>might</em> be present in the file variables.
+For example, a vertical coordinate whose definition contains a time index is not necessarily time dependent in all netCDF files.
+Also, the definitions are given in general forms that may be simplified by omitting certain terms.
+A term that is omitted from the <strong><code>formula_terms</code></strong> attribute should be assumed to be zero.</p>
+</div>
+<div class="paragraph">
+<p>The variables containing the terms may optionally have <code>standard_name</code> attributes, with values as indicated in this Appendix.
+The <code>standard_name</code> of the dimensional coordinate values which are computed by the formula may optionally be specified by the <code>computed_standard_name</code> attribute of the vertical coordinate variable, as indicated in this Appendix.
+A <code>computed_standard_name</code> is uniquely implied by the formula in some cases, while in others it depends on the <code>standard_name</code> of one or more of the terms, with which it must be consistent.</p>
+</div>
+<div class="sect2">
+<h3 id="atmosphere-natural-log-pressure-coordinate"><a class="anchor" href="#atmosphere-natural-log-pressure-coordinate"></a>Atmosphere natural log pressure coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "atmosphere_ln_pressure_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>p(k) = p0 * exp(-lev(k))</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <strong><code>p(k)</code></strong> is the pressure at gridpoint <strong><code>(k)</code></strong>, <strong><code>p0</code></strong> is a reference pressure, <strong><code>lev(k)</code></strong> is the dimensionless coordinate at vertical gridpoint <strong><code>(k)</code></strong>.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <strong><code>formula_terms</code></strong> attribute is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "p0: var1 lev: var2"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The standard_name of <code>p0</code> is <code>reference_air_pressure_for_atmosphere_vertical_coordinate</code>.
+The <code>computed_standard_name</code> is <code>air_pressure</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_atmosphere_sigma_coordinate"><a class="anchor" href="#_atmosphere_sigma_coordinate"></a>Atmosphere sigma coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "atmosphere_sigma_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>p(n,k,j,i) = ptop + sigma(k)*(ps(n,j,i)-ptop)</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <strong><code>p(n,k,j,i)</code></strong> is the pressure at gridpoint <strong><code>(n,k,j,i)</code></strong>, <strong><code>ptop</code></strong> is the pressure at the top of the model, <strong><code>sigma(k)</code></strong> is the dimensionless coordinate at vertical gridpoint <strong><code>(k)</code></strong>, and <strong><code>ps(n,j,i)</code></strong> is the surface pressure at horizontal gridpoint <strong><code>(j,i)</code></strong>and time <strong><code>(n)</code></strong>.</p>
+</div>
+<div class="paragraph">
+<p>The format for the formula_terms attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "sigma: var1 ps: var2 ptop: var3"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The standard_name of <code>ptop</code> is <code>air_pressure_at_top_of_atmosphere_model</code>, and of <code>ps</code> is <code>surface_air_pressure</code>.
+The <code>computed_standard_name</code> is <code>air_pressure</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_atmosphere_hybrid_sigma_pressure_coordinate"><a class="anchor" href="#_atmosphere_hybrid_sigma_pressure_coordinate"></a>Atmosphere hybrid sigma pressure coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "atmosphere_hybrid_sigma_pressure_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>p(n,k,j,i) = a(k)*p0 + b(k)*ps(n,j,i)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>p(n,k,j,i) = ap(k) + b(k)*ps(n,j,i)</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <strong><code>p(n,k,j,i)</code></strong> is the pressure at gridpoint <strong><code>(n,k,j,i)</code></strong>, <strong><code>a(k)</code></strong> or <strong><code>ap(k)</code></strong> and <strong><code>b(k)</code></strong> are components of the hybrid coordinate at level <strong><code>k</code></strong>, <strong><code>p0</code></strong> is a reference pressure, and <strong><code>ps(n,j,i)</code></strong> is the surface pressure at horizontal gridpoint <strong><code>(j,i)</code></strong> and time <strong><code>(n)</code></strong>.
+The choice of whether <strong><code>a(k)</code></strong> or <strong><code>ap(k)</code></strong> is used depends on model formulation; the former is a dimensionless fraction, the latter a pressure value.
+In both formulations, <strong><code>b(k)</code></strong> is a dimensionless fraction.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <code>formula_terms</code> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "a: var1 b: var2 ps: var3 p0: var4"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <strong><code>a</code></strong> is replaced by <strong><code>ap</code></strong> if appropriate.</p>
+</div>
+<div class="paragraph">
+<p>The hybrid sigma-pressure coordinate for level <strong><code>k</code></strong> is defined as <strong><code>a(k)+b(k)</code></strong> or <strong><code>ap(k)/p0+b(k)</code></strong>, as appropriate.</p>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code> of <code>p0</code> is <code>reference_air_pressure_for_atmosphere_vertical_coordinate</code>, and of <code>ps</code> is <code>surface_air_pressure</code>.
+The <code>computed_standard_name</code> is <code>air_pressure</code>.
+No <code>standard_name</code> has been defined for <code>a</code>, <code>b</code> or <code>ap</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_atmosphere_hybrid_sigma_log_pressure_coordinate"><a class="anchor" href="#_atmosphere_hybrid_sigma_log_pressure_coordinate"></a>Atmosphere hybrid sigma log-pressure coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "atmosphere_hybrid_sigma_ln_pressure_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>eta(k) = p(n,k,j,i)/p0 * ( ps(n,j,i)/p0 )**(-b(k))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>equivalent to</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>ln( p(n,k,j,i)/p0 ) = ln( eta(k) ) + b(k)*ln( ps(n,j,i)/p0 )
+p(n,k,j,i) = p0 * eta(k) * ( ps(n,j,i)/p0 )**b(k)</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <code>p(n,k,j,i)</code> is the pressure at gridpoint <code>(n,k,j,i)</code>, <code>p0</code> is a reference pressure, and <code>ps(n,j,i)</code> is the surface pressure at horizontal gridpoint <code>(j,i)</code> and time <code>(n)</code>.
+<code>eta(k)</code> is the hybrid level coordinate value at level <code>k</code>.
+<code>eta(k)</code> is dimensionless and takes values in the range [0,1].
+<code>b(k)</code> is dimensionless and is a function of <code>eta(k)</code> and two dimensionless parameters <code>rmin</code> and <code>rmax</code> according to:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>lambda(k) = ( zeta(k) - zeta_U ) / ( zeta_S - zeta_U )
+r(k) = rmax - (rmax - rmin)*lambda(k)
+b(k) = lambda(k)**r(k)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code>zeta_S = ln(p0)</code>, <code>zeta(k) = zeta_S + ln(eta(k))</code> and <code>zeta_U = min(zeta(k))</code>. <code>rmin</code> and <code>rmax</code> can be adjusted to control the rectification of levels over high terrain as described by Girard et al. 2014 (<a href="https://doi.org/10.1175/MWR-D-13-00255.1" class="bare">https://doi.org/10.1175/MWR-D-13-00255.1</a>).</p>
+</div>
+<div class="paragraph">
+<p>The format for the formula_terms attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "eta: var1 b: var2 ps: var3 p0: var4"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code> of <code>eta</code> is <code>atmosphere_hybrid_sigma_ln_pressure_coordinate</code>.
+The <code>standard_name</code> of <code>p0</code> is <code>reference_air_pressure_for_atmosphere_vertical_coordinate</code>, and of <code>ps</code> is <code>surface_air_pressure</code>.
+The air pressure <code>p</code> is the computed vertical coordinate.
+To indicate the <code>standard_name</code> of this quantity, the coordinate variable may be given the attribute <code>computed_standard_name="air_pressure"</code>.
+No <code>standard_name</code> has been defined for <code>b</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="atmosphere-hybrid-height-coordinate"><a class="anchor" href="#atmosphere-hybrid-height-coordinate"></a>Atmosphere hybrid height coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "atmosphere_hybrid_height_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>z(n,k,j,i) = a(k) + b(k)*orog(n,j,i)</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <code>z(n,k,j,i)</code> is the height above the datum (e.g. the geoid, which is approximately mean sea level) at gridpoint <code>(k,j,i)</code> and <code>time (n)</code>, <code>orog(n,j,i)</code> is the height of the surface above the datum at <code>(j,i)</code> and <code>time (n)</code>, and <code>a(k)</code> and <code>b(k)</code> are the coordinates which define hybrid height level <code>k</code>.
+<code>a(k)</code> has the dimensions of height and <code>b(i)</code> is dimensionless.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <code>formula_terms</code> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "a: var1 b: var2 orog: var3"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code> of <code>orog</code> may be <code>surface_altitude</code> (i.e. above the geoid) or <code>surface_height_above_geopotential_datum</code>.
+The <code>computed_standard_name</code> is <code>altitude</code> or <code>height_above_geopotential_datum</code> in these cases respectively.
+No <code>standard_name</code> has been defined for <code>b</code>.
+There is no dimensionless coordinate because <code>a</code>, which has the <code>standard_name</code> of <code>atmosphere_hybrid_height_coordinate</code>, is the best choice for a level-dependent but geographically constant coordinate.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_atmosphere_smooth_level_vertical_sleve_coordinate"><a class="anchor" href="#_atmosphere_smooth_level_vertical_sleve_coordinate"></a>Atmosphere smooth level vertical (SLEVE) coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "atmosphere_sleve_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>z(n,k,j,i) = a(k)*ztop + b1(k)*zsurf1(n,j,i) + b2(k)*zsurf2(n,j,i)</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <code>z(n,k,j,i)</code> is the height above the datum (e.g. the geoid, which is approximately mean sea level) at gridpoint <code>(k,j,i)</code> and time <code>(n)</code>, <code>ztop</code> is the height of the top of the model above the datum, and <code>a(k)</code>, <code>b1(k)</code>, and <code>b2(k)</code> are the dimensionless coordinates which define hybrid level <code>k</code>.
+<code>zsurf1(n,j,i)</code> and <code>zsurf2(n,j,i)</code> are respectively the large-scale and small-scale components of the topography, and <code>a</code>, <code>b1</code> and <code>b2</code> are all functions of the dimensionless SLEVE coordinate.
+See Shaer et al <a href="#SCH02">[SCH02]</a> for details.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <code>formula_terms</code> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "a: var1 b1: var2 b2: var3 ztop: var4 zsurf1: var5
+                zsurf2: var6"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code> of <code>ztop</code> may be <code>altitude_at_top_of_atmosphere_model</code> (i.e. above the geoid) or <code>height_above_geopotential_datum_at_top_of_atmosphere_model</code>.</p>
+</div>
+<div class="paragraph">
+<p>The <code>computed_standard_name</code> is <code>altitude</code> or <code>height_above_geopotential_datum</code> in these cases respectively.
+No <code>standard_name</code> has been defined for <code>b1</code>, <code>zsurf1</code>, <code>b2</code> or <code>zsurf2</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ocean_sigma_coordinate"><a class="anchor" href="#_ocean_sigma_coordinate"></a>Ocean sigma coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "ocean_sigma_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>z(n,k,j,i) = eta(n,j,i) + sigma(k)*(depth(j,i)+eta(n,j,i))</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <code>z(n,k,j,i)</code> is height (positive upwards) relative to the datum (e.g. mean sea level) at gridpoint <code>(n,k,j,i)</code>, <code>eta(n,j,i)</code> is the height of the sea surface (positive upwards) relative to the datum at gridpoint <code>(n,j,i)</code>, <code>sigma(k)</code> is the dimensionless coordinate at vertical gridpoint <code>(k)</code>, and <code>depth(j,i)</code> is the distance (a positive value) from the datum to the sea floor at horizontal gridpoint <code>(j,i)</code>.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <strong><code>formula_terms</code></strong> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "sigma: var1 eta: var2 depth: var3"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code>s for <code>eta</code> and <code>depth</code> and the <code>computed_standard_name</code> must be one of the consistent sets shown in <a href="#table-computed-standard-names">Table D.1</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ocean_s_coordinate"><a class="anchor" href="#_ocean_s_coordinate"></a>Ocean s-coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "ocean_s_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>z(n,k,j,i) = eta(n,j,i)*(1+s(k)) + depth_c*s(k) +
+             (depth(j,i)-depth_c)*C(k)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>C(k) = (1-b)*sinh(a*s(k))/sinh(a) +
+       b*[tanh(a*(s(k)+0.5))/(2*tanh(0.5*a)) - 0.5]</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <code>z(n,k,j,i)</code> is height (positive upwards) relative to the datum (e.g. mean sea level) at gridpoint <code>(n,k,j,i)</code>, <code>eta(n,j,i)</code> is the height of the sea surface (positive upwards) relative to the datum at gridpoint <code>(n,j,i)</code>, <code>s(k)</code> is the dimensionless coordinate at vertical gridpoint <code>(k)</code>, and <code>depth(j,i)</code> is the distance (a positive value) from the datum to the sea floor at horizontal gridpoint <code>(j,i)</code>.
+The constants <code>a</code>, <code>b</code>, and <code>depth_c</code> control the stretching.
+The constants <code>a</code> and <code>b</code> are dimensionless, and <code>depth_c</code> must have units of length.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <strong><code>formula_terms</code></strong> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "s: var1 eta: var2 depth: var3 a: var4 b: var5 depth_c: var6"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code>s for <code>eta</code> and <code>depth</code> and the <code>computed_standard_name</code> must be one of the consistent sets shown in <a href="#table-computed-standard-names">Table D.1</a>.
+No <code>standard_name</code> has been defined for <code>a</code>, <code>b</code> or <code>depth_c</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ocean_s_coordinate_generic_form_1"><a class="anchor" href="#_ocean_s_coordinate_generic_form_1"></a>Ocean s-coordinate, generic form 1</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "ocean_s_coordinate_g1"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>    z(n,k,j,i) = S(k,j,i) + eta(n,j,i) * (1 + S(k,j,i) / depth(j,i))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>  S(k,j,i) = depth_c * s(k) + (depth(j,i) - depth_c) * C(k)</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <strong><code>z(n,k,j,i)</code></strong> is height, positive upwards, relative to ocean datum (e.g. mean sea level) at gridpoint <strong><code>(n,k,j,i)</code></strong>, <strong><code>eta(n,j,i)</code></strong> is the height of the ocean surface, positive upwards, relative to ocean datum at gridpoint <strong><code>(n,j,i)</code></strong>, <strong><code>s(k)</code></strong> is the dimensionless coordinate at vertical gridpoint <strong><code>(k)</code></strong> with a range of <strong><code>-1 &lt;= s(k) &lt;= 0</code></strong>, <strong><code>s(0)</code></strong> corresponds to <strong><code>eta(n,j,i)</code></strong> whereas <strong><code>s(-1)</code></strong> corresponds to <strong><code>depth(j,i)</code></strong>; <strong><code>C(k)</code></strong> is the dimensionless vertical coordinate stretching function at gridpoint <strong><code>(k)</code></strong> with a range of <strong><code>-1 &lt;= C(k) &lt;= 0</code></strong>, <strong><code>C(0)</code></strong> corresponds to <strong><code>eta(n,j,i)</code></strong> whereas <strong><code>C(-1)</code></strong> corresponds to <strong><code>depth(j,i)</code></strong>; the constant <strong><code>depth_c</code></strong>, (positive value), is a critical depth controlling the stretching and <strong><code>depth(j,i)</code></strong> is the distance from ocean datum to sea floor (positive value) at horizontal gridpoint <strong><code>(j,i)</code></strong>.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <strong><code>formula_terms</code></strong> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "s: var1 C: var2 eta: var3 depth: var4 depth_c: var5"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code>s for <code>eta</code> and <code>depth</code> and the <code>computed_standard_name</code> must be one of the consistent sets shown in <a href="#table-computed-standard-names">Table D.1</a>.
+No <code>standard_name</code> has been defined for <code>C</code> or <code>depth_c</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ocean_s_coordinate_generic_form_2"><a class="anchor" href="#_ocean_s_coordinate_generic_form_2"></a>Ocean s-coordinate, generic form 2</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "ocean_s_coordinate_g2"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>    z(n,k,j,i) = eta(n,j,i) + (eta(n,j,i) + depth(j,i)) * S(k,j,i)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>  S(k,j,i) = (depth_c * s(k) + depth(j,i) * C(k)) / (depth_c + depth(j,i))</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <strong><code>z(n,k,j,i)</code></strong> is height, positive upwards, relative to ocean datum (e.g. mean sea level) at gridpoint <strong><code>(n,k,j,i)</code></strong>, <strong><code>eta(n,j,i)</code></strong> is the height of the ocean surface, positive upwards, relative to ocean datum at gridpoint <strong><code>(n,j,i)</code></strong>, <strong><code>s(k)</code></strong> is the dimensionless coordinate at vertical gridpoint <strong><code>(k)</code></strong> with a range of <strong><code>-1 &lt;= s(k) &lt;= 0</code></strong>, <strong><code>S(0)</code></strong> corresponds to <strong><code>eta(n,j,i)</code></strong> whereas <strong><code>s(-1)</code></strong> corresponds to <strong><code>depth(j,i)</code></strong>; <strong><code>C(k)</code></strong> is the dimensionless vertical coordinate stretching function at gridpoint <strong><code>(k)</code></strong> with a range of <strong><code>-1 &lt;= C(k) &lt;= 0</code></strong>, <strong><code>C(0)</code></strong> corresponds to <strong><code>eta(n,j,i)</code></strong> whereas <strong><code>C(-1)</code></strong> corresponds to <strong><code>depth(j,i)</code></strong>; the constant <strong><code>depth_c</code></strong>, (positive value), is a critical depth controlling the stretching and <strong><code>depth(j,i)</code></strong> is the distance from ocean datum to sea floor (positive value) at horizontal gridpoint <strong><code>(j,i)</code></strong>.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <strong><code>formula_terms</code></strong> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "s: var1 C: var2 eta: var3 depth: var4 depth_c: var5"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code>s for <code>eta</code> and <code>depth</code> and the <code>computed_standard_name</code> must be one of the consistent sets shown in <a href="#table-computed-standard-names">Table D.1</a>.
+No <code>standard_name</code> has been defined for <code>C</code> or <code>depth_c</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ocean_sigma_over_z_coordinate"><a class="anchor" href="#_ocean_sigma_over_z_coordinate"></a>Ocean sigma over z coordinate</h3>
+<div class="paragraph">
+<p><strong>The description of this type of parametric vertical coordinate is defective in version 1.8 and earlier versions of these conventions, in that it does not state what values the vertical coordinate variable should contain.
+Therefore, in accordance with the rules, all versions of the conventions before 1.9 are deprecated for datasets that use the "ocean sigma over z" coordinate.</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "ocean_sigma_z_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="paragraph">
+<p>for levels k where sigma(k) has a defined value and zlev(k) is not defined:</p>
+</div>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>  z(n,k,j,i) = eta(n,j,i) + sigma(k)*(min(depth_c,depth(j,i))+eta(n,j,i))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>for levels k where zlev(k) has a defined value and sigma(k) is not defined:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>  z(n,k,j,i) = zlev(k)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code>z(n,k,j,i)</code> is height, positive upwards, relative to ocean datum (e.g. mean sea level) at gridpoint <code>(n,k,j,i)</code>, <code>eta(n,j,i)</code> is the height of the ocean surface, positive upwards, relative to ocean datum at gridpoint <code>(n,j,i)</code>, and <code>depth(j,i)</code> is the distance from ocean datum to sea floor (positive value) at horizontal gridpoint <code>(j,i)</code>.</p>
+</div>
+<div class="paragraph">
+<p>The parameter <code>sigma(k)</code> is defined only for the <code>nsigma</code> layers nearest the ocean surface, while <code>zlev(k)</code> is defined for the <code>nlayer - nsigma</code> deeper layers, where <code>0 &lt;= nsigma &lt;= nlayer</code> and <code>nlayer</code> is the size of the dimension of the vertical coordinate variable.
+Both <code>sigma</code> and <code>zlev</code> must have this dimension.
+For any <code>k</code>, whichever of <code>sigma(k)</code> or <code>zlev(k)</code> is undefined must contain missing data, while the other must not.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <code>formula_terms</code> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "sigma: var1 eta: var2 depth: var3 depth_c: var4 nsigma: var5
+                zlev: var6"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code>s for <code>eta</code>, <code>depth</code>, <code>zlev</code> and the <code>computed_standard_name</code> must be one of the consistent sets shown in <a href="#table-computed-standard-names">Table D.1</a>.
+The <code>standard_name</code> for <code>sigma</code> is <code>ocean_sigma_coordinate</code>.
+No <code>standard_name</code> has been defined for <code>depth_c</code> or <code>nsigma</code>.
+The <code>nsigma</code> parameter is deprecated and optional in <code>formula_terms</code>; if supplied, it must equal the number of elements of <code>zlev</code> which contain missing data.</p>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code> for the vertical coordinate variable is <code>ocean_sigma_z_coordinate</code>.
+This variable should contain <code>sigma(k)*depth_c</code> for the layers where <code>sigma</code> is defined and <code>zlev(k)</code> for the other layers, with units of length.
+The layers must be arranged so that the vertical coordinate variable contains a strictly monotonic set of indicative values for the heights of the levels relative to the datum, either increasing or decreasing, and the direction must be indicated by the <code>positive</code> attribute, in the usual way for a vertical coordinate variable.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_ocean_double_sigma_coordinate"><a class="anchor" href="#_ocean_double_sigma_coordinate"></a>Ocean double sigma coordinate</h3>
+<div class="listingblock">
+<div class="content">
+<pre>standard_name = "ocean_double_sigma_coordinate"</pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Definition</dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>for k &lt;= k_c:
+
+  z(k,j,i)= sigma(k)*f(j,i)
+
+for k &gt; k_c:
+
+  z(k,j,i)= f(j,i) + (sigma(k)-1)*(depth(j,i)-f(j,i))
+
+f(j,i)= 0.5*(z1+ z2) + 0.5*(z1-z2)* tanh(2*a/(z1-z2)*(depth(j,i)-href))</pre>
+</div>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>where <code>z(k,j,i)</code> is height (positive upwards) relative to the datum (e.g. mean sea level) at gridpoint <code>(k,j,i)</code>, <code>sigma(k)</code> is the dimensionless coordinate at vertical gridpoint <code>(k)</code> for <code>k &lt;= k_c</code>, and <code>depth(j,i)</code> is the distance (a positive value) from the datum to sea floor at horizontal gridpoint <code>(j,i)</code>.
+<code>z1</code>, <code>z2</code>, <code>a</code>, and <code>href</code> are constants with units of length.</p>
+</div>
+<div class="paragraph">
+<p>The format for the <strong><code>formula_terms</code></strong> attribute is</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>formula_terms = "sigma: var1 depth: var2 z1: var3 z2: var4 a: var5 href: var6
+                k_c: var7"</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>standard_name</code> for <code>depth</code> and the <code>computed_standard_name</code> must be one of the consistent sets shown in <a href="#table-computed-standard-names">Table D.1</a>.
+No <code>standard_name</code> has been defined for <code>z1</code>, <code>z2</code>, <code>a</code>, <code>href</code> or <code>k_c</code>.</p>
+</div>
+<table id="table-computed-standard-names" class="tableblock frame-all grid-all stretch">
+<caption class="title">Table D.1. Consistent sets of values for the standard_names of formula terms and the computed_standard_name</caption>
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 33.3333%;">
+<col style="width: 22.2222%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">option</th>
+<th class="tableblock halign-left valign-top">standard_name of computed  dimensional coordinate</th>
+<th class="tableblock halign-left valign-top">formula term name</th>
+<th class="tableblock halign-left valign-top">standard_name of formula term</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">1</p></td>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">altitude</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">zlev</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">altitude</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">eta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_surface_height_above_geoid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">depth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_floor_depth_below_geoid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">2</p></td>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">height_above_geopotential_ datum</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">zlev</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">height_above_geopotential_datum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">eta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_surface_height_above_ geopotential_datum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">depth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_floor_depth_below_ geopotential_datum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">3</p></td>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">height_above_reference_ ellipsoid</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">zlev</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">height_above_reference_ellipsoid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">eta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_surface_height_above_ reference_ellipsoid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">depth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_floor_depth_below_ reference_ellipsoid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">4</p></td>
+<td class="tableblock halign-center valign-middle" rowspan="3"><p class="tableblock">height_above_mean_sea_ level</p></td>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">zlev</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">height_above_mean_sea_level</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">eta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_surface_height_above_mean_ sea_level</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock">depth</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea_floor_depth_below_mean_ sea_level</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

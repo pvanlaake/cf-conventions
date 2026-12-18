@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Untitled :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<div class="sect1">
+<h2 id="attribute-appendix"><a class="anchor" href="#attribute-appendix"></a>Appendix A: Attributes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>All CF attributes are listed here except for those that are used to describe grid mappings and mesh topologies.
+See <a href="#appendix-grid-mappings">[appendix-grid-mappings]</a> for the grid mapping attributes, and <a href="#appendix-mesh-topology-attributes">[appendix-mesh-topology-attributes]</a> for mesh topology attributes.</p>
+</div>
+<div class="paragraph">
+<p>The "Type" values are <strong>S</strong> for string, <strong>N</strong> for numeric, and <strong>D</strong> for the type of the data variable.
+Each attribute may be used in any of the ways shown in its "Use" entry.
+<strong>G</strong> indicates it can appear as a global attribute, and <strong>Gr</strong> as a group attribute.</p>
+</div>
+<div class="paragraph">
+<p>For variable attributes, the possible values of "Use" are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>C</strong> for variables containing coordinate data,</p>
+</li>
+<li>
+<p><strong>D</strong> for data variables,</p>
+</li>
+<li>
+<p><strong>M</strong> for geometry container variables,</p>
+</li>
+<li>
+<p><strong>Q</strong> for quantization container variables,</p>
+</li>
+<li>
+<p><strong>Do</strong> for domain variables,</p>
+</li>
+<li>
+<p><strong>BI</strong> and <strong>BO</strong> for boundary variables (see <a href="#cell-boundaries">[cell-boundaries]</a> for the distinction between <strong>BI</strong> and <strong>BO</strong>),</p>
+</li>
+<li>
+<p><strong>A</strong> for aggregation variables (see <a href="#aggregation-variables">[aggregation-variables]</a>),</p>
+</li>
+<li>
+<p><strong>-</strong> for variables with some other purpose.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>CF does not prohibit any of these attributes from being attached to variables of different kinds from those listed as their "Use" in this table, but their meanings are not defined by CF if they are used in these other ways.
+"Links" indicates the location of the attribute"s original definition (first link) and sections where the attribute is discussed in this document (additional links as necessary).</p>
+</div>
+<table id="table-attributes" class="tableblock frame-all grid-all stretch">
+<caption class="title">Table A.1. Attributes</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 26.6666%;">
+<col style="width: 40.0002%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Attribute</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Use</th>
+<th class="tableblock halign-left valign-top">Links</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>actual_range</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#missing-data">[missing-data]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The smallest and the largest valid non-missing values occurring in the variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>add_offset</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a>, and <a href="#packed-data">[packed-data]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If present for a variable, this number is to be added to the data after it is read by an application.
+If both <strong><code>scale_factor</code></strong> and <strong><code>add_offset</code></strong> attributes are present, the data are first scaled before the offset is added.
+In cases where there is a strong constraint on dataset size, it is allowed to pack the coordinate variables (using add_offset and/or scale_factor), but this is not recommended in general.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>aggregated_data</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#aggregation-variables">[aggregation-variables]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Records the instructions that define how to create the aggregated data of an aggregation variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>aggregated_dimensions</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#aggregation-variables">[aggregation-variables]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies the dimensions of the aggregated data of an aggregation variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>algorithm</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Q</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#quantization-variables">[quantization-variables]</a>, and <a href="#quantization-algorithms-description">[quantization-algorithms-description]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the quantization algorithm employed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>ancillary_variables</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#ancillary-data">[ancillary-data]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a variable that contains closely associated data, e.g., the measurement uncertainties of instrument data.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>axis</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#coordinate-types">[coordinate-types]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies latitude, longitude, vertical, or time axes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>bounds</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#cell-boundaries">[cell-boundaries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a boundary variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>calendar</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#calendar">[calendar]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Calendar used for encoding time axes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>cell_measures</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#cell-measures">[cell-measures]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies variables that contain cell areas or volumes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>cell_methods</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#cell-methods">[cell-methods]</a>, <a href="#climatological-statistics">[climatological-statistics]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Records the method used to derive data that represents cell values.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>cf_role</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#coordinates-metadata">[coordinates-metadata]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies the roles of variables that identify features in discrete sampling geometries.
+Identifies the roles of mesh topology and location index set variables (see <a href="#appendix-mesh-topology-attributes">[appendix-mesh-topology-attributes]</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>climatology</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#climatological-statistics">[climatological-statistics]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a climatology boundary variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>comment</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G, C, D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#description-of-file-contents">[description-of-file-contents]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Miscellaneous information about the data or methods used to produce it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>compress</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#reduced-horizontal-grid">[reduced-horizontal-grid]</a>, <a href="#compression-by-gathering">[compression-by-gathering]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies other dimension(s) to which the values in this variable are indices, used for compression by gathering.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>computed_standard_name</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#parametric-vertical-coordinate">[parametric-vertical-coordinate]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicates the standard name, from the standard name table, of the computed vertical coordinate values, computed according to the formula in the definition.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>Conventions</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the conventions followed by the dataset.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>coordinate_interpolation</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling">[compression-by-coordinate-subsampling]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicates that coordinates have been compressed by sampling and identifies the tie point coordinate variables and their associated interpolation variables.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>coordinates</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D, M, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#coordinate-system">[coordinate-system]</a>, <a href="#labels">[labels]</a>, <a href="#alternative-coordinates">[alternative-coordinates]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies auxiliary coordinate variables, label variables, and alternate coordinate variables.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>dimensions</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#domain-variables">[domain-variables]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies the dimensions that define a domain variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>external_variables</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#external-variables">[external-variables]</a>, <a href="#cell-measures">[cell-measures]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies variables which are named by <strong><code>cell_measures</code></strong> attributes in the file but which are not present in the file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>_FillValue</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a>, and <a href="#missing-data">[missing-data]</a>, and <a href="#ch9-missing-data">[ch9-missing-data]</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A value used to represent missing or undefined data.
+Allowed for auxiliary coordinate variables but not allowed for coordinate variables.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>featureType</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#featureType">[featureType]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the type of discrete sampling geometry to which the data in the scope of this attribute belongs, and implies that all data variables in the scope of this attribute contain collections of features of that type.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>flag_masks</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#flags">[flags]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Provides a list of bit fields expressing Boolean or enumerated flags.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>flag_meanings</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#flags">[flags]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use in conjunction with <strong><code>flag_values</code></strong>  to provide descriptive words or phrases for each flag value.
+If multi-word phrases are used to describe the flag values, then the words within a phrase should be connected with underscores.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>flag_values</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#flags">[flags]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Provides a list of the flag values.
+Use in conjunction with <strong><code>flag_meanings</code></strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>formula_terms</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#parametric-vertical-coordinate">[parametric-vertical-coordinate]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies variables that correspond to the terms in a formula.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>geometry</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#geometries">[geometries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a variable that defines geometry.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>geometry_type</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#geometries">[geometries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Indicates the type of geometry present.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>grid_mapping</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D, M, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#grid-mappings-and-projections">[grid-mappings-and-projections]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a variable that defines a grid mapping.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>history</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G, Gr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List of the applications that have modified the original data.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>implementation</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Q</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#quantization-variables">[quantization-variables]</a>, and <a href="#quantization-algorithms-description">[quantization-algorithms-description]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name and version of the library or client software that performed the quantization with <strong><code>algorithm</code></strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>instance_dimension</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#representations-features">[representations-features]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An attribute which identifies an index variable and names the instance dimension to which it applies.
+The index variable indicates that the indexed ragged array representation is being used for a collection of features.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>institution</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G, D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#description-of-file-contents">[description-of-file-contents]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the original data was produced.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>interior_ring</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#geometries">[geometries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a variable that indicates if polygon parts are interior rings (i.e., holes) or not.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>leap_month</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#calendar">[calendar]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies which month is lengthened by a day in leap years for a user defined calendar.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>leap_year</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#calendar">[calendar]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Provides an example of a leap year for a user defined calendar.
+It is assumed that all years that differ from this year by a multiple of four are also leap years.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>location</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#mesh-topology-variables">[mesh-topology-variables]</a>, and <a href="#appendix-mesh-topology-attributes">[appendix-mesh-topology-attributes]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the location type within the mesh topology at which the variable is defined.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>location_index_set</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#mesh-topology-variables">[mesh-topology-variables]</a>, and <a href="#appendix-mesh-topology-attributes">[appendix-mesh-topology-attributes]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies a variable that defines the subset of locations of a mesh topology at which the variable is defined.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>long_name</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, Do, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a>, and <a href="#long-name">[long-name]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A descriptive name that indicates a variable&#8217;s content.
+This name is not standardized.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>mesh</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D, Do</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#mesh-topology-variables">[mesh-topology-variables]</a>, and <a href="#appendix-mesh-topology-attributes">[appendix-mesh-topology-attributes]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies a variable that defines a mesh topology.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>missing_value</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#missing-data">[missing-data]</a>, and <a href="#ch9-missing-data">[ch9-missing-data]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A value or values used to represent missing or undefined data.
+Allowed for auxiliary coordinate variables but not allowed for coordinate variables.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>month_lengths</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#calendar">[calendar]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the length of each month in a non-leap year for a user defined calendar.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>node_coordinates</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#geometries">[geometries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies variables that contain geometry node coordinates.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>node_count</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#geometries">[geometries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a variable indicating the count of nodes per geometry.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>nodes</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#geometries">[geometries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a coordinate node variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>part_node_count</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#geometries">[geometries]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a variable providing the count of nodes per geometry part.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>positive</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#COARDS">[COARDS]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direction of increasing vertical coordinate value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>quantization</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#quantization-variables">[quantization-variables]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a variable that defines a quantization algorithm and its provenance.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>quantization_nsb</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#per-variable-quantization-attributes">[per-variable-quantization-attributes]</a>, and <a href="#quantization-algorithms-description">[quantization-algorithms-description]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the number of significant bits retained in the IEEE mantissa of data quantized with the BitRound algorithm.
+Use in conjunction with <strong><code>quantization</code></strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>quantization_nsd</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#per-variable-quantization-attributes">[per-variable-quantization-attributes]</a>, and <a href="#quantization-algorithms-description">[quantization-algorithms-description]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the number of significant base-10 digits retained in the IEEE mantissa of data quantized with base-10 quantization algorithms.
+Use in conjunction with <strong><code>quantization</code></strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>references</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G, D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#description-of-file-contents">[description-of-file-contents]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">References that describe the data or methods used to produce it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>sample_dimension</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#representations-features">[representations-features]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An attribute which identifies a count variable and names the sample dimension to which it applies.
+The count variable indicates that the contiguous ragged array representation is being used for a collection of features.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>scale_factor</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a>, and <a href="#packed-data">[packed-data]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If present for a variable, the data are to be multiplied by this factor after the data are read by an application.
+See also the <strong><code>add_offset</code></strong> attribute.
+In cases where there is a strong constraint on dataset size, it is allowed to pack the coordinate variables (using add_offset and/or scale_factor), but this is not recommended in general.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>select</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#anomalies-norm-metadata">[anomalies-norm-metadata]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identifies a dimension to which the values in this variable are indices, used for selection of climatological time coordinates for norm metadata variables.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>source</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G, D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#description-of-file-contents">[description-of-file-contents]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Method of production of the original data.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>standard_error_multiplier</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#standard-name-modifiers">[standard-name-modifiers]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If a data variable with a standard_name modifier of standard_error has this attribute, it indicates that the values are the stated multiple of one standard error.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>standard_name</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#standard-name">[standard-name]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A standard name that references a description of a variable"s content in the standard name table.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>title</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G, Gr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Short description of the file contents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>units</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a>, and <a href="#units">[units]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Units of a variable&#8217;s content.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>units_metadata</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#units">[units]</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the interpretation of a unit of measure appearing in the <strong><code>units</code></strong> attribute.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>valid_max</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Largest valid value of a variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>valid_min</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smallest valid value of a variable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>valid_range</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C, D, BO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://www.unidata.ucar.edu/software/netcdf/docs/attribute_conventions.html">NUG Appendix A, "Attribute Conventions"</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smallest and largest valid values of a variable.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

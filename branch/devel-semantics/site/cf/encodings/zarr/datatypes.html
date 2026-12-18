@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Data types :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../appendices/index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">CF Metadata Conventions</a></li>
+    <li><a href="../index.html">Part II: Encodings</a></li>
+    <li><a href="index.html">Zarr</a></li>
+    <li><a href="datatypes.html">Data types</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/encodings/zarr/datatypes.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Data types</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph part-link">
+<p><a href="../../semantics/datatypes.html" class="xref page">Conventions</a></p>
+</div>
+<div class="paragraph">
+<p>The data types of the CF conventions are stored in the Zarr data types given in the table below.
+The Zarr data type of a data array is given by the <code>data_type</code> field of the array metadata in its <code>zarr.json</code> file.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Data type</th>
+<th class="tableblock halign-left valign-top">Zarr data type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">logical</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int8</code>, <code>uint8</code>, <code>int16</code>, <code>uint16</code>, <code>int32</code>, <code>uint32</code>, <code>int64</code>, <code>uint64</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">floating point</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>float32</code> (single precision), <code>float64</code> (double precision)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>string</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The data types in the table above are all core data types of the <a href="https://zarr-specs.readthedocs.io/en/latest/v3/core/index.html" target="_blank" rel="noopener">Zarr version 3 specification</a>, except for <code>string</code>.
+The <code>string</code> data type, for variable-length strings encoded according to UTF-8, is a registered extension data type of Zarr version 3.</p>
+</div>
+<div class="paragraph">
+<p>The Zarr core data types <code>float16</code>, <code>complex64</code> and <code>complex128</code> do not correspond to a data type of the CF conventions.
+Half precision floating-point data can be stored without loss of precision in a data array of Zarr data type <code>float32</code>.</p>
+</div>
+<div class="paragraph">
+<p>Attributes of Zarr groups and arrays are stored in JSON.
+JSON numbers do not have a data type, so the data type of a numeric attribute value cannot be derived from the attribute itself.
+Where the data type of an attribute matters, it is given by the Zarr data type of the data array that the attribute applies to.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="packed-data"><a class="anchor" href="#packed-data"></a>Packed data</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Packed data are stored in a data array by including an appropriate codec in the codec pipeline of the data array, such as the <code>numcodecs.fixedscaleoffset</code> codec in the Python language.
+The <code>data_type</code> of the data array is the floating-point Zarr data type of the unpacked data, which is the data type of the data array.
+The configuration of the codec gives the Zarr data type of the unpacked data in its <code>dtype</code> parameter and the integer Zarr data type of the stored packed data in its <code>astype</code> parameter.
+The <code>dtype</code> parameter must be equal to the <code>data_type</code> of the data array.
+For single precision unpacked data, the <code>astype</code> parameter must be one of <code>int8</code>, <code>uint8</code>, <code>int16</code> or <code>uint16</code>.
+For double precision unpacked data, the <code>astype</code> parameter must be one of <code>int8</code>, <code>uint8</code>, <code>int16</code>, <code>uint16</code>, <code>int32</code> or <code>uint32</code>.</p>
+</div>
+<div class="paragraph">
+<p>Note that the parameters of the codec are defined differently from the <strong><code>scale_factor</code></strong> and <strong><code>add_offset</code></strong> attributes used in the netCDF encoding.
+The codec packs a value <em>x</em> as round((<em>x</em> - <code>offset</code>) * <code>scale</code>) and unpacks a stored value <em>p</em> as <em>p</em> / <code>scale</code> + <code>offset</code>.
+The <code>offset</code> parameter is therefore equal to <strong><code>add_offset</code></strong>, and the <code>scale</code> parameter is the reciprocal of <strong><code>scale_factor</code></strong>.
+The precision of the unpacked data is 1 / <code>scale</code>.</p>
+</div>
+<div id="packed-data-ex" class="exampleblock">
+<div class="title">Example X.X. Packed data</div>
+<div class="content">
+<div class="paragraph">
+<p>Surface air pressure in Pa, stored as <code>uint16</code> with a precision of 0.1 Pa and an offset of 50000 Pa.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>{
+  "zarr_format": 3,
+  "node_type": "array",
+  "data_type": "float32",
+  "codecs": [
+    {
+      "name": "numcodecs.fixedscaleoffset",
+      "configuration": {
+        "offset": 50000,
+        "scale": 10,
+        "dtype": "&lt;f4",
+        "astype": "&lt;u2"
+      }
+    },
+    { "name": "bytes", "configuration": { "endian": "little" } },
+    { "name": "zstd", "configuration": { "level": 3 } }
+  ],
+  "attributes": {
+    "CF:standard_name": "surface_air_pressure",
+    "CF:units": "Pa"
+  },
+  ...
+}</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The data type of the unpacked data is the <code>data_type</code> of the data array.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+To be discussed. The <code>numcodecs.fixedscaleoffset</code> codec is not a core codec of Zarr version 3, and its configuration uses NumPy data type strings.
+Also to be resolved: the <code>fill_value</code> of the data array is a value of the unpacked floating-point type, which the codec cannot pack into an integer type if it is <code>NaN</code>.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="packed-data-attributes"><a class="anchor" href="#packed-data-attributes"></a>Packed data in existing datasets</h3>
+<div class="paragraph">
+<p>Software reading CF-encoded Zarr data should be prepared to encounter data arrays that were packed with attributes rather than with a codec.
+Xarray, for instance, applies the netCDF packing rules when it writes a data array to Zarr, including when a netCDF file that contains packed data is saved as Zarr.
+Such a data array has an integer <code>data_type</code> and attributes <strong><code>scale_factor</code></strong> and/or <strong><code>add_offset</code></strong>, and usually a <strong><code>_FillValue</code></strong> attribute with a value in the packed integer type.</p>
+</div>
+<div class="paragraph">
+<p>After the data values of such a data array have been read, they are to be multiplied by the <strong><code>scale_factor</code></strong>, and have <strong><code>add_offset</code></strong> added to them.
+If both attributes are present, the data are scaled before the offset is added.
+Because the data type of the attributes is not recorded, it is suggested that such data should be unpacked to double precision, in order to minimise the risk of loss of precision.</p>
+</div>
+<div class="paragraph">
+<p>Software converting a netCDF dataset with packed data to Zarr should either pack the data with a suitable codec, or store the unpacked data.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="quantization"><a class="anchor" href="#quantization"></a>Quantization</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The conditions under which quantization may be used and the description of the quantization algorithms are given in <a href="../../semantics/datatypes.html#quantization" class="xref page">Part I</a>.</p>
+</div>
+<div class="paragraph">
+<p>The quantization of a data array is described by a <strong><code>CF:quantization</code></strong> attribute of the data array.
+The attribute is a JSON object with the following members:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 77.7778%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Member</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">algorithm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required</strong>.
+The quantization algorithm, one of <strong><code>bitround</code></strong>, <strong><code>bitgroom</code></strong>, <strong><code>digitround</code></strong> or <strong><code>granular_bitround</code></strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">implementation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required</strong>.
+The provenance of the algorithm, including the name of the library or client that performed the quantization, the software version, and any other information required to disambiguate the source of the algorithm employed.
+The text must take the form "<em>software-name</em> version <em>version-string</em> [( <em>optional-information</em> )]".</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nsb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required</strong> when the algorithm is <strong><code>bitround</code></strong>, otherwise not allowed.
+The number of significant bits retained, as an integer with <code>1 &lt;= nsb &lt;= 23</code> for Zarr data type <code>float32</code> and <code>1 &lt;= nsb &lt;= 52</code> for Zarr data type <code>float64</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nsd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Required</strong> when the algorithm is <strong><code>bitgroom</code></strong>, <strong><code>digitround</code></strong> or <strong><code>granular_bitround</code></strong>, otherwise not allowed.
+The number of significant digits retained, as an integer with <code>1 &lt;= nsd &lt;= 7</code> for Zarr data type <code>float32</code> and <code>1 &lt;= nsd &lt;= 15</code> for Zarr data type <code>float64</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The description of the quantization is held by each data array that it applies to.</p>
+</div>
+<div id="quantization-ex" class="exampleblock">
+<div class="title">Example X.X. Quantization by the BitRound algorithm</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>{
+  "zarr_format": 3,
+  "node_type": "array",
+  "data_type": "float32",
+  "attributes": {
+    "CF:standard_name": "surface_air_pressure",
+    "CF:units": "Pa",
+    "CF:quantization": {
+      "algorithm": "bitround",
+      "implementation": "ncdfCF version 1.0.0",
+      "nsb": 9
+    }
+  },
+  ...
+}</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The quantization may be applied before the data are written to the data array, or by a codec in the codec pipeline of the data array, such as the <code>numcodecs.bitround</code> codec.
+In both cases the data array must have the <strong><code>CF:quantization</code></strong> attribute.
+When the <code>numcodecs.bitround</code> codec is used, its <code>keepbits</code> parameter is the NSB and the <strong><code>nsb</code></strong> member of the <strong><code>CF:quantization</code></strong> attribute must have the same value.</p>
+</div>
+<div class="paragraph">
+<p>The quantized values are valid floating-point values that need no decoding.
+A codec in the codec pipeline must nevertheless be supported by any software that reads the data array.
+It is therefore recommended to apply the quantization before the data are written to the data array, rather than with a codec.</p>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

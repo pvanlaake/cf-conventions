@@ -1,0 +1,218 @@
+/* Site-specific additions to the Antora default UI */
+
+/* Hyphenate only longer words, with at least four letters on either side of the break */
+.doc p, .doc :not(td) > .content, .doc .tableblock thead {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+}
+
+/*
+ * Normative blocks (Part I): [.normative] open block with a visible title.
+ * Accessibility (WCAG 2.2 AA):
+ * - The distinction never relies on colour alone (1.4.1): every block has a
+ *   visible text label (its title) and a border, not just a background tint.
+ * - Text and links reach at least 4.5:1 against the tint (1.4.3): body text
+ *   #222 14.4:1, title #17457a 8.8:1, default UI links #1565c0 5.2:1.
+ * - The border reaches at least 3:1 against both the page and the tint
+ *   (1.4.11): outline #5d7a9c 4.4:1 / 4.0:1, accent bar #1f5fa8 6.4:1 / 5.8:1.
+ * - Sizes are in rem, so the block scales with the reader's text size (1.4.4).
+ * - In forced-colours mode (e.g. Windows high contrast) the tint is dropped by
+ *   the browser; the border is kept in the system text colour.
+ */
+.doc .openblock.normative {
+  background-color: #eef4fb;
+  border: 1px solid #5d7a9c;
+  border-left: 0.375rem solid #1f5fa8;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+}
+
+.doc .openblock.normative > .title {
+  color: #17457a;
+  font-style: normal;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.doc .openblock.normative > .content > :first-child {
+  margin-top: 0;
+}
+
+@media (forced-colors: active) {
+  .doc .openblock.normative {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .doc .openblock.normative {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}
+
+/*
+ * Links from a Part I topic to the same topic in each encoding, added by
+ * site/extensions/encoding-links.js. On screen: a row of cards that wraps as
+ * encodings are added. In print: a plain bulleted list.
+ * Accessibility: real links under a real heading; cards are well above the
+ * 24px minimum target size (WCAG 2.5.8); text #17457a on white 9.7:1 and on
+ * the hover tint 8.8:1; border 4.4:1; visible focus ring (2.4.7). The arrow
+ * is decorative and hidden from screen readers.
+ */
+.doc .ulist.encoding-links > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0;
+}
+
+.doc .ulist.encoding-links li,
+.doc .ulist.encoding-links li > p {
+  margin: 0;
+}
+
+.doc .ulist.encoding-links a {
+  display: block;
+  min-width: 7.5rem;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  border: 1px solid #5d7a9c;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  color: #17457a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.doc .ulist.encoding-links a::after {
+  content: "\2192" / "";
+  margin-left: 0.5rem;
+}
+
+.doc .ulist.encoding-links a:hover {
+  background-color: #eef4fb;
+  text-decoration: underline;
+}
+
+.doc .ulist.encoding-links a:focus-visible {
+  outline: 3px solid #1f5fa8;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .doc .ulist.encoding-links a {
+    border-color: LinkText;
+  }
+}
+
+@media print {
+  .doc .ulist.encoding-links > ul {
+    display: block;
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  .doc .ulist.encoding-links a {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: normal;
+  }
+
+  .doc .ulist.encoding-links a::after {
+    content: none;
+  }
+}
+
+/*
+ * Link at the top of an encoding page back to its Part I topic, added by
+ * site/extensions/encoding-links.js. Same card style and accessibility
+ * values as the encoding links; the arrow is decorative.
+ */
+.doc .paragraph.part-link {
+  margin: 0.5rem 0 1.5rem;
+}
+
+.doc .paragraph.part-link a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid #5d7a9c;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  color: #17457a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.doc .paragraph.part-link a::before {
+  content: "\2190" / "";
+  margin-right: 0.5rem;
+}
+
+.doc .paragraph.part-link a:hover {
+  background-color: #eef4fb;
+  text-decoration: underline;
+}
+
+.doc .paragraph.part-link a:focus-visible {
+  outline: 3px solid #1f5fa8;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .doc .paragraph.part-link a {
+    border-color: LinkText;
+  }
+}
+
+@media print {
+  .doc .paragraph.part-link a {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-weight: normal;
+  }
+
+  .doc .paragraph.part-link a::before {
+    content: none;
+  }
+}
+
+/* Conventions taken from partials/conventions.adoc (site/extensions/conventions.js) */
+.doc .openblock.normative .paragraph.convention-entry {
+  margin-top: 1rem;
+}
+
+.doc .openblock.normative > .content > .paragraph.convention-entry:first-child {
+  margin-top: 0;
+}
+
+.doc .openblock.normative .paragraph.convention-entry + .paragraph {
+  margin-top: 0.25rem;
+}
+
+.doc .openblock.normative .paragraph.convention-relations {
+  font-size: 0.9em;
+  margin-top: 0.5rem;
+}
+
+/* Text for screen readers only (standard visually-hidden pattern) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

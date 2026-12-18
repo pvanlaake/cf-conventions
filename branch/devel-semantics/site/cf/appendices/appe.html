@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Untitled :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<div class="sect1">
+<h2 id="appendix-cell-methods"><a class="anchor" href="#appendix-cell-methods"></a>Appendix E: Cell Methods</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In the <em>Units</em> column, <em>u</em> indicates the units of the physical quantity before the method is applied.</p>
+</div>
+<table id="table-cell-methods" class="tableblock frame-all grid-all stretch">
+<caption class="title">Table E.1. Cell Methods</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><strong><code>cell_methods</code></strong></th>
+<th class="tableblock halign-left valign-top">Units</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>point</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The data values are representative of points in space or time (instantaneous).
+This is the default method for a quantity that is intensive with respect to the specified dimension.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sum</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The data values are representative of a sum or accumulation over the cell.
+This is the default method for a quantity that is extensive with respect to the specified dimension.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>anomaly_wrt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Difference from a statistical norm (<a href="#anomalies">[anomalies]</a>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>maximum</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>maximum_absolute_value</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum absolute value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>median</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Median</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mid_range</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Average of maximum and minimum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>minimum</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>minimum_absolute_value</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum absolute value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mean (average value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mean_absolute_value</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mean absolute value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mean_of_upper_decile</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mean of the upper group of data values defined by the upper tenth of their distribution</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mode (most common value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>range</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*Absolute difference between maximum and minimum</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>root_mean_square</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Root mean square (RMS)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>standard_deviation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*Standard deviation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sum_of_squares</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u<sup>2</sup></em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sum of squares</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>variance</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>u<sup>2</sup></em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">*Variance</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>*The definition of this method implies that if <em>u</em> is a either a unit of temperature, or a unit of temperature multiplied by some other unit, the temperature in <em>u</em> must be interpreted as a temperature difference.
+Therefore the <strong><code>units_metadata</code></strong> attribute, if present, must have the value <code>temperature: difference</code>.
+See <a href="#temperature-units">[temperature-units]</a> for explanation.</p>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

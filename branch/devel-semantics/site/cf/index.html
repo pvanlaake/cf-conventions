@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The CF Metadata Conventions :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="description" content="Entry point to the CF Conventions, organised by sections.">
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../_/css/site.css">
+<link rel="stylesheet" href="../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="appendices/index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link is-current"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">CF Metadata Conventions</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/index.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">The CF Metadata Conventions</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+This is a work in progress on the <code>devel-semantics</code> branch.
+It is not a normative version of the CF Metadata Conventions.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>This document describes the CF Metadata Conventions for climate and forecast metadata designed to promote the processing and sharing of datasets that describe climate and weather.
+The conventions define metadata that provide a definitive description of what the data in each variable represents, and of the spatial and temporal properties of the data.
+This enables users of data from different sources to decide which quantities are comparable, and facilitates building applications with powerful extraction, regridding, and display capabilities.</p>
+</div>
+<div class="paragraph">
+<p>The purpose of the CF conventions is to require conforming datasets to contain sufficient metadata that they are <em>self-describing</em> in the sense that each variable in the dataset has an associated description of what it represents, including physical units if appropriate, and that each value can be located in space (relative to earth-based coordinates) and time.</p>
+</div>
+<div class="paragraph">
+<p>An important benefit of a convention is that it enables software tools to display data and perform operations on specified subsets of the data with minimal user intervention.
+It is possible to provide the metadata describing how a field is located in space and time in many different ways that a human would immediately recognize as equivalent.
+The purpose in restricting how the metadata is represented is to make it practical to write software that allows a machine to parse that metadata and to automatically associate each data value with its location in space and time.
+It is equally important that the metadata be easy for human users to write and to understand.</p>
+</div>
+<div class="paragraph">
+<p>These conventions are intended for use with climate and forecast data, for atmosphere, surface and ocean, and was designed with model-generated data particularly in mind.
+It is recognised that there are limits to what a set of conventions can practically cover; these conventions are restricted to issues that are considered to be of common and frequent concern in the design of climate and forecast metadata.
+The main purpose therefore, is to propose a clear, adequate and flexible definition of the metadata needed for climate and forecast data.</p>
+</div>
+<div class="paragraph">
+<p>Initially, the conventions were designed for use with data stored in the netCDF file format, but they are not restricted to that format and most of the ideas are of wider application.
+This document includes a definition of metadata conventions for use with netCDF files, covering the full set of defined conventions, as well as a subset of the same conventions for use with the Zarr format.
+Conversion of the metadata to additional formats will be facilitated if there is an established need for that.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_principles_for_design"><a class="anchor" href="#_principles_for_design"></a>Principles for design</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following principles are followed in the design of these conventions:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Metadata is designed to make datasets self-describing as far as practically possible.
+A self-describing dataset is one which can be interpreted without need for reference to resources outside itself, and the CF principle is to minimise that need.
+Therefore these conventions do not use codes, but instead rely on controlled vocabularies containing terms that are chosen to be self-explanatory (though more detailed definitions of them may be provided in additional CF documents).</p>
+</li>
+<li>
+<p>The conventions are changed only as actually required by common use-cases, and not for needs which cannot be anticipated with certainty.</p>
+</li>
+<li>
+<p>In order to keep them logical, consistent in approach and as simple as possible, the conventions are devised with and within the conceptual framework of the CF data model, and new standard names are constructed as far as possible to follow the syntax and vocabulary of existing standard names.</p>
+</li>
+<li>
+<p>The conventions should be practicable for both producers and users of data.</p>
+</li>
+<li>
+<p>The conventions should be easily readable by humans and the metadata easily parsable by programs.</p>
+</li>
+<li>
+<p>To avoid potential inconsistency within the metadata, the conventions minimise redundancy.</p>
+</li>
+<li>
+<p>The conventions should minimise the possibility for mistakes by data-writers and data-readers.</p>
+</li>
+<li>
+<p>Conventions are provided to allow data-producers to describe the data they wish to produce, rather than attempting to prescribe what data they should produce; consequently most conventions are optional.</p>
+</li>
+<li>
+<p>Because many datasets remain in use for a long time after production, metadata written according to later versions of the conventions should be compliant with and have the same interpretation as under previous versions.</p>
+</li>
+<li>
+<p>Because all previous versions must generally continue to be supported in software for the sake of archived datasets, and in order to limit the complexity of the conventions, there is a strong preference against introducing any new capability to the conventions when there is already some method that can adequately serve the same purpose (even if a different method would arguably be better than the existing one).</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_this_site_is_organised"><a class="anchor" href="#_how_this_site_is_organised"></a>How this site is organised</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The conventions are presented as follows:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><a href="semantics/index.html" class="xref page">Part I: Conventions</a></dt>
+<dd>
+<p>The normative description of the CF conventions.</p>
+</dd>
+<dt class="hdlist1"><a href="encodings/index.html" class="xref page">Part II: Encodings</a></dt>
+<dd>
+<p>How the conventions are written as metadata in a specific container, with netCDF as the reference encoding.</p>
+</dd>
+<dt class="hdlist1"><a href="appendices/index.html" class="xref page">Appendices</a></dt>
+<dd>
+<p>Additional information, mostly related to the different encodings.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../_/js/site.js" data-ui-root-path="../_"></script>
+<script async src="../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Untitled :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<div class="sect1">
+<h2 id="appendix-leap-seconds"><a class="anchor" href="#appendix-leap-seconds"></a>Appendix M: Leap Seconds</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This appendix describes the treatment of leap seconds in CF in more detail than <a href="#calendar">[calendar]</a>, and provides guidance for writers of datasets about the choice of a suitable CF calendar.
+Because precision to the second has rarely been needed in the climate and forecast community, leap seconds have typically been ignored, including in many datasets and versions of the CF conventions before 1.12.</p>
+</div>
+<div class="paragraph">
+<p>In CF 1.13 and later, <em>in all calendars except the <strong><code>utc</code></strong> calendar</em>,</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>any datetime with seconds equal to or greater than 60 is invalid and must not appear as the reference datetime in the <strong><code>units</code></strong> attribute, and</p>
+</li>
+<li>
+<p>the difference is always 60 seconds between the time coordinates for the start of consecutive minutes.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If you are producing model-generated datasets with datetimes that follow the Gregorian calendar, the <strong><code>proleptic_gregorian</code></strong> calendar is recommended, because it unequivocally indicates to the user of the dataset that leap seconds are not included in the timeline (it is assumed that this is true for model data).
+On these grounds, it is preferable to the <strong><code>standard</code></strong> calendar, which is ambiguous in CF versions before 1.13 about the inclusion of leap seconds (see below).</p>
+</div>
+<div class="paragraph">
+<p>If you are producing real-world datasets with datetimes in UTC, and if it&#8217;s important for the datetimes and time intervals to be accurate to the second, the <strong><code>utc</code></strong> calendar is recommended.
+When a datetime is converted to a time coordinate or vice-versa in the <strong><code>utc</code></strong> calendar, any leap seconds must be counted that occurred between the instant concerned and the reference datetime in the <strong><code>units</code></strong> attribute.
+Therefore both the writer and the user of the dataset will need software that has access to a list of dates (such as <a href="https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat"><code>Leap_Second.dat</code> from IERS</a>) on which leap seconds were inserted.</p>
+</div>
+<div class="paragraph">
+<p>If you are producing real-world datasets with datetimes in UTC but do not expect all users of your datasets to have such software, the <strong><code>standard</code></strong> calendar is recommended.
+For real-world data since 1972, time coordinates in the <strong><code>standard</code></strong> calendar must be calculated:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>from datetimes in UTC or a local time zone offset from UTC,</p>
+</li>
+<li>
+<p><em>as if there were no leap seconds</em> (i.e. assuming 60 seconds elapsed between the start of each minute and the next).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This practice enables the user of the dataset to recover UTC datetimes from the time coordinates without any information about when leap seconds were inserted.
+It has the following consequences:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Datetimes within leap seconds cannot be converted to time coordinates.</p>
+</li>
+<li>
+<p>The difference between two time coordinates will differ from the duration of the time interval between the two instants by the net number of leap seconds that occurred between them.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The differences between the <strong><code>utc</code></strong> and <strong><code>standard</code></strong> calendars are illustrated with examples related to the leap second that was added to UTC at the end of 2016.
+ If <strong><code>calendar="utc"</code></strong> and <strong><code>units="seconds since 2016-12-31 23:59:58"</code></strong>, a value of 4 for the time coordinate represents the datetime 2017-01-01 00:00:01, because four seconds had elapsed by that instant since 2016-12-31 23:59:58 (seconds ending at 2016-12-31 23:59:59, 2016-12-31 23:59:60, 2017-01-01 00:00:00, 2017-01-01 00:00:01).
+If <strong><code>calendar="standard"</code></strong>, with the same <strong><code>units="seconds since 2016-12-31 23:59:58"</code></strong>, the datetime 2017-01-01 00:00:01 is represented by a time coordinate of 3, because the UTC leap second (from 2016-12-31 23:59:60 to 2017-01-01 00:00:00) is ignored when calculating time coordinates in the <strong><code>standard</code></strong> calendar .</p>
+</div>
+<div class="paragraph">
+<p>In the <strong><code>utc</code></strong> calendar, the elapsed time between the same time of day on consecutive days is normally 86400 seconds, but increases to 86401 seconds when a positive leap second intervenes.
+For example, with respect to the the reference datetime in <strong><code>units="seconds since 2016-12-31 23:59:58"</code></strong>, the datetime 2017-01-01 23:59:58, which is one calendar day later, is represented by a time coordinate of 86401.
+In the <strong><code>standard</code></strong> calendar, with the same <strong><code>units</code></strong>, the time coordinate for 2017-01-01 23:59:58 is 86400.</p>
+</div>
+<div class="paragraph">
+<p>In datasets written with CF versions before 1.13, the <strong><code>standard</code></strong> calendar has been used both for real-world data, and for data generated by models that follow the Gregorian calendar and do not include leap seconds in the timeline.
+Moreover, time coordinates in some real-world datasets take leap seconds into account, and others do not.
+As a consequence of such differences, users of real-world data in the <strong><code>standard</code></strong> calendar need to be aware that the time coordinates for the same real-world instant in two datasets, both using the <strong><code>standard</code></strong> calendar, could disagree by some number of seconds.</p>
+</div>
+<div class="paragraph">
+<p>CF version 1.12 introduced possible values of the form "<strong><code>leap_seconds:</code></strong> <em>value</em>" for the <strong><code>units_metadata</code></strong> attribute, in order to specify the treatment of leap seconds in the <strong><code>standard</code></strong>, <strong><code>julian</code></strong> and <strong><code>proleptic_gregorian</code></strong> calendars.
+CF version 1.13 withdrew this use of <strong><code>units_metadata</code></strong>, in favour of the recommendations given above regarding choice of calendar.</p>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

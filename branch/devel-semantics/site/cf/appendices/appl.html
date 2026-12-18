@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Untitled :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<div class="sect1">
+<h2 id="appendix-aggregation-examples"><a class="anchor" href="#appendix-aggregation-examples"></a>Appendix L: Aggregation Variable Examples</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This appendix contains examples of aggregation variables.
+Details of how to encode and decode aggregation variables are found in <a href="#aggregation-variables">[aggregation-variables]</a>.</p>
+</div>
+<div id="example-L.1" class="exampleblock">
+<div class="title">Example L.1 Aggregation variable with fragment datasets defined by relative-path URI references</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  time = 12 ;
+  level = 1 ;
+  latitude = 73 ;
+  longitude = 144 ;
+  // Array of fragments dimensions
+  f_time = 2 ;
+  f_level = 1 ;
+  f_latitude = 1 ;
+  f_longitude = 1 ;
+  // Map variable dimensions
+  j = 4 ;        // Number of aggregated dimensions
+  i = 2 ;        // Largest number of fragments along any aggregated dimension
+
+variables:
+  // Data aggregation variable
+  double temperature ;
+    temperature:standard_name = "air_temperature" ;
+    temperature:units = "K" ;
+    temperature:cell_methods = "time: mean" ;
+    temperature:aggregated_dimensions = "time level latitude longitude" ;
+    temperature:aggregated_data = "uris: fragment_uris
+                                   identifiers: fragment_identifiers
+                                   map: fragment_map" ;
+  // Coordinate variables
+  double time(time) ;
+    time:standard_name = "time" ;
+    time:units = "days since 2001-01-01" ;
+    time:calendar = "standard" ;
+  double level(level) ;
+    level:standard_name = "height_above_mean_sea_level" ;
+    level:units = "m" ;
+  double latitude(latitude) ;
+    latitude:standard_name = "latitude" ;
+    latitude:units = "degrees_north" ;
+  double longitude(longitude) ;
+    longitude:standard_name = "longitude" ;
+    longitude:units = "degrees_east" ;
+  // Array of fragments feature variables
+  string fragment_uris(f_time, f_level, f_latitude, f_longitude) ;
+  string fragment_identifiers ;
+  int fragment_map(j, i) ;
+
+data:
+  temperature = _ ;
+  time = 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 ;
+  level = ... ;
+  latitude = ... ;
+  longitude = ... ;
+  fragment_map = 3, 9,
+                 1, _,
+                 73, _,
+                 144, _ ;
+  fragment_uris = "January-March.nc", "April-December.nc" ;
+  fragment_identifiers = "temperature" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>temperature</code> data variable is an aggregation variable.
+Its four-dimensional aggregated data with shape <code>(12, 1, 73, 144)</code> is constructed from two non-overlapping fragments, with data shapes <code>(3, 1, 73, 144)</code> and <code>(9, 1, 73, 144)</code>, which span the first 3 and last 9 elements respectively of the <code>time</code> aggregated dimension.
+The fragment dataset names are relative-path URI references, and so in this case are assumed to be in the same directory as the aggregation dataset itself.</p>
+</div>
+<div class="paragraph">
+<p>The data for the <code>level</code>, <code>latitude</code> and  <code>longitude</code> variables are omitted for clarity.</p>
+</div>
+</div>
+</div>
+<div id="example-L.2" class="exampleblock">
+<div class="title">Example L.2 Aggregation variable with fragment datasets defined by absolute URIs</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  time = 12 ;
+  level = 1 ;
+  latitude = 73 ;
+  longitude = 144 ;
+  // Array of fragments dimensions
+  f_time = 2 ;
+  f_level = 1 ;
+  f_latitude = 1 ;
+  f_longitude = 1 ;
+  // Map variable dimensions
+  j = 4 ;        // Number of aggregated dimensions for temperature
+  j_time = 1 ;   // Number of aggregated dimensions for time
+  i = 2 ;        // Largest number of fragments along any aggregated dimension
+
+variables:
+  // Data aggregation variable
+  double temperature ;
+    temperature:standard_name = "air_temperature" ;
+    temperature:units = "K" ;
+    temperature:cell_methods = "time: mean" ;
+    temperature:aggregated_dimensions = "time level latitude longitude" ;
+    temperature:aggregated_data = "uris: fragment_uris
+                                   identifiers: fragment_identifiers
+                                   map: fragment_map" ;
+  // Coordinate aggregation variable
+  double time ;
+    time:standard_name = "time" ;
+    time:units = "days since 2001-01-01" ;
+    time:calendar = "standard" ;
+    time:aggregated_dimensions = "time" ;
+    time:aggregated_data = "uris: fragment_uris
+                            identifiers: fragment_identifiers_time
+                            map: fragment_map_time" ;
+  // Coordinate variables
+  double level(level) ;
+    level:standard_name = "height_above_mean_sea_level" ;
+    level:units = "m" ;
+  double latitude(latitude) ;
+    latitude:standard_name = "latitude" ;
+    latitude:units = "degrees_north" ;
+  double longitude(longitude) ;
+    longitude:standard_name = "longitude" ;
+    longitude:units = "degrees_east" ;
+  // Array of fragments feature variables
+  int fragment_map(j, i) ;
+  string fragment_uris(f_time, f_level, f_latitude, f_longitude) ;
+  string fragment_identifiers ;
+  int fragment_map_time(j_time, i) ;
+  string fragment_uris_time(f_time) ;
+  string fragment_identifiers_time ;
+
+data:
+  temperature = _ ;
+  time = _ ;
+  level = ... ;
+  latitude = ... ;
+  longitude = ... ;
+  fragment_map = 3, 9,
+                 1, _,
+                 73, _,
+                 144, _ ;
+  fragment_uris = "file:///data/January-March.nc",
+                  "https:///remote.host/data/April-December.nc" ;
+  fragment_identifiers = "temperature" ;
+  fragment_map_time = 3, 9 ;
+  fragment_uris_time = "file:///data/January-March.nc",
+                       "https:///remote.host/data/April-December.nc" ;
+  fragment_identifiers_time = "time" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This example is similar to <a href="#example-L.1">Example L.1</a>, but now the fragment dataset names are absolute URIs (one local, one remote), and <code>time</code> is now also an aggregation coordinate variable, with its aggregated data being derived from the same fragment datasets as <code>temperature</code>.</p>
+</div>
+<div class="paragraph">
+<p>The data for the <code>level</code>, <code>latitude</code> and  <code>longitude</code> variables are omitted for clarity.</p>
+</div>
+</div>
+</div>
+<div id="example-L.3" class="exampleblock">
+<div class="title">Example L.3 Aggregation variable with multiple aggregated dimensions</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  time = 12 ;
+  level = 1 ;
+  latitude = 73 ;
+  longitude = 144 ;
+  // Array of fragments dimensions
+  f_time = 12 ;
+  f_level = 1 ;
+  f_latitude = 2 ;
+  f_longitude = 4 ;
+  // Map variable dimensions
+  j = 4 ;        // Number of aggregated dimensions
+  i = 12 ;       // Largest number of fragments along any aggregated dimension
+
+variables:
+  // Data aggregation variable
+  double temperature ;
+    temperature:standard_name = "air_temperature" ;
+    temperature:units = "K" ;
+    temperature:cell_methods = "time: mean" ;
+    temperature:aggregated_dimensions = "time level latitude longitude" ;
+    temperature:aggregated_data = "uris: fragment_uris
+                                   identifiers: fragment_identifiers
+                                   map: fragment_map" ;
+  double pressure(time, level, latitude, longitude) ;
+    temperature:standard_name = "air_pressure" ;
+    temperature:units = "hPa" ;
+    temperature:cell_methods = "time: mean" ;
+
+  // Coordinate variables
+  double time(time) ;
+    time:standard_name = "time" ;
+    time:units = "days since 2001-01-01" ;
+    time:calendar = "standard" ;
+  double level(level) ;
+    level:standard_name = "height_above_mean_sea_level" ;
+    level:units = "m" ;
+  double latitude(latitude) ;
+    latitude:standard_name = "latitude" ;
+    latitude:units = "degrees_north" ;
+  double longitude(longitude) ;
+    longitude:standard_name = "longitude" ;
+    longitude:units = "degrees_east" ;
+  // Array of fragments feature variables
+  int fragment_map(j, i) ;
+  string fragment_uris(f_time, f_level, f_latitude, f_longitude) ;
+  string fragment_identifiers ;
+
+data:
+  temperature = _ ;
+  pressure = ...  ;
+  time = 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 ;
+  level = ... ;
+  latitude = ... ;
+  longitude = ... ;
+  fragment_map = 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                 1, _, _, _, _, _, _, _, _, _, _, _,
+                 37, 36, _, _, _, _, _, _, _, _, _, _,
+                 36, 36, 36, 36, _, _, _, _, _, _, _, _ ;
+  fragment_uris = ... ;
+  fragment_identifiers = "temperature" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>temperature</code> data variable is an aggregation of 96 fragments.
+The shape of the array of fragments, inferred from the <code>fragment_map</code> data, is  <code>(12, 1, 2, 4)</code>, indicating that three of the four aggregated dimensions are spanned by multiple fragments.
+The <code>pressure</code> data variable is not an aggregation variable.</p>
+</div>
+<div class="paragraph">
+<p>The data for the <code>pressure</code>, <code>level</code>, <code>latitude</code> and  <code>longitude</code> variables, and the <code>fragment_uris</code> variable, are omitted for clarity.</p>
+</div>
+</div>
+</div>
+<div id="example-L.4" class="exampleblock">
+<div class="title">Example L.4 Aggregation discrete sampling geometry variable</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  station = 3 ;
+  obs = 15000 ;
+  // Array of fragments dimensions
+  f_station = 3 ;
+  // Map variable dimensions
+  j = 1 ;        // Number of aggregated dimensions
+  i = 3 ;        // Largest number of fragments along any aggregated dimension
+
+variables:
+  // Data aggregation variable
+  float tas(obs) ;
+    tas:standard_name = "air_temperature" ;
+    tas:units = "K" ;
+    tas:coordinates = "time lat lon station_name" ;
+    tas:aggregated_dimensions = "obs" ;
+    tas:aggregated_data = "uris: fragment_uris
+                           identifiers: fragment_identifiers
+                           map: fragment_map" ;
+  // DSG count variable
+  int row_size(station) ;
+    row_size:long_name = "number of observations per station" ;
+    row_size:sample_dimension = "obs" ;
+
+  // Auxiliary coordinate aggregation variables
+  float time ;
+    time:standard_name = "time" ;
+    time:units = "days since 1970-01-01" ;
+    time:calendar = "standard" ;
+    time:aggregated_dimensions = "obs" ;
+    time:aggregated_data = "uris: fragment_uris
+                            identifiers: fragment_identifiers_time
+                            map: fragment_map" ;
+  float lon(station) ;
+    lon:standard_name = "longitude" ;
+    lon:long_name = "station longitude" ;
+    lon:units = "degrees_east" ;
+    lon:aggregated_dimensions = "station" ;
+    lon:aggregated_data = "uris: fragment_uris
+                           identifiers: fragment_identifiers_lon
+                           map: fragment_map_latlon" ;
+  float lat(station) ;
+    lat:standard_name = "latitude" ;
+    lat:long_name = "station latitude" ;
+    lat:units = "degrees_north" ;
+    lat:aggregated_dimensions = "station" ;
+    lat:aggregated_data = "uris: fragment_uris
+                           identifiers: fragment_identifiers_lat
+                           map: fragment_map_latlon" ;
+  // Array of fragments feature variables
+  int fragment_map(j, i) ;
+  string fragment_uris(f_station) ;
+  string fragment_identifiers ;
+  int fragment_map_latlon(j, i) ;
+  string fragment_identifiers_time(f_station) ;
+  string fragment_identifiers_lat ;
+  string fragment_identifiers_lon ;
+
+// global attributes:
+  :featureType = "timeSeries" ;
+
+data:
+  tas = _ ;
+  row_size = 5000, 4000, 6000 ;
+  time = _ ;
+  lat = _ ;
+  lon = _ ;
+  fragment_map = 5000, 4000, 6000 ;
+  fragment_uris = "Harwell.nc", "Abingdon.nc", "Lambourne.nc" ;
+  fragment_identifiers = "tas" ;
+  fragment_map_latlon = 1, 1, 1 ;
+  fragment_identifiers_time = "t1", "t2", "t3" ;
+  fragment_identifiers_lat = "lat" ;
+  fragment_identifiers_lon = "lon" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Three fragments are aggregated into a collection of discrete sampling geometry (DSG) timeseries feature types with contiguous ragged array representation.
+The auxiliary coordinate variables <code>time</code>, <code>lon</code>, and <code>lat</code> are also aggregation variables.
+The time variables in the fragment datasets all have different netCDF variable names, which differ from the netCDF name of the <code>time</code> aggregation variable.
+The fragments for all aggregation variables, in this case, come from the same three fragment datasets.</p>
+</div>
+<div class="paragraph">
+<p>No data have been omitted from the CDL.</p>
+</div>
+</div>
+</div>
+<div id="example-L.5" class="exampleblock">
+<div class="title">Example L.5 Aggregation ancillary variable with unique fragment values</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  time = 12 ;
+  level = 1 ;
+  latitude = 73 ;
+  longitude = 144 ;
+  // Array of fragments dimensions
+  f_time = 2 ;
+  f_level = 1 ;
+  f_latitude = 1 ;
+  f_longitude = 1 ;
+  // Map variable dimensions
+  j = 4 ;        // Number of aggregated dimensions for temperature
+  i = 2 ;        // Largest number of fragments along any aggregated dimension
+  j_uid = 1 ;    // Number of aggregated dimensions for uid
+
+variables:
+  // Data aggregation variable
+  double temperature ;
+    temperature:standard_name = "air_temperature" ;
+    temperature:units = "K" ;
+    temperature:cell_methods = "time: mean" ;
+    temperature:ancillary_variables = "uid" ;
+    temperature:aggregated_dimensions = "time level latitude longitude" ;
+    temperature:aggregated_data = "uris: fragment_uris
+                                   identifiers: fragment_identifiers
+                                   map: fragment_map" ;
+  // Ancillary aggregation variable
+  string uid ;
+    uid:long_name = "Fragment dataset unique identifiers" ;
+    uid:missing_value = "" ;
+    uid:aggregated_dimensions = "time" ;
+    uid:aggregated_data = "unique_values: fragment_unique_values
+                           map: fragment_map_uid" ;
+  // Coordinate variables
+  double time(time) ;
+    time:standard_name = "time" ;
+    time:units = "days since 2001-01-01" ;
+    time:calendar = "standard" ;
+  double level(level) ;
+    level:standard_name = "height_above_mean_sea_level" ;
+    level:units = "m" ;
+  double latitude(latitude) ;
+    latitude:standard_name = "latitude" ;
+    latitude:units = "degrees_north" ;
+  double longitude(longitude) ;
+    longitude:standard_name = "longitude" ;
+    longitude:units = "degrees_east" ;
+  // Array of fragments feature variables
+  int fragment_map(j, i) ;
+  string fragment_uris(f_time, f_level, f_latitude, f_longitude) ;
+  string fragment_identifiers ;
+  int fragment_map_uid(j_uid, i) ;
+  string fragment_unique_values(f_time) ;
+
+data:
+  temperature = _ ;
+  uid = _ ;
+  time = 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 ;
+  level = ... ;
+  latitude = ... ;
+  longitude = ... ;
+  fragment_map = 3, 9,
+                 1, _,
+                 73, _,
+                 144, _ ;
+  fragment_uris = "January-March.nc", "April-December.nc" ;
+  fragment_identifiers = "temperature" ;
+  fragment_map_uid = 3, 9 ;
+  fragment_unique_values = "04b9-7eb5-4046-97b-0bf8", "05ee0-a183-43b3-a67-1eca" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This example is similar to <a href="#example-L.1">Example L.1</a>, but now there is an additional aggregation ancillary variable <code>uid</code> which defines its fragments from the unique values stored in the <code>fragment_unique_values</code> variable.</p>
+</div>
+<div class="paragraph">
+<p>The data for the <code>level</code>, <code>latitude</code> and  <code>longitude</code> variables are omitted for clarity.</p>
+</div>
+</div>
+</div>
+<div id="example-L.6" class="exampleblock">
+<div class="title">Example L.6 Aggregation variable with a scalar map variable</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+
+variables:
+  // Data aggregation variable
+  double temperature ;
+    temperature:standard_name = "air_temperature" ;
+    temperature:units = "K" ;
+    temperature:cell_methods = "time: mean" ;
+    temperature:aggregated_dimensions = "" ;
+    temperature:aggregated_data = "uris: fragment_uris
+                                   identifiers: fragment_identifiers
+                                   map: fragment_map" ;
+  // Scalar coordinate variables
+  double time ;
+    time:standard_name = "time" ;
+    time:units = "days since 2001-01-01" ;
+    time:calendar = "standard" ;
+  double height ;
+    level:standard_name = "height" ;
+    level:units = "m" ;
+  double latitude ;
+    latitude:standard_name = "latitude" ;
+    latitude:units = "degrees_north" ;
+  double longitude ;
+    longitude:standard_name = "longitude" ;
+    longitude:units = "degrees_east" ;
+  // Array of fragments feature variables
+  int fragment_map ;
+  string fragment_uris ;
+  string fragment_identifiers ;
+
+data:
+  temperature = _ ;
+  time = 0 ;
+  height = 1.5 ;
+  latitude = 43.7 ;
+  longitude = 7.27 ;
+  fragment_map = 1 ;
+  fragment_uris = "file.nc" ;
+  fragment_identifiers = "tas" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An aggregation variable with scalar aggregated data, for which the <code>aggregated_dimensions</code> attribute is an empty string, and the map variable <code>fragment_map</code> is a scalar with the value <code>1</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

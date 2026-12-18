@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Untitled :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<div class="sect1">
+<h2 id="appendix-coordinate-subsampling"><a class="anchor" href="#appendix-coordinate-subsampling"></a>Appendix J: Coordinate Interpolation Methods</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The general description of the compression by coordinate subsampling is given in section <a href="#compression-by-coordinate-subsampling">[compression-by-coordinate-subsampling]</a>.
+This appendix provides details on the available methods for compression by coordinate subsampling.</p>
+</div>
+<div class="paragraph">
+<p>The definitions and guidance given here allow an application to compress an existing data set using coordinate subsampling, while letting the creator of the compressed dataset control the accuracy of the reconstituted coordinates through the degree of subsampling, the choice of interpolation method and by setting the computational precision.</p>
+</div>
+<div class="paragraph">
+<p>Furthermore, the definitions given here allow an application to uncompress coordinate and auxiliary coordinate variables that have been compressed using coordinate subsampling.
+The key element of this process is the reconstitution of the full resolution coordinates in the domain of the data by interpolation between the subsampled coordinates, the tie points, stored in the compressed dataset.</p>
+</div>
+<div class="paragraph">
+<p>The appendix is organised in a sections on <a href="#common-definitions-and-notation">Section J.1, "Common Definitions and Notation"</a>, <a href="#common-conversions-and-formulas">Section J.2, "Common Conversions and Formulas"</a>, <a href="#interpolation-methods">Section J.3, "Interpolation Methods"</a> and finally two sections with step procedures <a href="#coordinate-compression-steps">Section J.4, "Coordinate Compression Steps"</a> and <a href="#coordinate-uncompression-steps">Section J.5, "Coordinate Uncompression Steps"</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="common-definitions-and-notation"><a class="anchor" href="#common-definitions-and-notation"></a>Common Definitions and Notation</h3>
+<div class="paragraph">
+<p>The coordinate interpolation methods are named to indicate the number of dimensions they interpolate as well as the type of interpolation provided.
+For example, the interpolation method named <code>linear</code> provides linear interpolation in one dimension and the method named <code>bi_linear</code> provides linear interpolation in two dimensions.
+Equivalently, the interpolation method named <code>quadratic</code> provides quadratic interpolation in one dimension and the interpolation method named <code>bi_quadratic</code> provides quadratic interpolation in two dimensions.</p>
+</div>
+<div class="paragraph">
+<p>When an interpolation method is referred to as linear or quadratic, it means that the method is linear or quadratic in the indices of the interpolated dimensions.</p>
+</div>
+<div class="paragraph">
+<p>For convenience, an interpolation argument <code>s</code> is introduced, calculated as a function of the index in the target domain of the coordinate value to be reconstituted.
+In the case of one-dimensional interpolation the variable is computed as:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>s = s(ia, ib, i)
+  = (i - ia)/(ib - ia)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code>ia</code> and <code>ib</code> are the indices in the target domain of the tie points <code>A</code> and <code>B</code> and <code>i</code> is the index in the target domain of the coordinate value to be reconstituted.</p>
+</div>
+<div class="paragraph">
+<p>Note that the value of <code>s</code> varies from <code>0.0</code> at the tie point <code>A</code> to <code>1.0</code> at tie point <code>B</code>.
+For example, if <code>ia = 100</code> and <code>ib = 110</code> and the index in the target domain of the coordinate value to be reconstituted is <code>i = 105</code>, then <code>s = (105 - 100)/(110 - 100) = 0.5</code>.</p>
+</div>
+<div class="paragraph">
+<p>In the case of two-dimensional interpolation, the interpolation arguments are similarly computed as:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>s1 = s(ia1, ib1, i1)
+   = (i1 - ia1)/(ib1 - ia1)
+s2 = s(ia2, ic2, i2)
+   = (i2 - ia2)/(ic2 - ia2)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code>ia1</code> and <code>ib1</code> are the first dimension indices in the target domain of the tie points <code>A</code> and <code>B</code> respectively, <code>ia2</code> and <code>ic2</code> are the second dimension indices in the target domain of the tie points <code>A</code> and <code>C</code> respectively and the indices <code>i1</code> and <code>i2</code> are the first and second dimension indices respectively in the target domain of the coordinate value to be reconstituted.</p>
+</div>
+<div class="paragraph">
+<p>The target domain is segmented into smaller interpolation subareas as described in <a href="#compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas">[compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas]</a>.</p>
+</div>
+<div class="paragraph">
+<p>For one-dimensional interpolation, an interpolation subarea is defined by two tie points, one at each end of the interpolation subarea.
+However, the tie points may be inside or outside the interpolation subareas as shown in <a href="#interpolation_subareas_1d">Figure J.1</a>.
+When interpolation methods are applied for a given interpolation subarea, it must be ensured that reconstituted coordinate points are only generated inside the interpolation subarea being processed, even if some of the tie point coordinates lie outside of that interpolation subarea.
+See also description in <a href="#compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas">[compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas]</a>.</p>
+</div>
+<div id="interpolation_subareas_1d" class="imageblock text-center text-center">
+<div class="content">
+<img src="../_images/images/ci_1d_interpolation_subarea.svg" alt="ci 1d interpolation subarea" width="100%">
+</div>
+<div class="title">Figure J.1. One-dimensional interpolation subareas, one including and one excluding tie point <code>A</code>.</div>
+</div>
+<div class="paragraph">
+<p>For two-dimensional interpolation, an interpolation subarea is defined by four tie points, one at each corner of a rectangular area aligned with the domain axes, see <a href="#interpolation_subarea_2d">Figure J.2</a>.</p>
+</div>
+<div id="interpolation_subarea_2d" class="imageblock text-center text-center">
+<div class="content">
+<img src="../_images/images/ci_2d_interpolation_subarea.svg" alt="ci 2d interpolation subarea" width="60%">
+</div>
+<div class="title">Figure J.2. Two-dimensional interpolation subarea.</div>
+</div>
+<div class="paragraph">
+<p>For the reconstitution of the uncompressed coordinate and auxiliary coordinate variables the interpolation method can be applied independently for each interpolation subarea, making it possible to parallelize the computational process.</p>
+</div>
+<div class="paragraph">
+<p>The following notation is used:</p>
+</div>
+<div class="paragraph">
+<p>A variable starting with <code>v</code> denotes a vector and <code>v.x</code>, <code>v.y</code> and <code>v.z</code> refer to the three coordinates of that vector.</p>
+</div>
+<div class="paragraph">
+<p>A variable starting with <code>ll</code> denotes a latitude-longitude coordinate pair and <code>ll.lat</code> and <code>ll.lon</code> refer to the latitude and longitude coordinates.</p>
+</div>
+<div class="paragraph">
+<p>For one-dimensional interpolation, <code>i</code> is an index in the interpolated dimension, <code>tpi</code> is an index in the subsampled dimension and <code>is</code> is an index in the interpolation subarea dimensions.</p>
+</div>
+<div class="paragraph">
+<p>For two-dimensional interpolation, <code>i1</code> and <code>i2</code> are indices in the interpolated dimensions, <code>tpi1</code> and <code>tpi2</code> are indices in the subsampled dimensions and <code>is1</code> and <code>is2</code> are indices in the interpolation subarea dimensions.
+Dimension 1 is the dimension with index values increasing from tie point <code>A</code> to tie point <code>B</code>, dimension 2 is the dimension with index values increasing from tie point <code>A</code> to tie point <code>C</code>.</p>
+</div>
+<div class="paragraph">
+<p>Note that, for simplicity of notation, the descriptions of the interpolation methods in most places leave out the indices of tie point related variables and refer to these with <code>a</code> and <code>b</code> in the one-dimensional case and with <code>a</code>, <code>b</code>, <code>c</code> and <code>d</code> in the two-dimensional case.
+In the two-dimensional case, <code>a = tp(tpi2, tpi1)</code>, <code>b = tp(tpi2, tpi1+1)</code>, <code>c = tp(tpi2+1, tpi1)</code> and <code>d = tp(tpi2+1, tpi1+1)</code> would reflect the way the tie point data would be stored in the data set, see also <a href="#interpolation_subarea_2d">Figure J.2</a>.</p>
+</div>
+<div class="sect3">
+<h4 id="common-conversions-and-formulas"><a class="anchor" href="#common-conversions-and-formulas"></a>Common Conversions and Formulas</h4>
+<div class="paragraph">
+<p><a href="#table-subsampling-formulas">Table J.1</a> describes conversions and formulas that are used in the descriptions of the interpolation techniques.</p>
+</div>
+<table id="table-subsampling-formulas" class="tableblock frame-all grid-all stretch">
+<caption class="title">Table J.1. Conversions and formulas used in the definitions of subsampling interpolation methods</caption>
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 44.4444%;">
+<col style="width: 44.4445%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sqrt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Square Root</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s = sqrt(t)</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>atan2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inverse Tangent of <code>y/x</code><br></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>a = atan2(y, x)</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fll2v</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conversion from geocentric <code>(latitude, longitude)</code> to three-dimensional cartesian vector <code>(x, y, z)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(x, y, z) = fll2v(ll) = (cos(ll.lat)*cos(ll.lon), cos(ll.lat)*sin(ll.lon), sin(ll.lat))</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fv2ll</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conversion from three-dimensional cartesian vector <code>(x, y, z)</code> to geocentric <code>(latitude, longitude)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(lat, lon) = fv2ll(v) = (atan2(v.z, sqrt(v.x * v.x + v.y * v.y)), atan2(v.y, v.x))</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>faz2v</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conversion from <code>(azimuth, zenith)</code> angles to three-dimensional cartesian vector <code>(x, y, z)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(x, y, z) = faz2v(az) = (sin(az.zenith) * sin(az.azimuth), sin(az.zenith) * cos(az.azimuth), cos(az.zenith))</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fv2az</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conversion from three-dimensional cartesian vector <code>(x, y, z)</code> to <code>(azimuth, zenith)</code> angles</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(azimuth, zenith) = fv2az(v) = (atan2(y, x), atan2(sqrt(x * x + y * y), z))</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fplus</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Sum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(x, y, z) = fplus(va, vb) = (va.x + vb.x, va.y + vb.y, va.z + vb.z)</code><br>
+<code>(x, y, z) = fplus(va, vb, vc) = (va.x + vb.x + vc.x, va.y + vb.y + vc.y, va.z + vb.z + vc.z)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fminus</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Difference</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(x, y, z) = fminus(va, vb) = (va.x - vb.x, va.y - vb.y, va.z - vb.z)</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fmultiply</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector multiplied by Scalar</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(x, y, z) = fmultiply(r, v) = (r * v.x, r * v.y, r * v.z)</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fcross</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Cross Product</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>(x, y, z) = fcross(va, vb) = (va.y*vb.z - va.z*vb.y, va.z*vb.x - va.x*vb.z, va.x*vb.y - va.y*vb.x)</code><br></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fdot</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Dot Product</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>d = fdot(va, vb) = va.x*vb.x + va.y*vb.y + va.z*vb.z</code><br></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="interpolation-methods"><a class="anchor" href="#interpolation-methods"></a>Interpolation Methods</h3>
+<div class="sect3">
+<h4 id="_linear_interpolation"><a class="anchor" href="#_linear_interpolation"></a>Linear Interpolation</h4>
+<div class="paragraph">
+<p><strong>Name</strong><br>
+<strong><code>interpolation_name = "linear"</code></strong></p>
+</div>
+<div class="paragraph">
+<p><strong>Description</strong><br>
+General purpose one-dimensional linear interpolation method for one or more coordinates</p>
+</div>
+<div class="paragraph">
+<p><strong>Interpolation parameter terms</strong><br>
+None.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate compression calculations</strong><br>
+None.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate uncompression calculations</strong><br>
+The coordinate value <code>u(i)</code> at index <code>i</code> between tie points <code>A</code> and <code>B</code> is calculated from:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>u(i) = fl(ua, ub, s(i))
+     = ua + s*(ub-ua)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code>ua</code> and <code>ub</code> are the coordinate values at tie points <code>A</code> and <code>B</code> respectively.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bilinear_interpolation"><a class="anchor" href="#_bilinear_interpolation"></a>Bilinear Interpolation</h4>
+<div class="paragraph">
+<p><strong>Name</strong><br>
+<strong><code>interpolation_name = "bi_linear"</code></strong></p>
+</div>
+<div class="paragraph">
+<p><strong>Description</strong><br>
+General purpose two-dimensional linear interpolation method for one or more coordinates.</p>
+</div>
+<div class="paragraph">
+<p><strong>Interpolation parameter terms</strong><br>
+None.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate compression calculations</strong><br>
+None.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate uncompression calculations</strong><br>
+The interpolation function fl() defined for linear interpolation above is first applied twice in the interpolated dimension 2, once between tie points <code>A</code> and <code>C</code> and once between tie points <code>B</code> and <code>D</code>.</p>
+</div>
+<div class="paragraph">
+<p>It is then applied once in the interpolated dimension 1, between the two resulting coordinate points, yielding the interpolated coordinate value <code>u(i2, i1)</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>uac       = fl(ua, uc, s(ia2, ic2, i2))
+ubd       = fl(ub, ud, s(ia2, ic2, i2))
+u(i2, i1) = fl(uac, ubd, s(ia1, ib1, i1))</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="quadratic"><a class="anchor" href="#quadratic"></a>Quadratic Interpolation</h4>
+<div class="paragraph">
+<p><strong>Name</strong><br>
+<strong><code>interpolation_name = "quadratic"</code></strong></p>
+</div>
+<div class="paragraph">
+<p><strong>Description</strong><br>
+General purpose one-dimensional quadratic interpolation method for one coordinate.</p>
+</div>
+<div class="paragraph">
+<p><strong>Interpolation parameter terms</strong><br>
+Optionally the term <code>w</code>, specifying a numerical variable spanning the interpolation subarea dimension.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate compression calculations</strong><br>
+The expression</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>w = fw(ua, ub, u(i), s(i))
+  = (u - (1 - s) * ua - s * ub)/(4 * (1 - s) * s)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>enables the creator of the dataset to calculate the coefficient <code>w</code> from the coordinate values <code>ua</code> and <code>ub</code> at tie points <code>A</code> and <code>B</code> respectively, and the coordinate value <code>u(i)</code> at index <code>i</code> between the tie points <code>A</code> and <code>B</code>.
+If the number of points in the interpolation subarea <code>(ib - ia + 1)</code> is odd, then the data point at index <code>i = (ib + ia)/2</code> shall be selected for this calculation, otherwise the data point at index <code>i = (ib + ia - 1)/2</code> shall be selected.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate uncompression calculations</strong><br>
+The coordinate value <code>u(i)</code> at index <code>i</code> between tie points <code>A</code> and <code>B</code> is calculated from:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>u(i) = fq(ua, ub, w, s(i))
+     = ua + s * (ub - ua + 4 * w * (1 - s))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where <code>ua</code> and <code>ub</code> are the coordinate values at tie points <code>A</code> and <code>B</code> respectively and the coefficient <code>w</code> is available as a term in the <code>interpolation_parameters</code>, or otherwise defaults to <code>0.0</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="quadratic_geo"><a class="anchor" href="#quadratic_geo"></a>Quadratic Interpolation of Geographic Coordinates Latitude and Longitude</h4>
+<div class="paragraph">
+<p><strong>Name</strong><br>
+<strong><code>interpolation_name = "quadratic_latitude_longitude"</code></strong></p>
+</div>
+<div class="paragraph">
+<p><strong>Description</strong><br>
+A one-dimensional quadratic method for interpolation of the geographic coordinates latitude and longitude, typically used for remote sensing products with geographic coordinates on the reference ellipsoid.</p>
+</div>
+<div class="paragraph">
+<p>Requires a pair of latitude and longitude tie point variables, as defined unambiguously in <a href="#latitude-coordinate">[latitude-coordinate]</a> and <a href="#longitude-coordinate">[longitude-coordinate]</a>.
+For each interpolation subarea, none of the tie points defining the interpolation subarea are permitted to coincide.</p>
+</div>
+<div class="paragraph">
+<p>By default, interpolation is performed directly in the latitude and longitude coordinates, but may be performed in three-dimensional cartesian coordinates where required for achieving the desired accuracy.
+This must be indicated by setting the <code>location_use_3d_cartesian</code> flag within the interpolation parameter <code>interpolation_subarea_flags</code> for each interpolation subarea where interpolation in three-dimensional cartesian coordinates is required.</p>
+</div>
+<div class="paragraph">
+<p>The quadratic interpolation coefficients <code>cea = (ce, ca)</code>, stored as interpolation parameters in the product, describe a point <code>P</code> between the tie points <code>A</code> and <code>B</code>, which is equivalent of an additional tie point in the sense that the method will accurately reconstitute the point <code>P</code> in the same way as it accurately reconstitutes the tie points <code>A</code> and <code>B</code>.
+See <a href="#quadratic1">Figure J.3</a> and <a href="#quadratic2">Figure J.4</a>.</p>
+</div>
+<div class="paragraph">
+<p>Although equivalent to a tie point, the coefficients <code>ce</code> and <code>ca</code> have two advantages over tie points.
+Firstly, they can often be stored as a lower precision floating point number compared to the tie points, as <code>ce</code> and <code>ca</code> only describes the position of <code>P</code> relative to the midpoint <code>M</code> between the tie points <code>A</code> and <code>B</code>.
+Secondly, if any of <code>ce</code> and <code>ca</code> do not contribute significantly to the accuracy of the reconstituted points, it can be left out of the data set and its value will default to zero during uncompression.</p>
+</div>
+<div class="paragraph">
+<p>The coefficients may be represented in three different ways:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>For storage in the dataset as the non-dimensional coefficients <code>cea = (ce, ca)</code>, referred to as the parametric representation.
+The component <code>ce</code> is the offset projected on the line from tie point <code>B</code> to tie point <code>A</code> and expressed as a fraction of the distance between <code>A</code> and <code>B</code>.
+The component <code>ca</code> is the offset projected on the line perpendicular to the line from tie point <code>B</code> to tie point <code>A</code> and perpendicular to the plane spanned by <code>va</code> and <code>vb</code>, the vector representations of the two tie points, and expressed as a fraction of the length of <code>A x B</code>.</p>
+</li>
+<li>
+<p>For interpolation in three-dimensional cartesian coordinates as the coefficients <code>cv = (cv.x, cv.y, cv.z)</code>, expressing the offset components along the three-dimensional cartesian axes X, Y and Z respectively.</p>
+</li>
+<li>
+<p>For interpolation in geographic coordinates latitude and longitude as the coefficients <code>cll = (cll.lat, cll.lon)</code>, expressing the offset components along the longitude and latitude directions respectively.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The functions <code>fq()</code> and <code>fw()</code> referenced in the following are defined in <a href="#quadratic">Quadratic Interpolation</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Interpolation parameter terms</strong><br>
+Optionally, any subset of terms <code>ce, ca</code>, each specifying a numerical variable spanning the interpolation subarea dimension.</p>
+</div>
+<div class="paragraph">
+<p>The mandatory term <code>interpolation_subarea_flags</code>, specifying a flag variable spanning the interpolation subarea dimension and including <code>location_use_3d_cartesian</code> in the <code>flag_meanings</code> attribute.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate compression calculations</strong><br>
+First calculate the tie point vector representations from the tie point latitude-longitude representations:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>va = fll2v(lla)
+vb = fll2v(llb)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then calculate the three-dimensional cartesian representation of the interpolation coefficients from the tie points <code>va</code> and <code>vb</code> as well as the point <code>vp(i)</code> at index <code>i</code> between the tie points <code>A</code> and <code>B</code>.
+If the number of points in an interpolation subarea <code>(ib - ia + 1)</code> is odd, then the data point at index <code>i = (ib + ia)/2</code> shall be selected for this calculation, otherwise the data point at index <code>i = (ib + ia - 1)/2</code> shall be selected.</p>
+</div>
+<div class="paragraph">
+<p>The three-dimensional cartesian interpolation coefficients are found from:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>cv = fcv(va, vb, vp(i), s(i))
+   = (fw(va.x, vb.x, vp(i).x, s(i)),
+      fw(va.y, vb.y, vp(i).y, s(i)),
+      fw(va.z, vb.z, vp(i).z, s(i)))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Finally, for storage in the dataset, convert the coefficients to the parametric representation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>cea(is) = (ce(is), ca(is))
+        = fcv2cea(va, vb, cv)
+        = (fdot(cv, fminus(va, vb))/gsqr,
+           fdot(cv, fcross(va, vb))/(rsqr*gsqr))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>vr   = fmultiply(0.5, fplus(va, vb))
+rsqr = fdot(vr, vr)
+vg   = fminus(va, vb)
+gsqr = fdot(vg, vg)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The interpolation parameter term <code>interpolation_subarea_flags(is)</code> shall have the flag <code>location_use_3d_cartesian</code> set if the interpolation subarea intersects the <code>longitude = 180.0</code> or if the interpolation subarea extends into <code>latitude &gt; latitude_limit</code> or <code>latitude &lt; -latitude_limit</code>.
+The value of <code>latitude_limit</code> is set by the data set creator and defines the high latitude areas where interpolation in three-dimensional cartesian coordinates is required for reasons of coordinate reconstitution accuracy.
+The <code>latitude_limit</code> is used solely for setting the flag <code>location_use_3d_cartesian</code>, and is not required in a compressed dataset.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate uncompression calculations</strong><br>
+First calculate the tie point vector representations from the tie point latitude-longitude representations:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>va = fll2v(lla)
+vb = fll2v(llb)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then calculate the three-dimensional cartesian representation of the interpolation coefficients from the parametric representation stored in the dataset using:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>cv = fcea2cv(va, vb, cea(is))
+   = fplus(fmultiply(ce, fminus(va, vb)),
+           fmultiply(ca, fcross(va, vb)),
+           fmultiply(cr, vr))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>vr   = fmultiply(0.5, fplus(va, vb))
+rsqr = fdot(vr, vr)
+cr   = sqrt(1 - ce(is)*ce(is) - ca(is)*ca(is)) - sqrt(rsqr)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the flag <code>location_use_3d_cartesian</code> of the interpolation parameter term <code>interpolation_subarea_flags(is2, is1)</code> is set, use the following expression to reconstitute any point <code>llp(i)</code> between the tie points <code>A</code> and <code>B</code> using interpolation in three-dimensional cartesian coordinates:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>vp(i)  = fqv(va, vb, cv, s(i))
+       = (fq(va.x, vb.x, cv.x, s(i)),
+          fq(va.y, vb.y, cv.y, s(i)),
+          fq(va.z, vb.z, cv.z, s(i)))
+llp(i) = fv2ll(vp(i))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Otherwise, first calculate latitude-longitude representation of the interpolation coefficients:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>cll = fcll(lla, llb, llab)
+    = (fw(lla.lat, llb.lat, llab.lat, 0.5),
+       fw(lla.lon, llb.lon, llab.lon, 0.5))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>llab = fv2ll(fqv(va, vb, cv, 0.5))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then use the following expression to reconstitute any point <code>llp(i)</code> between the tie points <code>A</code> and <code>B</code> using interpolation in latitude-longitude coordinates:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>llp(i) = (llp(i).lat, llp(i).lon)
+       = fqll(lla, llb, cll, s(i))
+       = (fq(lla.lat, llb.lat, cll.lat, s(i)),
+          fq(lla.lon, llb.lon, cll.lon, s(i)))</pre>
+</div>
+</div>
+<div id="quadratic1" class="imageblock text-center text-center">
+<div class="content">
+<img src="../_images/images/ci_quadratic1.svg" alt="ci quadratic1" width="100%">
+</div>
+<div class="title">Figure J.3. With the expansion coefficient <code>ce = 0</code> and the alignment coefficient <code>ca = 0</code>, the method reconstitutes the points at regular intervals along a great circle between tie points <code>A</code> and <code>B</code>.</div>
+</div>
+<div id="quadratic2" class="imageblock text-center text-center">
+<div class="content">
+<img src="../_images/images/ci_quadratic2.svg" alt="ci quadratic2" width="100%">
+</div>
+<div class="title">Figure J.4. With the expansion coefficient <code>ce &gt; 0</code> and the alignment coefficient <code>ca &gt; 0</code>, the method reconstitutes the points at intervals of expanding size (<code>ce</code>) along an arc with an alignment offset (<code>ca</code>) from the great circle between tie points <code>A</code> and <code>B</code>.</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="bi_quadratic_geo"><a class="anchor" href="#bi_quadratic_geo"></a>Biquadratic Interpolation of Geographic Coordinates Latitude and Longitude</h4>
+<div class="paragraph">
+<p><strong>Name</strong><br>
+<strong><code>interpolation_name = "bi_quadratic_latitude_longitude"</code></strong></p>
+</div>
+<div class="paragraph">
+<p><strong>Description</strong><br>
+A two-dimensional quadratic method for interpolation of the geographic coordinates latitude and longitude, typically used for remote sensing products with geographic coordinates on the reference ellipsoid.</p>
+</div>
+<div class="paragraph">
+<p>Requires a pair of latitude and longitude tie point variables, as defined unambiguously in <a href="#latitude-coordinate">[latitude-coordinate]</a> and <a href="#longitude-coordinate">[longitude-coordinate]</a>.
+For each interpolation subarea, none of the tie points defining the interpolation subarea are permitted to coincide.</p>
+</div>
+<div class="paragraph">
+<p>The functions <code>fcv()</code>, <code>fcv2cea()</code>, <code>fcea2cv()</code>, <code>fcll()</code>, <code>fqv()</code> and <code>fqll()</code> referenced in the following are defined in <a href="#quadratic_geo">Quadratic Interpolation of Geographic Coordinates Latitude and Longitude</a>.
+As for that method, interpolation is performed directly in the latitude and longitude coordinates or in three-dimensional cartesian coordinates, where required for achieving the desired accuracy.
+Similarly, it shares the three different representations of the quadratic interpolation coefficients, the parametric representation <code>cea = (ce, ca)</code> for storage in the dataset, <code>cll = (cll.lat, cll.lon)</code> for interpolation in geographic coordinates latitude and longitude and <code>cv = (cv.x, cv.y, cv.z)</code> for interpolation in three-dimensional cartesian coordinates.</p>
+</div>
+<div class="paragraph">
+<p>The parametric representation of the interpolation coefficients, stored in the interpolation parameters <code>ce1</code>, <code>ca1</code>, <code>ce2</code>, <code>ca2</code>, <code>ce3</code> and <code>ca3</code>, is equivalent to five additional tie points for the interpolation subarea as shown in <a href="#quadratic3">Figure J.5</a>, which also shows the orientation and indices of the parameters.</p>
+</div>
+<div class="paragraph">
+<p><strong>Interpolation parameter terms</strong><br>
+Optionally, any subset of terms <code>ce1</code> and <code>ca1</code>, each specifying a numerical variable spanning the subsampled dimension 2 and the interpolation subarea dimension 1.</p>
+</div>
+<div class="paragraph">
+<p>Optionally, any subset of terms <code>ce2</code> and <code>ca2</code>, each specifying a numerical variable spanning the interpolation subarea dimension 2 and the subsampled dimension 1.</p>
+</div>
+<div class="paragraph">
+<p>Optionally, any subset of terms <code>ce3</code> and <code>ca3</code>, each specifying a numerical variable spanning the interpolation subarea dimension 2 and the interpolation subarea dimension 1.</p>
+</div>
+<div class="paragraph">
+<p>The mandatory term <code>interpolation_subarea_flags</code>, specifying a flag variable spanning the interpolation subarea dimension 2 and the interpolation subarea dimension 1 and including <code>location_use_3d_cartesian</code> in the <code>flag_meanings</code> attribute.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate compression calculations</strong><br>
+First calculate the tie point vector representations from the tie point latitude-longitude representations:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>va = fll2v(lla)
+vb = fll2v(llb)
+vc = fll2v(llc)
+vd = fll2v(lld)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then calculate the three-dimensional cartesian representation of the interpolation coefficients sets from the tie points as well as a point <code>vp(i2, i1)</code> between the tie points.
+If the number of points in the first dimension of the interpolation subarea <code>(ib1 - ia1 + 1)</code> is odd, then the data point at index i1 = <code>(ib1 + ia1)/2</code> shall be selected for this calculation, otherwise the data point at index <code>i1 = (ib1 + ia1 - 1)/2</code> shall be selected.
+If the number of points in the second dimension of the interpolation subarea <code>(ic2 - ia2 + 1)</code> is odd, then the data point at index <code>i2 = (ic2 + ica)/2</code> shall be selected for this calculation, otherwise the data point at index <code>i2 = (ic2 + ia2 - 1)/2</code> shall be selected.</p>
+</div>
+<div class="paragraph">
+<p>Using the selected <code>(i2, i1)</code>, the three-dimensional cartesian interpolation coefficients are found from:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>s1    = s(ia1, ib1, i1)
+s2    = s(ia2, ic2, i2)
+vac   = fll2v(ll(i2, ia1))
+vbd   = fll2v(ll(i2, ib1))
+cv_ac = fcv(va, vc, vac, s2)
+cv_bd = fcv(vb, vd, vbd, s2)
+cv_ab = fcv(va, vb, fll2v(ll(ia2, i1)), s1)
+cv_cd = fcv(vc, vd, fll2v(ll(ic2, i1)), s1)
+cv_zz = fcv(vac, vbd, fll2v(ll(i2, i1)), s1)
+vz    = fqv(vac, vbd, cv_zz, 0.5)
+vab   = fqv(va, vb, cv_ab, 0.5)
+vcd   = fqv(vc, vd, cv_cd, 0.5)
+cv_z  = fcv(vab, vcd, vz, s2)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Finally, before storing them in the dataset&#8217;s interpolation parameters, convert the coefficients to the parametric representation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>cea1(tpi2, is1)   = fcv2cea(va, vb, cv_ab)
+cea1(tpi2+1, is1) = fcv2cea(vc, vd, cv_cd)
+cea2(is2, tpi1)   = fcv2cea(va, vc, cv_ac)
+cea2(is2, tpi1+1) = fcv2cea(vb, vd, cv_bd)
+cea3(is2, is1)    = fcv2cea(vab, vcd, cv_z)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The interpolation parameter term <code>interpolation_subarea_flags(is2, is1)</code> shall have the flag <code>location_use_3d_cartesian</code> set if the interpolation subarea intersects the <code>longitude = 180.0</code> or if the interpolation subarea extends into <code>latitude &gt; latitude_limit</code> or <code>latitude &lt; -latitude_limit</code>.
+The value of <code>latitude_limit</code> is set by the data set creator and defines the high latitude areas where interpolation in three-dimensional cartesian coordinates is required for reasons of coordinate reconstitution accuracy.
+The <code>latitude_limit</code> is used solely for setting the flag <code>location_use_3d_cartesian</code>, and is not required in a compressed dataset.</p>
+</div>
+<div class="paragraph">
+<p><strong>Coordinate uncompression calculations</strong><br>
+First calculate the tie point vector representations from the tie point latitude-longitude representations:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>va = fll2v(lla)
+vb = fll2v(llb)
+vc = fll2v(llc)
+vd = fll2v(lld)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then calculate the three-dimensional cartesian representation of the interpolation coefficient sets from the parametric representation stored in the dataset:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>cv_ac = fcea2cv(va, vc, cea2(is2, tpi1))
+cv_bd = fcea2cv(vb, vd, cea2(is2, tpi1 + 1))
+vab   = fqv(va, vb, fcea2cv(va, vb, cea1(tpi2, is1)), 0.5)
+vcd   = fqv(vc, vd, fcea2cv(vc, vd,  cea1(tpi2 + 1, is1)), 0.5)
+cv_z  = fcea2cv(vab, vcd, cea3(is2, is1))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If the flag <code>location_use_3d_cartesian</code> of the interpolation parameter term <code>interpolation_subarea_flags</code> is set, use the following expression to reconstitute any point <code>llp(i2, i1)</code> between the tie points <code>A</code> and <code>B</code> using interpolation in three-dimensional cartesian coordinates:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>llp(i2, i1) = fv2ll(fqv(vac, vbd, cv_zz, s(ia1, ib1, i1)))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>s2    = s(ia2, ic2, i2)
+vac   = fqv(va, vc, cv_ac, s2)
+vbd   = fqv(vb, vd, cv_bd, s2)
+vz    = fqv(vab, vcd, cv_z, s2)
+cv_zz = fcv(vac, vbd, vz, 0.5)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Otherwise, first calculate latitude-longitude representation of the interpolation coefficients:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>llc_ac = fcll(lla, llc, fv2ll(fqv(va, vc, cv_ac, 0.5)))
+llc_bd = fcll(llb, lld, fv2ll(fqv(vb, vd, cv_bd, 0.5)))
+llab   = fv2ll(vab)
+llcd   = fv2ll(vcd)
+llc_z  = fcll(llab, llcd, fv2ll(fqv(vab, vcd, cv_z, 0.5)))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then use the following expression to reconstitute any point <code>llp(i2, i1)</code> in the interpolation subarea using interpolation in latitude-longitude coordinates:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>llp(i2, i1) = fqll(llac, llbd, cl_zz, s(ia1, ib1, i1))</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>s2    = s(ia2, ic2, i2)
+llac  = fqll(lla, llc, llc_ac, s2)
+llbd  = fqll(llb, lld, llc_bd, s2)
+llz   = fqll(llab, llcd, llc_z, s2)
+cl_zz = fcll(llac, llbd, llz)</pre>
+</div>
+</div>
+<div id="quadratic3" class="imageblock text-center text-center">
+<div class="content">
+<img src="../_images/images/ci_quadratic3.svg" alt="ci quadratic3" width="50%">
+</div>
+<div class="title">Figure J.5. The parametric representation of the interpolation coefficients <code>cea = (ce, ca)</code>, stored in the interpolation parameters <code>ce1</code>, <code>ca1</code>, <code>ce2</code>, <code>ca2</code>, <code>ce3</code> and <code>ca3</code>, is equivalent to five additional tie points for the interpolation subarea. Shown with parameter orientation and indices.</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="coordinate-compression-steps"><a class="anchor" href="#coordinate-compression-steps"></a>Coordinate Compression Steps</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Step</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identify the coordinate and auxillary coordinate variables for which tie point and interpolation variables are required.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Identify non-overlapping subsets of the coordinate variables to be interpolated by the same interpolation method.
+For each coordinate variable subset, create an interpolation variable and specify the selected interpolation method using the <strong><code>interpolation_name</code></strong> attribute of the interpolation variable.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-interpolation-variable">[compression-by-coordinate-subsampling-interpolation-variable]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each coordinate variable subset, add the coordinates variable subset and the corresponding interpolation variable name to the the <strong><code>coordinate_interpolation</code></strong> attribute of the data variable.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-coordinate-interpolation-attribute">[compression-by-coordinate-subsampling-coordinate-interpolation-attribute]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each coordinate variable subset, identify the set of interpolated dimensions and the set of non-interpolated dimensions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-dimensions">[compression-by-coordinate-subsampling-dimensions]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each set of the interpolated dimensions, identify the continuous areas and select the interpolation subareas and the tie points, taking into account the required coordinate reconstitution accuracy when selecting the density of tie points.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas">[compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each of the interpolated dimensions, add the interpolated dimension, the corresponding subsampled dimension and, if required by the selected interpolation method, its corresponding interpolation subarea dimension to the <strong><code>tie_point_mapping</code></strong> attribute of the interpolation variable.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-point-mapping-attribute">[compression-by-coordinate-subsampling-tie-point-mapping-attribute]</a><br>
+<a href="#compression-by-coordinate-subsampling-tie-point-dimension-mapping">[compression-by-coordinate-subsampling-tie-point-dimension-mapping]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each of the interpolated dimensions, record the location of each identified tie point in a tie point index variable.
+For each interpolated dimension, add the tie point index variable name to the <strong><code>tie_point_mapping</code></strong> attribute of the interpolation variable.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-point-mapping-attribute">[compression-by-coordinate-subsampling-tie-point-mapping-attribute]</a><br>
+<a href="#compression-by-coordinate-subsampling-tie-point-index-mapping">[compression-by-coordinate-subsampling-tie-point-index-mapping]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each of the target coordinate and auxillary coordinate variables, create the corresponding tie point coordinate variable and copy the coordinate values from the target domain coordinate variables to the tie point variables for the target domain indices identified by the tie point index variable.
+Repeat this step for each combination of indices of the non-interpolated dimensions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-point-mapping-attribute">[compression-by-coordinate-subsampling-tie-point-mapping-attribute]</a><br>
+<a href="#compression-by-coordinate-subsampling-tie-point-index-mapping">[compression-by-coordinate-subsampling-tie-point-index-mapping]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each of the target coordinate and auxillary coordinate variable having a <strong><code>bounds</code></strong> attribute, add the <strong><code>bounds_tie_points</code></strong> attribute to the tie point coordinate variable and create the bounds tie point variable.
+For each continuous area, copy the selected set of bounds tie points values from the target domain bounds variable to the bounds tie point variable for the target domain indices identified by the tie point index variable.
+Repeat this step for each combination of indices of the non-interpolated dimensions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-interpolation-of-cell-boundaries">[compression-by-coordinate-subsampling-interpolation-of-cell-boundaries]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If required by the selected interpolation method, follow the steps defined for the method in <a href="#interpolation-methods">Section J.3, "Interpolation Methods"</a> to create any required interpolation parameter variables.
+As relevant, create the  <strong><code>interpolation_parameters</code></strong> attribute and populate it with the interpolation parameter variables.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-interpolation-variable">[compression-by-coordinate-subsampling-interpolation-variable]</a><br>
+<a href="#interpolation-methods">Section J.3, "Interpolation Methods"</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optionally, check the consistency of the original coordinates and the reconstructed coordinates and add a <strong><code>comments</code></strong> attribute to one or more of the tie point coordinate variables reporting key figures like maximum error, mean error, etc.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="coordinate-uncompression-steps"><a class="anchor" href="#coordinate-uncompression-steps"></a>Coordinate Uncompression Steps</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Step</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">From the <strong><code>coordinate_interpolation</code></strong> attribute of the data variable, identify the coordinate and auxillary coordinate variable subsets, for which tie point interpolation is required, and the interpolation variable corresponding to each subset.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-coordinate-interpolation-attribute">[compression-by-coordinate-subsampling-coordinate-interpolation-attribute]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each coordinate variable subset, identify the interpolation method from the
+<strong><code>interpolation_name</code></strong> attribute of the interpolation variable.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-interpolation-variable">[compression-by-coordinate-subsampling-interpolation-variable]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each coordinate variable subset, identify the set of interpolated dimensions and the set of non-interpolated dimensions from the <strong><code>tie_point_mapping</code></strong> attribute of the interpolation variable.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-point-mapping-attribute">[compression-by-coordinate-subsampling-tie-point-mapping-attribute]</a><br>
+<a href="#compression-by-coordinate-subsampling-tie-point-dimension-mapping">[compression-by-coordinate-subsampling-tie-point-dimension-mapping]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">From the <strong><code>tie_point_mapping</code></strong> attribute of the interpolation variable, identify for each of the interpolated dimensions the corresponding subsampled dimension and, if defined, the corresponding interpolation subarea dimension.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-point-mapping-attribute">[compression-by-coordinate-subsampling-tie-point-mapping-attribute]</a><br>
+<a href="#compression-by-coordinate-subsampling-tie-point-dimension-mapping">[compression-by-coordinate-subsampling-tie-point-dimension-mapping]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">From the tie point index variables referenced in the <strong><code>tie_point_mapping</code></strong> attribute of the interpolation variable, identify the location of the tie points in the corresponding interpolated dimension.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-point-mapping-attribute">[compression-by-coordinate-subsampling-tie-point-mapping-attribute]</a><br>
+<a href="#compression-by-coordinate-subsampling-tie-point-index-mapping">[compression-by-coordinate-subsampling-tie-point-index-mapping]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each of the interpolated dimensions, identify pairs of adjacent indices in the tie point index variable with index values differing by more than one, each index pair defining the extend of an interpolation subarea in that dimension.
+A full interpolation subarea is defined by one such index pair per interpolated dimension, with combinations of one index from each pair defining the interpolation subarea tie points.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas">[compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">As required by the selected interpolation method, identify the interpolation parameter variables from the interpolation variable attribute <strong><code>interpolation_parameters</code></strong>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-interpolation-parameters">[compression-by-coordinate-subsampling-interpolation-parameters]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each of the tie point coordinate and auxillary coordinate variables, create the corresponding target coordinate variable.
+For each interpolation subarea, apply the interpolation method, as described in <a href="#interpolation-methods">Section J.3, "Interpolation Methods"</a>, to reconstitute the target domain coordinate values and store these in the target domain coordinate variables.
+Repeat this step for each combination of indices of the non-interpolated dimensions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-tie-point-mapping-attribute">[compression-by-coordinate-subsampling-tie-point-mapping-attribute]</a><br>
+<a href="#interpolation-methods">Section J.3, "Interpolation Methods"</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For each of the tie point coordinate and auxillary coordinate variables having a <strong><code>bounds_tie_points</code></strong> attribute, add the <strong><code>bounds</code></strong> attribute to the target coordinate variable and create the target domain bounds variable.
+For each interpolation subarea, apply the interpolation method to reconstitute the target domain bound values and store these in the target domain bound variables.
+Repeat this step for each combination of indices of the non-interpolated dimensions.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#compression-by-coordinate-subsampling-interpolation-of-cell-boundaries">[compression-by-coordinate-subsampling-interpolation-of-cell-boundaries]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If auxiliary coordinate variables have been reconstituted, then, if not already present, add a <strong><code>coordinates</code></strong> attribute to the data variable and add to the attribute the list of the names of the reconstituted auxiliary coordinate variables.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#coordinate-system">[coordinate-system]</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
