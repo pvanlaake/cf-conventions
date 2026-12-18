@@ -1,0 +1,25 @@
+= Part II: Encodings
+
+The CF Metadata Conventions are defined in formal terms in Part I of this document.
+This part II contains guidance to apply the conventions to specific data formats.
+
+The CF Metadata Conventions have been developed originally for the netCDF file format, while recognizing the possibility to apply them to other data formats as well.
+Starting in 2026 efforts have been undertaken to do just that, with an initial focus on the Zarr format.
+This sections contains the encoding of the conventions for netCDF and Zarr.
+
+The xref:encodings/netcdf/index.adoc[netCDF encoding] is the reference encoding for the CF Metadata Conventions.
+It is the only encoding that captures all features of the conventions.
+
+The xref:encodings/zarr/index.adoc[Zarr encoding] covers a subset of the conventions.
+The subset encompasses the most commonly used features of the conventions, including the description of the data variables, their coordinate system, and related objects.
+
+Encodings for other data formats may be added in the future, if there is an established need for that.
+Proponents of such additional encodings should present a proposal at the link:$$https://github.com/cf-convention/discuss$$[discussion forum^] of the CF conventions GitHub repository.
+
+Both encodings use the following structure to describe the conventions:
+
+* Identification of the dataset and its contents
+* Coordinate system and related objects
+* Description of data variables and their properties
+* Alternative grids and data compression
+* Discrete sampling geometries

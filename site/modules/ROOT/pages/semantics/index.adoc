@@ -1,0 +1,58 @@
+= Part I: Conventions
+
+Part I describes what the CF conventions mean, independent of the encoding in which a dataset is described.
+Normative text, which states the precise requirements of the conventions, is shown in a shaded box, as below.
+
+// Hand-written sample in the same form as the boxes generated from
+// partials/conventions.adoc; it is not a convention and has no entry there.
+[.normative#req-sample]
+.[.visually-hidden]##Normative: ##Sample
+--
+[.convention-entry]
+[[req-sample-1]]*X.1 Not a requirement*
+
+This text MUST NOT be interpreted as a normative requirement.
+It is included to illustrate the use of the style for normative text.
+
+[.convention-entry]
+[[req-sample-2]]*X.2 Requirement keywords*
+
+Capitalised words in normative text MUST be interpreted as <<bcp14,BCP 14 requirement keywords>>.
+
+[.convention-relations]
+Depends on: xref:semantics/identification.adoc#conv-identification-conventions[I.1 Conventions attribute].
+--
+
+Everything outside such a box is informative text and gives examples.
+
+[[bcp14]]
+== Requirement keywords
+
+Normative text uses a small set of keywords to say how strict a requirement is.
+These keywords come from BCP 14, the Internet standard that defines them, consisting of link:$$https://www.rfc-editor.org/rfc/rfc2119$$[RFC 2119^] and link:$$https://www.rfc-editor.org/rfc/rfc8174$$[RFC 8174^].
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 when, and only when, they appear in all capitals, as shown here.
+
+Written in lower case, the same words have their ordinary English meaning and state no requirement.
+
+[cols="2,5",options="header"]
+|===
+| Keyword | Meaning
+
+| MUST, REQUIRED, SHALL
+| An absolute requirement. A dataset that does not meet it does not conform.
+
+| MUST NOT, SHALL NOT
+| An absolute prohibition.
+
+| SHOULD, RECOMMENDED
+| Do this, unless there is a valid reason not to in a particular case. The consequences of not doing it must be understood and weighed carefully first.
+
+| SHOULD NOT, NOT RECOMMENDED
+| Do not do this, unless there is a valid reason to in a particular case, where it is acceptable or even useful. The consequences must be understood and weighed carefully first.
+
+| MAY, OPTIONAL
+| Truly optional: a dataset may or may not do this. Software reading the data must be prepared for presence or absence of the feature.
+|===
+
+The keywords in each row mean the same.

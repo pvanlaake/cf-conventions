@@ -1,0 +1,184 @@
+= Data types
+
+The data types of the CF conventions are stored in the netCDF data types given in the table below.
+
+[cols="2,5",options="header"]
+|===
+| Data type | netCDF data type
+
+| logical
+| No netCDF data type; see the note below.
+
+| integer
+| **`byte`**, **`unsigned byte`**, **`short`**, **`unsigned short`**, **`int`**, **`unsigned int`**, **`int64`**, **`unsigned int64`**
+
+| floating point
+| **`float`** or **`real`** (single precision), **`double`** (double precision)
+
+| string
+| **`string`**, or an array of **`char`**
+|===
+
+NOTE: To be discussed. The netCDF data types do not include a logical type.
+A logical data variable could be stored as a variable of type **`byte`** with attributes **`flag_values = 0b, 1b`** and **`flag_meanings = "false true"`**.
+
+[[data-types]]
+== netCDF data types
+
+Data variables must be one of the following data types: **`string`**, **`char`**, **`byte`**, **`unsigned byte`**, **`short`**, **`unsigned short`**, **`int`**, **`unsigned int`**, **`int64`**, **`unsigned int64`**, **`float`** or **`real`**, and **`double`** (which are all the link:$$https://docs.unidata.ucar.edu/nug/current/md_types.html$$[netCDF external data types^] supported by netCDF-4).
+The **`string`** type, which has variable length, is only available in files using the netCDF version 4 (netCDF-4) format.
+The **`char`** and **`string`** types are not intended for numeric data.
+One byte numeric data should be stored using the **`byte`** or **`unsigned byte`** data types.
+It is possible to treat the **`byte`** and **`short`** types as unsigned by using the convention of indicating the unsigned range using the **`valid_min`**, **`valid_max`**, or **`valid_range`** attributes.
+In many situations, any integer type may be used.
+When the phrase "integer type" is used in this document, it should be understood to mean **`byte`**, **`unsigned byte`**, **`short`**, **`unsigned short`**, **`int`**, **`unsigned int`**, **`int64`**, or **`unsigned int64`**.
+
+A text string can be stored either in a variable-length **`string`** or in a fixed-length **`char`** array.
+In both cases, text strings must be represented in Unicode Normalization Form C (NFC, link:$$https://www.unicode.org/versions/Unicode16.0.0/UnicodeStandard-16.0.pdf$$[section 3.11^] and link:$$https://unicode.org/reports/tr15$$[Annex 15^] of the Unicode standard) and encoded according to UTF-8.
+A text string consisting only of ASCII characters is guaranteed to conform with this requirement, because the ASCII characters are a subset of Unicode, and their NFC UTF-8 encodings are the same as their one-byte ASCII codes (decimal 0-127, hexadecimal `00`-`7F`).
+The trailing dimension of a `char` array must be large enough for the longest text string in the array, measured in bytes of its UTF-8 encoding rather than in number of characters.
+
+Before version 1.12, CF did not require UTF-8 encoding, and did not provide or endorse any convention to record what encoding was used.
+However, if the text string is stored in a **`char`** variable, the encoding might be recorded by the **`_Encoding`** attribute, although this is not a CF or NUG convention.
+
+An __n__-dimensional array of strings may be implemented as a variable or an attribute of type **`string`** with _n_ dimensions (only _n_=1 is allowed for an attribute) or as a variable of type **`char`** with _n_+1 dimensions, where the most rapidly varying dimension (the last dimension in CDL order) is large enough to contain the longest string in the variable.
+For example, a **`char`** variable containing the names of the months would be dimensioned (12,9) in order to accommodate "September", the month with the longest name.
+The other strings, such as "May", would be padded with trailing NULL or space characters so that every array element is filled.
+A **`string`** variable to store the same information would be dimensioned (12), with each element of the array containing a string of the appropriate length.
+The CDL example below shows one variable of each type.
+
+[[char-and-string-variables-ex]]
+[caption="Example X.X. "]
+.String Variable Representations
+====
+----
+dimensions:
+  strings = 30 ;
+  strlen = 10 ;
+variables:
+  char char_variable(strings, strlen) ;
+    char_variable:long_name = "strings of type char" ;
+  string str_variable(strings) ;
+    str_variable:long_name = "strings of type string" ;
+----
+====
+
+The examples in this document that use string-valued variables alternate between these two forms.
+
+[[packed-data]]
+== Packed data
+
+At the current time the netCDF interface does not provide for packing data.
+However a simple packing may be achieved through the use of the optional attributes **`scale_factor`** and **`add_offset`**.
+After the data values of a variable have been read, they are to be multiplied by the **`scale_factor`**, and have **`add_offset`** added to them.
+If both attributes are present, the data are scaled before the offset is added.
+When scaled data are written, the application should first subtract the offset and then divide by the scale factor.
+The units of a variable should be representative of the unpacked data.
+
+When packed data is written, the **`scale_factor`** and **`add_offset`** attributes must be of the same type as the unpacked data, which must be either **`float`** or **`double`**.
+Data of type **`float`** must be packed into one of these types: **`byte`**, **`unsigned byte`**, **`short`**, **`unsigned short`**.
+Data of type **`double`** must be packed into one of these types: **`byte`**, **`unsigned byte`**, **`short`**, **`unsigned short`**, **`int`**, **`unsigned int`**.
+
+When packed data is read, it should be unpacked to the type of the **`scale_factor`** and **`add_offset`** attributes, which must have the same type if both are present.
+For guidance only, it is suggested that packed data which does not conform to the rules of this section regarding the types of the data variable and attributes should be unpacked to **`double`** type, in order to minimise the risk of loss of precision.
+
+When data to be packed contains missing values the attributes that indicate missing values (**`_FillValue`**, **`valid_min`**, **`valid_max`**, **`valid_range`**) must be of the same data type as the packed data.
+See section 2.5.1 "Missing data, valid and actual range of data" for a discussion of how applications should treat variables that have attributes indicating both missing values and transformations defined by a scale and/or offset.
+
+// TODO: replace the reference to section 2.5.1 with an xref once the missing data topic is added.
+
+[[quantization]]
+== Quantization
+
+The CF conventions of this section define a metadata framework to record quantization properties alongside quantized floating-point data variables.
+The conditions under which quantization may be used and the description of the quantization algorithms are given in xref:semantics/datatypes.adoc#quantization[Part I].
+
+[[quantization-variables]]
+=== Quantization variables
+
+A quantization variable describes a quantization algorithm via a collection of attached attributes.
+It is of arbitrary type since it contains no data.
+Its purpose is to act as a container for the generic attributes of a quantization algorithm.
+Quantization variables are required to have at least two attributes: **`algorithm`** and **`implementation`**.
+
+The **`algorithm`** attribute names a specific quantization algorithm.
+Four quantization algorithms are currently recognized: BitRound, BitGroom, DigitRound, and Granular BitRound.
+The controlled vocabulary for these algorithms thus consists of **`bitround`**, **`bitgroom`**, **`digitround`**, and **`granular_bitround`**.
+See xref:semantics/datatypes.adoc#quantization-algorithms-description[Part I] for a brief summary of these algorithms.
+
+The second attribute required in a quantization variable is **`implementation`**.
+This attribute contains unstandardized text that concisely conveys the algorithm provenance including the name of the library or client that performed the quantization, the software version, and any other information required to disambiguate the source of the algorithm employed.
+The text must take the form "_software-name_ version _version-string_ [( _optional-information_ )]" such as **`libnetcdf version 4.9.2`** in <<example-quantization-nsb-libnetcdf>>.
+
+[[per-variable-quantization-attributes]]
+=== Per-variable quantization attributes
+
+Each data variable that has been quantized must include at least two attributes to describe the quantization.
+First, all such data variables must have a **`quantization`** attribute containing the name of the quantization variable describing the algorithm.
+Second, all such variables must record the specific parameter value used in the quantization algorithm.
+
+All data variables quantized by BitRound must record the NSB in the **`quantization_nsb`** attribute.
+Thus **`quantization_nsb`** is an integer type attribute with **`1 \<= NSB \<= 23`** for data type **`float`** or **`real`**, and **`1 \<= NSB \<= 52`** for data type **`double`**.
+
+All data variables quantized by BitGroom, Granular BitRound, or DigitRound must have a corresponding attribute **`quantization_nsd`**.
+The value of **`quantization_nsd`** is an integer with **`1 \<= NSD \<= 7`** for data type **`float`** or **`real`**, and **`1 \<= NSD \<= 15`** for data type **`double`**.
+
+[[example-quantization-nsb-libnetcdf]]
+[caption="Example X.X. "]
+.Quantization performed by BitRound algorithm in libnetcdf
+====
+----
+  variables:
+    char quantization_info ;
+      quantization_info:algorithm = "bitround" ;
+      quantization_info:implementation = "libnetcdf version 4.9.2" ;
+
+    float ps(time, lat, lon) ;
+      ps:_QuantizeBitRoundNumberOfSignificantBits = 9 ;
+      ps:quantization = "quantization_info" ;
+      ps:quantization_nsb = 9 ;
+      ps:standard_name = "surface_air_pressure" ;
+      ps:units = "Pa" ;
+----
+Note how the same NSB is reported in two attributes of the data variable **`ps`**.
+The quantization variable (**`quantization_info`**) **`implementation`** attribute reveals that the netCDF library applied the BitRound algorithm.
+The netCDF library wrote the system-defined **`_QuantizeBitRoundNumberOfSignificantBits`** attribute (link:$$https://doi.org/10.5065/D6H70CW6$$[NetCDF^]) which contains the same parameter value as the CF **`quantization_nsb`** attribute (see the main text for further details).
+====
+
+[[example-quantization-nsd-multiple-variables-nco]]
+[caption="Example X.X. "]
+.Quantization performed by Granular BitRound algorithm in NCO
+====
+Quantization of different variables to different levels often makes good scientific sense.
+Here the pressure variable **`ps`** has four significant digits of precision while the temperature variable **`ts`** retains only three significant digits.
+----
+  variables:
+    char quantization_info ;
+      quantization_info:algorithm = "granular_bitround" ;
+      quantization_info:implementation = "NCO version 5.2.7" ;
+
+    float ps(time, lat, lon) ;
+      ps:standard_name = "surface_air_pressure" ;
+      ps:units = "Pa" ;
+      ps:quantization = "quantization_info" ;
+      ps:quantization_nsd = 4 ;
+
+    float ts(time) ;
+      ts:standard_name = "surface_temperature" ;
+      ts:units = "K" ;
+      ts:quantization = "quantization_info" ;
+      ts:quantization_nsd = 3 ;
+----
+Both variables were quantized by the same algorithm and so utilize the same quantization variable.
+**`quantization_info`** reveals that the Granular BitRound algorithm in NCO performed the quantization.
+Since the netCDF library did not perform the quantization, there is no system-defined underscored quantization attribute.
+====
+
+[[quantization-netcdf-library]]
+=== Quantization by the netCDF library
+
+The netCDF C and Fortran libraries can directly invoke BitRound, BitGroom, and Granular BitRound (link:$$https://doi.org/10.5065/D6H70CW6$$[NetCDF^]).
+The netCDF library attaches a long, system-defined attribute to every data variable that it quantizes, such as **`_QuantizeBitRoundNumberOfSignificantBits = 9`** in <<example-quantization-nsb-libnetcdf>>.
+The leading underscore indicates that the netCDF library wrote this attribute (link:$$https://docs.unidata.ucar.edu/nug/current/index.html$$[NUG^]).
+Any variable that has the library-defined attribute must, in addition, contain the corresponding CF metadata.
+<<example-quantization-nsd-multiple-variables-nco>> shows how the CF metadata might appear for other (non-netCDF library) implementations of quantization algorithms.

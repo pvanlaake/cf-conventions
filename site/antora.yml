@@ -1,0 +1,14 @@
+name: cf
+title: CF Metadata Conventions
+version: ~
+nav:
+- modules/ROOT/nav.adoc
+ext:
+  collector:
+    scan:
+    - dir: "~+"
+      files: app?.adoc
+      into: modules/ROOT/pages/appendices
+    - dir: "~+"
+      files: images/*.svg
+      into: modules/ROOT/images

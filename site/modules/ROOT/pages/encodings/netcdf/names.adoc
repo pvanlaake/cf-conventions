@@ -1,0 +1,8 @@
+= Naming conventions
+
+CF elements include variables, dimensions, attributes and groups.
+
+Note that this naming convention is in conformance with the COARDS conventions, but is more restrictive than the netCDF interface which allows almost all Unicode characters encoded as multibyte UTF-8 characters (link:$$https://docs.unidata.ucar.edu/nug/current/file_format_specifications.html$$[NUG Appendix B]).
+The netCDF interface also allows leading underscores in names, but the NUG states that this is reserved for system use.
+
+The CF conventions do not describe how to use multiple languages simultaneously in the attributes of a single data variable or group, also known as _localization_.

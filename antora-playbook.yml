@@ -1,0 +1,25 @@
+site:
+  title: CF Metadata Conventions (semantics dev branch)
+  start_page: cf::index.adoc
+content:
+  sources:
+  - url: .
+    branches: HEAD
+    start_path: site
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  supplemental_files: ./site/supplemental-ui
+output:
+  clean: true
+  dir: build/site
+
+antora:
+  extensions:
+  - '@antora/collector-extension'
+  - ./site/extensions/appendix-letter.js
+  - ./site/extensions/cf-version.js
+  - ./site/extensions/conventions.js
+  - ./site/extensions/normative-regions.js
+  - ./site/extensions/encoding-links.js

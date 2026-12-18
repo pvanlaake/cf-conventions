@@ -1,0 +1,8 @@
+= Naming conventions
+
+CF elements include data arrays, coordinate system constructs, attributes and groups.
+
+All string data in Zarr uses the UTF-8 encoding.
+
+The CF conventions do not describe how to use multiple languages simultaneously in the attributes of a single data array or group, also known as _localization_.
+It is recommended to use the link:$$https://github.com/R-CF/zarr_convention_lan$$[lan^] Zarr convention when localization of attribute contents is used.

@@ -1,0 +1,127 @@
+= Data types
+
+convention::conv-datatypes[]
+
+== Data types
+
+The data type of a data variable describes the values that the data variable holds, not how those values are stored.
+The CF conventions recognise four data types, each with one or more sizes.
+The size determines the domain of values that a data variable of that data type can hold.
+
+[#tab-datatypes,cols="2,3,5",options="header"]
+|===
+| Data type | Sizes | Domain of values
+
+| logical
+| -
+| The values _true_ and _false_.
+
+| integer
+| 8, 16, 32 or 64 bits, signed or unsigned
+| Signed integers of _n_ bits hold the integer values from -2^_n_-1^ to 2^_n_-1^-1.
+Unsigned integers of _n_ bits hold the integer values from 0 to 2^_n_^-1.
+
+| floating point
+| single precision (32 bits) or double precision (64 bits)
+| The values of the binary32 (single precision) and binary64 (double precision) formats of link:$$https://doi.org/10.1109/IEEESTD.2019.8766229$$[IEEE 754^].
+Single precision values have 23 explicitly represented mantissa bits, equivalent to about 7 significant decimal digits.
+Double precision values have 52 explicitly represented mantissa bits, equivalent to about 15 significant decimal digits.
+
+| string
+| variable length
+| A sequence of Unicode characters.
+|===
+
+When the phrase "integer type" is used in this document, it should be understood to mean any of the sizes of the integer data type.
+
+The **`logical`** data type may only be used for attribute data, not for data variables.
+
+NOTE: To be discussed. The logical data type is newly introduced.
+Previously, a logical variable could only be described as a flag variable of an integer type.
+
+The **`string`** data type is not intended for numeric data.
+
+A text string consisting only of ASCII characters is guaranteed to conform with the requirement of Unicode Normalization Form C (NFC, link:$$https://www.unicode.org/versions/Unicode16.0.0/UnicodeStandard-16.0.pdf$$[section 3.11^] and link:$$https://unicode.org/reports/tr15$$[Annex 15^] of the Unicode standard), because the ASCII characters are a subset of Unicode.
+
+NOTE: Complex numbers and half-precision (16 bit) floating-point numbers are not supported, even though some encodings could store them.
+
+== Data type and stored type
+
+An encoding may store the values of a data variable in a type other than its data type, as long as the encoding defines how to recover the values of the data type.
+Examples are text strings stored as fixed-length arrays of characters and packed floating-point data stored as integers.
+Software reading a dataset must apply the rules of the encoding to obtain the values of the data type.
+
+== Precision of floating-point data
+
+A floating-point data type has a nominal precision that is set by its size, as given in the table of data types.
+The values of a floating-point data variable may have a precision that is lower than the nominal precision of its data type.
+The CF conventions describe two ways of reducing precision:
+
+* xref:#packed-data[Packing] reduces the precision of the data to a fixed _absolute_ value throughout the range of the data.
+* xref:#quantization[Quantization] reduces the precision of the data to a fixed _relative_ value, i.e. to a number of significant bits or digits.
+
+Precision describes the values as they are stored in the dataset.
+It is an upper bound on the information that the values contain.
+It is not a statement about the accuracy or the uncertainty of the data, which may be much lower.
+A variable that is computed from a packed or quantized data variable does not inherit the precision properties of the data variable that it was computed from.
+
+[[packed-data]]
+=== Packed data
+
+Packing means altering the data in a way that reduces its precision (but has no other effect on accuracy).
+The packed values are stored in an integer type, together with a scale factor and an offset that are used to recover the unpacked floating-point values.
+The precision of the unpacked data is bounded by the scale factor, which is the difference between two adjacent values that can be represented.
+The range of the data that can be represented is set by the size of the integer type that is used to store the packed data.
+
+A data producer will usually select the scale factor such that the range of the data fits the selected integer type.
+The resulting precision is then a consequence of that choice and not a statement of the precision of the data.
+
+[[quantization]]
+=== Quantization
+
+Geoscientific models and measurements generate false floating-point precision (scientifically meaningless data bits) that wastes storage space.
+False precision can mislead (by implying noise is signal) and is scientifically pointless.
+Quantization algorithms can eliminate false precision, usually by rounding the least significant bits of link:$$https://doi.org/10.1109/IEEESTD.2019.8766229$$[IEEE 754^] floating-point mantissas to zeros.
+(Quantization of integer types, although theoretically allowed, is not covered by these conventions.)
+The quantized results are valid IEEE 754 values---no special software or decoder is necessary to read them.
+
+Quantization does not, by itself, reduce the size of the data.
+Importantly, the quantized bits compress more efficiently than random bits.
+Thus quantization is sometimes referred to as a form of lossy compression although, strictly speaking, quantization only pre-conditions data for more efficient compression by a subsequent compressor.
+
+The CF conventions record quantization properties alongside quantized floating-point data variables.
+The goals are twofold.
+First, to inform interested users how, and to what degree, the quantized data differ from the original unquantized data, which are not stored in the dataset and may no longer exist.
+Second, to provide the necessary provenance metadata for users to reproduce the data transformations on the same or other raw data.
+These conventions also allow users to better understand the precision that data producers expect from source models or measurements.
+
+Quantization is not applied to variables that provide metadata or that are used in the computation of domain metrics, because such variables are often known to the highest precision possible, and degrading the precision of metadata properties may have unintended side effects on the accuracy of subsequent operations such as regridding, interpolation, and conservation checks.
+These variables can include spatial and temporal coordinate variables (e.g., **`latitude`**, **`longitude`**, **`level`**, **`time`**), properties derived from these coordinates (e.g., **`area`**, **`volume`**), and variables referenced by the **`formula_terms`** attribute of a coordinate variable.
+
+Quantization of packed data serves no purpose, because packed data are stored in an integer type and their precision is already set by the scale factor.
+
+==== Quantization parameters
+
+The input parameter for all quantization algorithms determines the precision preserved by the algorithm.
+
+BitRound retains the specified number of significant bits (NSB) in the IEEE mantissa, and quantizes the trailing bits.
+Note that BitRound __counts only explicitly represented mantissa bits__.
+It does not include the most-significant-bit with value 1 that implicitly begins all IEEE 754 mantissas.
+
+The BitGroom, Granular BitRound, and DigitRound algorithms guarantee preservation of a specified number of significant digits (NSD) in base 10 representation.
+The actual number of mantissa bits quantized depends on the algorithm.
+
+[[quantization-algorithms-description]]
+==== Description of quantization algorithms
+
+This section briefly describes and contrasts each recognized quantization algorithm and points to further documentation.
+BitRound is also called the "round-to-nearest" method (link:$$https://doi.org/10.1038/s43588-021-00156-2$$[Klöwer et al., 2021^]) and the "half-to-even" method (link:$$https://doi.org/10.5194/gmd-14-377-2021$$[Kouznetsov, 2021^]).
+This is the default IEEE 754 rounding method and is bias-free and conservative for random distributions of numbers.
+BitRound is preferred when the number of significant bits (NSB) to retain is known.
+
+The other quantization algorithms guarantee to preserve a given number of significant (base-10 representation) digits (NSD).
+Their quantization errors never exceed half of the unit value at the NSD decimal place (link:$$https://doi.org/10.5194/gmd-9-3199-2016$$[Zender, 2016^]).
+BitGroom (Zender, 2016) appeared first, though is now known to be suboptimal in accuracy (Kouznetsov, 2021) and in compressibility compared to later methods.
+DigitRound (link:$$https://doi.org/10.5194/gmd-12-4099-2019$$[Delaunay et al., 2019^]) has superior compressibility for a given NSD compared to BitGroom.
+Granular BitRound combines the DigitRound approach for compressibility with the BitRound approach for quantization.
+Granular BitRound and DigitRound are both good choices when the NSD to retain is known.

@@ -1,0 +1,68 @@
+= Zarr encoding
+
+The Zarr encoding covers a subset of the CF Metadata Conventions.
+The subset includes the most commonly used features of the conventions, including the description of the data arrays, their domain, and related objects.
+
+The general terms in the table below apply to the Zarr encoding.
+More detailed terms are introduced in the relevant sub-sections of the Zarr encoding.
+
+[cols="1,5",options="header"]
+|===
+| Term | Meaning
+
+| dataset
+| The contents of a group in a Zarr store, possibly spread out over multiple groups in a hierarchy, containing at least one data array.
+This may not be an array in a single-array Zarr store.
+
+| data array
+| A Zarr array that holds scientific data of interest and to which other constructs are applied to describe the data and its context.
+
+| convention
+| Zarr uses conventions in the same sense as netCDF is used by the CF Metadata Conventions.
+In order to avoid confusion, in this Part II on Zarr encoding "Zarr convention" is used to distinguish from CF Conventions, wherever the possibility of confusion arises.
+|===
+
+It is recommended that a dataset in a Zarr store is fully self-contained, i.e. that it contains all the information needed to interpret the data arrays in it.
+Out-of-group references should be restricted to constructs that have applicability that extends beyond the dataset, such as Zarr arrays containing data for `cell_measures`.
+
+== Zarr conventions
+
+Zarr uses conventions to attach semantic meaning to the data arrays that they are applied to, much like the CF Metadata Conventions attach semantic meaning to netCDF datasets.
+In Zarr, conventions are declared in the metadata `zarr.json` file that accompanies each Zarr group and Zarr array.
+
+Most Zarr conventions are compact and focused on a single topic, such as describing a unit of measure, using a small number of attributes.
+They may also be compound, such as when describing a coordinate system, using a hierarchy of attributes and incorporating, or "composing", other conventions.
+
+NOTE: To be discussed. The CF Metadata Conventions could develop and publish its own set of Zarr conventions instead of relying on third-party published Zarr conventions.
+
+The CF Metadata Conventions do not publish its own set of Zarr conventions currently.
+In the examples in this Part II on Zarr encoding use is made of third-party published Zarr conventions that can demonstrably encode constructs of the CF Metadata Conventions in Zarr.
+The table below identifies the Zarr conventions that are used in this Part II on Zarr encoding.
+
+[cols="1,5",options="header"]
+|===
+| Convention | Description
+
+| link:$$https://github.com/R-CF/zarr_convention_ref$$[ref^]
+| The `ref` convention provides a reference to attributes or a Zarr array in a defined group, possibly in another Zarr store.
+It is a generic convention that provides a standardised way to reference attributes or Zarr arrays; it does not have a specific semantic meaning.
+
+| link:$$https://github.com/zarr-conventions/proj$$[proj^]
+| The `proj` convention describes the coordinate reference system of a dataset, using OGC WKT2 strings.
+It is part of the GeoZarr conventions.
+
+| link:$$https://github.com/R-CF/zarr_convention_geolocation$$[geolocation^]
+| The `geolocation` convention describes the geolocation of a dataset in two planar dimensions, in cases where the latitude and longitude coordinates of a horizontal grid was not defined as a Cartesian product of latitude and longitude axes.
+
+| link:$$https://github.com/R-CF/zarr_conventions_cs$$[cs^]
+| The `cs` convention, for "coordinate set", describes the coordinate system of a dataset, using a hierarchy of attributes and incorporating other conventions.
+It includes all coordinate constructs defined in the CF Metadata Conventions, including coordinate variables, auxiliary coordinates, boundary values, two-dimensional coordinates, parametric vertical coordinates, discrete variables, scalar variables, and grid mapping.
+It is comparable to the "domain" construct in the CF data model.
+It composes with the `proj`, `geolocation` and `ref` conventions.
+
+| link:$$https://github.com/R-CF/zarr_convention_lan$$[lan^]
+| The `lan` convention allows for the localization of the contents of attributes.
+It uses (a dialect of) the ISO 19115 standard for encoding the multiple languages.
+|===
+
+NOTE: There are features of the CF conventions that are not covered by the Zarr conventions listed above. In the examples in this Part II they use the placeholder namespaced `CF` convention, so CF attributes are always prefixed with `CF:` in the `zarr.json` attributes.

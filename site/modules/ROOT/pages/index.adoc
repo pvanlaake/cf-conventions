@@ -1,0 +1,58 @@
+= The CF Metadata Conventions
+:description: Entry point to the CF Conventions, organised by sections.
+
+NOTE: This is a work in progress on the `devel-semantics` branch.
+It is not a normative version of the CF Metadata Conventions.
+
+This document describes the CF Metadata Conventions for climate and forecast metadata designed to promote the processing and sharing of datasets that describe climate and weather.
+The conventions define metadata that provide a definitive description of what the data in each variable represents, and of the spatial and temporal properties of the data.
+This enables users of data from different sources to decide which quantities are comparable, and facilitates building applications with powerful extraction, regridding, and display capabilities.
+
+The purpose of the CF conventions is to require conforming datasets to contain sufficient metadata that they are __self-describing__ in the sense that each variable in the dataset has an associated description of what it represents, including physical units if appropriate, and that each value can be located in space (relative to earth-based coordinates) and time.
+
+An important benefit of a convention is that it enables software tools to display data and perform operations on specified subsets of the data with minimal user intervention.
+It is possible to provide the metadata describing how a field is located in space and time in many different ways that a human would immediately recognize as equivalent.
+The purpose in restricting how the metadata is represented is to make it practical to write software that allows a machine to parse that metadata and to automatically associate each data value with its location in space and time.
+It is equally important that the metadata be easy for human users to write and to understand.
+
+These conventions are intended for use with climate and forecast data, for atmosphere, surface and ocean, and was designed with model-generated data particularly in mind.
+It is recognised that there are limits to what a set of conventions can practically cover; these conventions are restricted to issues that are considered to be of common and frequent concern in the design of climate and forecast metadata.
+The main purpose therefore, is to propose a clear, adequate and flexible definition of the metadata needed for climate and forecast data.
+
+Initially, the conventions were designed for use with data stored in the netCDF file format, but they are not restricted to that format and most of the ideas are of wider application.
+This document includes a definition of metadata conventions for use with netCDF files, covering the full set of defined conventions, as well as a subset of the same conventions for use with the Zarr format.
+Conversion of the metadata to additional formats will be facilitated if there is an established need for that.
+
+== Principles for design
+
+The following principles are followed in the design of these conventions:
+
+1. Metadata is designed to make datasets self-describing as far as practically possible.
+A self-describing dataset is one which can be interpreted without need for reference to resources outside itself, and the CF principle is to minimise that need.
+Therefore these conventions do not use codes, but instead rely on controlled vocabularies containing terms that are chosen to be self-explanatory (though more detailed definitions of them may be provided in additional CF documents).
+
+2. The conventions are changed only as actually required by common use-cases, and not for needs which cannot be anticipated with certainty.
+
+3. In order to keep them logical, consistent in approach and as simple as possible, the conventions are devised with and within the conceptual framework of the CF data model, and new standard names are constructed as far as possible to follow the syntax and vocabulary of existing standard names.
+
+4. The conventions should be practicable for both producers and users of data.
+
+5. The conventions should be easily readable by humans and the metadata easily parsable by programs.
+
+6. To avoid potential inconsistency within the metadata, the conventions minimise redundancy.
+
+7. The conventions should minimise the possibility for mistakes by data-writers and data-readers.
+
+8. Conventions are provided to allow data-producers to describe the data they wish to produce, rather than attempting to prescribe what data they should produce; consequently most conventions are optional.
+
+9. Because many datasets remain in use for a long time after production, metadata written according to later versions of the conventions should be compliant with and have the same interpretation as under previous versions.
+
+10. Because all previous versions must generally continue to be supported in software for the sake of archived datasets, and in order to limit the complexity of the conventions, there is a strong preference against introducing any new capability to the conventions when there is already some method that can adequately serve the same purpose (even if a different method would arguably be better than the existing one).
+
+== How this site is organised
+
+The conventions are presented as follows:
+
+xref:semantics/index.adoc[Part I: Conventions]:: The normative description of the CF conventions.
+xref:encodings/index.adoc[Part II: Encodings]:: How the conventions are written as metadata in a specific container, with netCDF as the reference encoding.
+xref:appendices/index.adoc[Appendices]:: Additional information, mostly related to the different encodings.

@@ -1,0 +1,16 @@
+= Naming conventions
+
+convention::conv-naming[]
+
+The word _letters_ means the standard ASCII letters uppercase `A` to `Z` and lowercase `a` to `z`.
+The word _digits_ means the standard ASCII digits `0` to `9`.
+The word _underscores_ means the standard ASCII underscore `_`.
+
+If case is disregarded in element names or attributes, no two names or attributes should be the same.
+
+The CF conventions do not standardize any element names.
+Several attributes and their contents are standardized, as specified in the encodings of the CF conventions.
+Where the content of a standardized attribute is not standardized, the content is not required to be in English.
+
+Element names and non-standardized attributes and their contents may be provided in any language.
+For example, a description of what a data variable represents may be given in any language using the **`long_name`** attribute whose contents are not standardized, but a description given by the **`standard_name`** attribute must be taken from the standard name table which is in English.

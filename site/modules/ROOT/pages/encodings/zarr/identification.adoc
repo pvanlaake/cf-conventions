@@ -1,0 +1,46 @@
+= Identification of the dataset and its contents
+
+The attributes in the table below may be used to identify a dataset, its producer and its intended use.
+
+The `Conventions` attribute is required and must follow the indicated format.
+The other attributes are recommended to be included.
+There are no requirements on the contents of these attributes, except where indicated in the table, below.
+
+All attributes may be placed in the attributes of the dataset group, in which case they describe the dataset as a whole.
+Except for the `Conventions` attribute, they may also be placed in a sub-group or an array of the dataset, in which case they describe subsidiary data of the dataset in the sub-group or the array.
+Attributes in a sub-group or array do not override the same attributes in the dataset group, but rather provide additional information about the data in the sub-group or variable.
+
+All attributes are of the string type.
+Some of the attributes may be stored in a JSON array, with each element being of the string type.
+
+[cols="2,7",options="header"]
+|===
+| Attribute | Meaning
+
+| Conventions
+| **Required**.
+The version of the CF Metadata Conventions that this dataset conforms to.
+The format of the attribute is **`CF-M.m`**, where **`M`** is the major version number, currently **`1`**, and **`m`** is the minor version number.
+
+| title
+| A succinct description of what is in the dataset.
+
+| institution
+| Specifies where the original data was produced.
+
+| source
+| The method of production of the original data.
+If it was model-generated, `source` should name the model and its version, as specifically as could be useful.
+If it is observational, `source` should characterize it (e.g., "surface observation" or "radiosonde").
+
+| comment
+| Miscellaneous information about the data or methods used to produce it.
+
+| references
+| JSON array of published or web-based references that describe the data or methods used to produce it.
+
+| history
+| JSON array of entries that provide an audit trail for modifications to the original data.
+Each entry should start with the date and time of day that the modification process was executed, followed by the name and the parameters of the modification process.
+Newer entries should be added to the start of the JSON array, so that the newest entry is first and the oldest entry is last.
+|===

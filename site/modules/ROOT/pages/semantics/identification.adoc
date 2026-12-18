@@ -1,0 +1,8 @@
+= Identification of the dataset and its contents
+
+convention::conv-identification[]
+
+The format of the **`Conventions`** attribute is **`CF-M.m`**, where **`M`** is the major version number, currently **`1`**, and **`m`** is the minor version number.
+The version of the conventions used in a dataset is recognised by this attribute only.
+
+There are no requirements on the contents of the other attributes, but it is recommended that they contain information that identifies the producer of the dataset, and describes the dataset and its intended use in general terms.

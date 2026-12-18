@@ -1,0 +1,25 @@
+{
+  "name": "cf-conventions",
+  "version": "1.0.0",
+  "description": "[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.14274886.svg)](https://doi.org/10.5281/zenodo.14274886)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pvanlaake/cf-conventions.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/pvanlaake/cf-conventions/issues"
+  },
+  "homepage": "https://github.com/pvanlaake/cf-conventions#readme",
+  "devDependencies": {
+    "@antora/collector-extension": "1.0.3",
+    "antora": "3.2.2"
+  }
+}

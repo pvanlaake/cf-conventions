@@ -1,0 +1,26 @@
+= NetCDF encoding
+
+The netCDF encoding is the reference encoding of the CF Metadata Conventions.
+This is the only encoding that captures all features of the conventions.
+
+The general terms in the table below apply to the netCDF encoding.
+More detailed terms are introduced in the relvant sub-sections of the netCDF encoding.
+
+[cols="1,5",options="header"]
+|===
+| Term | Meaning
+
+| Dataset
+| The contents of a netCDF file, possibly spread out over multiple groups in a hierarchy.
+
+| Data variable
+| A construct that holds scientific data of interest and to which other constructs are applied to describe the data and its context.
+|===
+
+== Examples
+
+The ASCII format used to describe the contents of a netCDF file is called CDL (network Common Data form Language).
+This format represents arrays using the indexing conventions of the C programming language, i.e., index values start at 0, and in multidimensional arrays, when indexing over the elements of the array, it is the last declared dimension that is the fastest varying in terms of file storage order.
+The netCDF utilities `ncdump` and `ncgen` use this format (see
+link:$$https://docs.unidata.ucar.edu/nug/current/_c_d_l.html$$[NUG section on CDL syntax]).
+All examples in this Part II of netCDF encodings use CDL syntax.

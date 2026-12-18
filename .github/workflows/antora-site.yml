@@ -1,0 +1,73 @@
+# Builds the Antora site (site/, antora-playbook.yml) and publishes it to the
+# gh-pages branch under branch/<branch>/site/, next to the documents that
+# build_and_deploy_docs.yml publishes there for the same branch.
+
+name: Antora site
+
+on:
+  push:
+    branches: [devel-semantics]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: antora-site-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install Antora and extensions
+        run: npm ci
+
+      - name: Build site
+        run: npx antora antora-playbook.yml
+
+      - name: Checkout gh-pages
+        run: |
+          if git ls-remote --exit-code origin gh-pages > /dev/null; then
+            git clone --depth 1 --branch gh-pages \
+              "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+          else
+            git init -b gh-pages gh-pages
+            git -C gh-pages remote add origin \
+              "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          fi
+
+      - name: Publish site
+        run: |
+          TARGET="branch/${GITHUB_REF_NAME}/site"
+          cd gh-pages
+          touch .nojekyll    # Antora writes folders starting with "_"
+          rm -rf "$TARGET"
+          mkdir -p "$TARGET"
+          cp -pr ../build/site/. "$TARGET/"
+          git add --all
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "Site unchanged; nothing to publish."
+            exit 0
+          fi
+          git commit -m "Update Antora site from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          # build_and_deploy_docs.yml may push to gh-pages at the same time
+          for attempt in 1 2 3 4 5; do
+            if git push origin gh-pages; then exit 0; fi
+            echo "Push rejected (attempt $attempt); rebasing on the latest gh-pages."
+            sleep $((attempt * 5))
+            git pull --rebase origin gh-pages
+          done
+          echo "Could not push to gh-pages." >&2
+          exit 1

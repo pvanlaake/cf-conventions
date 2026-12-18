@@ -1,0 +1,84 @@
+= CF normative conventions
+// Single source of all normative conventions. This file is not published:
+// the pages take their normative boxes from it (site/extensions/conventions.js).
+//
+// - A level-2 section (==) is a section with a code, a capital letter set in
+//   the line above its heading: [#conv-sec,code=I]. A level-3 section (===) is
+//   an entry in it, numbered in the order of this file: I.1, I.2, ...
+// - Give every section and entry a stable ID in the line above its heading.
+//   IDs never change once published; entry numbers may.
+// - Relations to other conventions go in the same line as the ID:
+//     [#conv-x,depends="conv-y",related="conv-z conv-w"]
+//   Inline references in the text use <<conv-y>> or <<conv-y,own text>>.
+// - A page shows a section or a single entry with: convention::conv-x[]
+
+[#conv-naming,code=N]
+== Naming conventions
+
+[#conv-naming-names]
+=== Names
+It is RECOMMENDED that names of CF elements and attributes begin with a letter and be composed of letters, digits, and underscores.
+
+[#conv-naming-case]
+=== Case
+Case is significant in names and attributes, but it is RECOMMENDED that names and attributes should not be distinguished purely by case.
+
+[#conv-naming-meaning]
+=== Meaning
+It is RECOMMENDED that names and attributes are obviously meaningful.
+
+[#conv-naming-attrs]
+=== Standardized attributes
+Standardized attribute names and their contents are given in English in this document and MUST appear in English in conforming datasets.
+
+[#conv-naming-language]
+=== Language
+Languages other than English MAY be used for non-standardized attributes and their contents, as well as for CF element names.
+
+[#conv-identification,code=I]
+== Identification of the dataset and its contents
+
+[#conv-identification-conventions]
+=== Conventions attribute
+Datasets using the conventions MUST set the attribute **`Conventions`** to indicate conformance to these conventions.
+
+[#conv-identification-description]
+=== Description of the contents
+It is RECOMMENDED that a general description of a dataset's contents is contained in the following attributes: **`title`**, **`history`**, **`institution`**, **`source`**, **`comment`** and **`references`**.
+
+[#conv-datatypes,code=D]
+== Data types
+
+[#conv-datatypes-types]
+=== Data types
+The values of a data variable MUST be of one of the data types integer, floating point or string, with one of the sizes given for that data type in xref:semantics/datatypes.adoc#tab-datatypes[the table of data types].
+
+[#conv-datatypes-strings,depends="conv-datatypes-types"]
+=== Text strings
+Text strings MUST be represented in Unicode Normalization Form C (NFC).
+
+[#conv-datatypes-storage,depends="conv-datatypes-types"]
+=== Stored type
+An encoding MAY store the values of a data variable in a type other than its data type, provided that the encoding defines how the values of the data type are recovered from the stored values.
+
+[#conv-datatypes-packing,depends="conv-datatypes-storage"]
+=== Packed data
+The data type of packed data, after unpacking, MUST be floating point.
+The units of a packed data variable SHOULD be representative of the unpacked data.
+
+[#conv-datatypes-quantization-use,related="conv-datatypes-packing"]
+=== Use of quantization
+Quantization MUST NOT be applied to data variables of integer type.
+Quantization MUST NOT be applied to any variable, even if it is also a data variable, that serves as a coordinate variable, or is named by a **`coordinates`**, **`formula_terms`** or **`cell_measures`** attribute of any other variable.
+A data variable MUST NOT be both packed and quantized.
+
+[#conv-datatypes-quantization-metadata,depends="conv-datatypes-quantization-use"]
+=== Quantization metadata
+A quantized data variable MUST record the quantization algorithm, the implementation that performed the quantization, and the value of the parameter that determines the precision preserved by the algorithm.
+The algorithm MUST be one of **`bitround`**, **`bitgroom`**, **`digitround`** and **`granular_bitround`**.
+The implementation MUST take the form "_software-name_ version _version-string_ [( _optional-information_ )]".
+
+[#conv-datatypes-quantization-parameter,depends="conv-datatypes-quantization-metadata"]
+=== Quantization parameter
+For the BitRound algorithm the parameter MUST be the number of significant bits (NSB), with **`1 \<= NSB \<= 23`** for single precision and **`1 \<= NSB \<= 52`** for double precision floating-point data.
+For the BitGroom, DigitRound and Granular BitRound algorithms the parameter MUST be the number of significant digits (NSD), with **`1 \<= NSD \<= 7`** for single precision and **`1 \<= NSD \<= 15`** for double precision floating-point data.

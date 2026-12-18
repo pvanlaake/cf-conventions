@@ -1,0 +1,29 @@
+= Getting started with the CF Conventions
+:description: Entry point to the CF Conventions, organised by semantics and encoding.
+
+The CF (Climate and Forecast) metadata conventions describe what the values in a dataset represent and where each value is located in space and time.
+
+The interactive graphic below introduces the main concepts.
+Choose *What?* to see how CF describes the meaning of the data, or *Where?* to see how CF locates each value.
+Click any label to go to its topic.
+
+++++
+<div class="cf-datacube">
+  <iframe src="_attachments/cf-datacube.html"
+          title="Interactive CF data hypercube: what the values mean and where each value is"
+          loading="lazy"
+          style="display:block;width:100%;aspect-ratio:16/13.5;min-height:560px;border:0"></iframe>
+</div>
+++++
+
+== How this site is organised
+
+The conventions are presented as follows:
+
+Introduction:: The purpose of the conventions, and the scope of the document.
+Part I: Conventions:: The normative description of the CF conventions.
+Part II: Encodings:: How the conventions are written as metadata in a specific container, with netCDF as the reference encoding.
+Appendices:: Additional information, mostly related to the different encodings.
+
+NOTE: This is a work in progress on the `devel-semantics` branch.
+It is not a normative version of the CF Conventions.

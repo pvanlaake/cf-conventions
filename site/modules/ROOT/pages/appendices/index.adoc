@@ -1,0 +1,15 @@
+= Appendices
+
+* xref:appendices/appa.adoc[Appendix A: Attributes]
+* xref:appendices/appb.adoc[Appendix B: Standard Name Table Format]
+* xref:appendices/appc.adoc[Appendix C: Standard Name Modifiers]
+* xref:appendices/appd.adoc[Appendix D: Parametric Vertical Coordinates]
+* xref:appendices/appe.adoc[Appendix E: Cell Methods]
+* xref:appendices/appf.adoc[Appendix F: Grid Mappings]
+* xref:appendices/appg.adoc[Appendix G: Revision History]
+* xref:appendices/apph.adoc[Appendix H: Annotated Examples of Discrete Geometries]
+* xref:appendices/appi.adoc[Appendix I: The CF Data Model]
+* xref:appendices/appj.adoc[Appendix J: Coordinate Interpolation Methods]
+* xref:appendices/appk.adoc[Appendix K: Mesh Topology Attributes]
+* xref:appendices/appl.adoc[Appendix L: Aggregation Variable Examples]
+* xref:appendices/appm.adoc[Appendix M: Leap Seconds]

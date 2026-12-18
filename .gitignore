@@ -1,4 +1,5 @@
 .DC_Store
+.DS_Store
 *~
 # Do not store generated HTML and PDF files
 cf-conventions.html
@@ -11,3 +12,7 @@ build/
 .vscode/
 tests/
 .lycheecache
+node_modules/
+build/site/
+site/modules/ROOT/nav.html
+site/modules/ROOT/pages/**/*.html
