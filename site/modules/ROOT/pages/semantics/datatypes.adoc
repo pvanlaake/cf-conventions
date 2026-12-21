@@ -1,5 +1,7 @@
 = Data types
 
+cfref:2.2[]
+
 convention::conv-datatypes[]
 
 == Data types
@@ -68,6 +70,8 @@ A variable that is computed from a packed or quantized data variable does not in
 [[packed-data]]
 === Packed data
 
+cfref:8.1[]
+
 Packing means altering the data in a way that reduces its precision (but has no other effect on accuracy).
 The packed values are stored in an integer type, together with a scale factor and an offset that are used to recover the unpacked floating-point values.
 The precision of the unpacked data is bounded by the scale factor, which is the difference between two adjacent values that can be represented.
@@ -78,6 +82,8 @@ The resulting precision is then a consequence of that choice and not a statement
 
 [[quantization]]
 === Quantization
+
+cfref:8.4[]
 
 Geoscientific models and measurements generate false floating-point precision (scientifically meaningless data bits) that wastes storage space.
 False precision can mislead (by implying noise is signal) and is scientifically pointless.

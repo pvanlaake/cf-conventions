@@ -17,29 +17,29 @@ Some of the attributes may be stored in a JSON array, with each element being of
 |===
 | Attribute | Meaning
 
-| Conventions
+| CF:Conventions
 | **Required**.
 The version of the CF Metadata Conventions that this dataset conforms to.
 The format of the attribute is **`CF-M.m`**, where **`M`** is the major version number, currently **`1`**, and **`m`** is the minor version number.
 
-| title
+| CF:title
 | A succinct description of what is in the dataset.
 
-| institution
+| CF:institution
 | Specifies where the original data was produced.
 
-| source
+| CF:source
 | The method of production of the original data.
 If it was model-generated, `source` should name the model and its version, as specifically as could be useful.
 If it is observational, `source` should characterize it (e.g., "surface observation" or "radiosonde").
 
-| comment
+| CF:comment
 | Miscellaneous information about the data or methods used to produce it.
 
-| references
+| CF:references
 | JSON array of published or web-based references that describe the data or methods used to produce it.
 
-| history
+| CF:history
 | JSON array of entries that provide an audit trail for modifications to the original data.
 Each entry should start with the date and time of day that the modification process was executed, followed by the name and the parameters of the modification process.
 Newer entries should be added to the start of the JSON array, so that the newest entry is first and the oldest entry is last.

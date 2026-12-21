@@ -1,5 +1,7 @@
 = Identification of the dataset and its contents
 
+cfref:2.6.1[] cfref:2.6.2[]
+
 convention::conv-identification[]
 
 The format of the **`Conventions`** attribute is **`CF-M.m`**, where **`M`** is the major version number, currently **`1`**, and **`m`** is the minor version number.

@@ -20,6 +20,7 @@ antora:
   - '@antora/collector-extension'
   - ./site/extensions/appendix-letter.js
   - ./site/extensions/cf-version.js
+  - ./site/extensions/cf-refs.js
   - ./site/extensions/conventions.js
   - ./site/extensions/normative-regions.js
   - ./site/extensions/encoding-links.js

@@ -1,5 +1,7 @@
 = Data types
 
+cfref:2.2[]
+
 The data types of the CF conventions are stored in the netCDF data types given in the table below.
 
 [cols="2,5",options="header"]
@@ -68,6 +70,8 @@ The examples in this document that use string-valued variables alternate between
 [[packed-data]]
 == Packed data
 
+cfref:8.1[]
+
 At the current time the netCDF interface does not provide for packing data.
 However a simple packing may be achieved through the use of the optional attributes **`scale_factor`** and **`add_offset`**.
 After the data values of a variable have been read, they are to be multiplied by the **`scale_factor`**, and have **`add_offset`** added to them.
@@ -89,6 +93,8 @@ See section 2.5.1 "Missing data, valid and actual range of data" for a discussio
 
 [[quantization]]
 == Quantization
+
+cfref:8.4[]
 
 The CF conventions of this section define a metadata framework to record quantization properties alongside quantized floating-point data variables.
 The conditions under which quantization may be used and the description of the quantization algorithms are given in xref:semantics/datatypes.adoc#quantization[Part I].

@@ -1,5 +1,7 @@
 = Identification of the dataset and its contents
 
+cfref:2.6.1[] cfref:2.6.2[]
+
 The attributes in the table below may be used to identify a dataset, its producer and its intended use.
 
 The `Conventions` attribute is required and must follow the indicated format.

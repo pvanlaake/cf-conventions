@@ -216,3 +216,52 @@
   white-space: nowrap;
   border: 0;
 }
+
+/*
+ * Badges linking to a section of a published CF release (site/extensions/cf-refs.js),
+ * in the style of shields.io. White text on #555 is 7.5:1 and on #1f5fa8 6.4:1
+ * (WCAG 1.4.3). Screen readers hear e.g. "CF-1.13 section 7.1: Cell Boundaries";
+ * the section title is also the tooltip.
+ */
+.doc a.cf-badge {
+  display: inline-flex;
+  margin: 0 0.25em 0 0;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 0.1em;
+  text-decoration: none;
+  white-space: nowrap;
+  print-color-adjust: exact;
+}
+
+.doc a.cf-badge > .cf-badge-version,
+.doc a.cf-badge > .cf-badge-section {
+  padding: 0 0.45em;
+  color: #fff;
+}
+
+.doc a.cf-badge > .cf-badge-version {
+  background-color: #555;
+}
+
+.doc a.cf-badge > .cf-badge-section {
+  background-color: #1f5fa8;
+}
+
+.doc a.cf-badge:hover > .cf-badge-section {
+  text-decoration: underline;
+}
+
+.doc a.cf-badge:focus-visible {
+  outline: 3px solid #1f5fa8;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .doc a.cf-badge {
+    border: 1px solid LinkText;
+  }
+}

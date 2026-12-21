@@ -1,6 +1,6 @@
 = Naming conventions
 
-CF elements include data arrays, coordinate system constructs, attributes and groups.
+CF elements that the naming conventions apply toinclude data arrays, coordinate system constructs, attributes and groups.
 
 All string data in Zarr uses the UTF-8 encoding.
 

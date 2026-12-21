@@ -1,0 +1,603 @@
+{
+ "version": "1.13",
+ "url": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html",
+ "source": "Section numbers, anchors and titles taken from the published CF-1.13 HTML (gh-pages release/v1.13.0).",
+ "sections": {
+  "1": {
+   "anchor": "_introduction",
+   "title": "Introduction"
+  },
+  "1.1": {
+   "anchor": "_goals",
+   "title": "Goals"
+  },
+  "1.2": {
+   "anchor": "design",
+   "title": "Principles for design"
+  },
+  "1.3": {
+   "anchor": "terminology",
+   "title": "Terminology"
+  },
+  "1.4": {
+   "anchor": "overview",
+   "title": "Overview"
+  },
+  "1.5": {
+   "anchor": "coards-relationship",
+   "title": "Relationship to the COARDS Conventions"
+  },
+  "1.6": {
+   "anchor": "ugrid-conventions",
+   "title": "UGRID Conventions"
+  },
+  "2": {
+   "anchor": "_netcdf_files_and_components",
+   "title": "NetCDF Files and Components"
+  },
+  "2.1": {
+   "anchor": "_filename",
+   "title": "Filename"
+  },
+  "2.2": {
+   "anchor": "_data_types",
+   "title": "Data Types"
+  },
+  "2.3": {
+   "anchor": "_naming_conventions",
+   "title": "Naming Conventions"
+  },
+  "2.4": {
+   "anchor": "dimensions",
+   "title": "Dimensions"
+  },
+  "2.5": {
+   "anchor": "variables",
+   "title": "Variables"
+  },
+  "2.5.1": {
+   "anchor": "missing-data",
+   "title": "Missing data, valid and actual range of data"
+  },
+  "2.6": {
+   "anchor": "_attributes",
+   "title": "Attributes"
+  },
+  "2.6.1": {
+   "anchor": "identification-of-conventions",
+   "title": "Identification of Conventions"
+  },
+  "2.6.2": {
+   "anchor": "description-of-file-contents",
+   "title": "Description of file contents"
+  },
+  "2.6.3": {
+   "anchor": "external-variables",
+   "title": "External Variables"
+  },
+  "2.7": {
+   "anchor": "groups",
+   "title": "Groups"
+  },
+  "2.7.1": {
+   "anchor": "_scope",
+   "title": "Scope"
+  },
+  "2.7.2": {
+   "anchor": "_application_of_attributes",
+   "title": "Application of attributes"
+  },
+  "2.8": {
+   "anchor": "aggregation-variables",
+   "title": "Aggregation Variables"
+  },
+  "2.8.1": {
+   "anchor": "aggregated-dimensions-and-data",
+   "title": "Aggregated Dimensions and Data"
+  },
+  "2.8.2": {
+   "anchor": "fragment-interpretation",
+   "title": "Fragment Interpretation"
+  },
+  "3": {
+   "anchor": "_description_of_the_data",
+   "title": "Description of the Data"
+  },
+  "3.1": {
+   "anchor": "units",
+   "title": "Units"
+  },
+  "3.1.1": {
+   "anchor": "dimensionless-units",
+   "title": "Dimensionless units"
+  },
+  "3.1.2": {
+   "anchor": "temperature-units",
+   "title": "Temperature units"
+  },
+  "3.1.3": {
+   "anchor": "units-multiples",
+   "title": "Scale factors and offsets"
+  },
+  "3.2": {
+   "anchor": "long-name",
+   "title": "Long Name"
+  },
+  "3.3": {
+   "anchor": "standard-name",
+   "title": "Standard Name"
+  },
+  "3.4": {
+   "anchor": "ancillary-data",
+   "title": "Ancillary Data"
+  },
+  "3.5": {
+   "anchor": "flags",
+   "title": "Flags"
+  },
+  "4": {
+   "anchor": "coordinate-types",
+   "title": "Coordinate Types"
+  },
+  "4.1": {
+   "anchor": "latitude-coordinate",
+   "title": "Latitude Coordinate"
+  },
+  "4.2": {
+   "anchor": "longitude-coordinate",
+   "title": "Longitude Coordinate"
+  },
+  "4.3": {
+   "anchor": "vertical-coordinate",
+   "title": "Vertical (Height or Depth) Coordinate"
+  },
+  "4.3.1": {
+   "anchor": "_dimensional_vertical_coordinate",
+   "title": "Dimensional Vertical Coordinate"
+  },
+  "4.3.2": {
+   "anchor": "dimensionless-vertical-coordinate",
+   "title": "Dimensionless Vertical Coordinate"
+  },
+  "4.3.3": {
+   "anchor": "parametric-vertical-coordinate",
+   "title": "Parametric Vertical Coordinate"
+  },
+  "4.4": {
+   "anchor": "time-coordinate",
+   "title": "Time Coordinate"
+  },
+  "4.4.1": {
+   "anchor": "time-coordinate-variables",
+   "title": "Time Coordinate Variables"
+  },
+  "4.4.2": {
+   "anchor": "time-coordinate-units",
+   "title": "Time Coordinate Units"
+  },
+  "4.4.3": {
+   "anchor": "calendar",
+   "title": "Calendar"
+  },
+  "4.4.4": {
+   "anchor": "none-calendar",
+   "title": "Time Coordinates with no Annual Cycle"
+  },
+  "4.4.5": {
+   "anchor": "explicit-calendar",
+   "title": "Explicitly Defined Calendar"
+  },
+  "4.5": {
+   "anchor": "discrete-axis",
+   "title": "Discrete Axis"
+  },
+  "5": {
+   "anchor": "coordinate-system",
+   "title": "Coordinate Systems and Domain"
+  },
+  "5.1": {
+   "anchor": "_independent_latitude_longitude_vertical_and_time_axes",
+   "title": "Independent Latitude, Longitude, Vertical, and Time Axes"
+  },
+  "5.2": {
+   "anchor": "_two_dimensional_latitude_longitude_coordinate_variables",
+   "title": "Two-Dimensional Latitude, Longitude, Coordinate Variables"
+  },
+  "5.3": {
+   "anchor": "reduced-horizontal-grid",
+   "title": "Reduced Horizontal Grid"
+  },
+  "5.4": {
+   "anchor": "_timeseries_of_station_data",
+   "title": "Timeseries of Station Data"
+  },
+  "5.5": {
+   "anchor": "_trajectories",
+   "title": "Trajectories"
+  },
+  "5.6": {
+   "anchor": "grid-mappings-and-projections",
+   "title": "Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"
+  },
+  "5.6.1": {
+   "anchor": "use-of-the-crs-well-known-text-format",
+   "title": "Use of the CRS Well-known Text Format"
+  },
+  "5.7": {
+   "anchor": "scalar-coordinate-variables",
+   "title": "Scalar Coordinate Variables"
+  },
+  "5.8": {
+   "anchor": "domain-variables",
+   "title": "Domain Variables"
+  },
+  "5.9": {
+   "anchor": "mesh-topology-variables",
+   "title": "Mesh Topology Variables"
+  },
+  "6": {
+   "anchor": "_labels_and_alternative_coordinates",
+   "title": "Labels and Alternative Coordinates"
+  },
+  "6.1": {
+   "anchor": "labels",
+   "title": "Labels"
+  },
+  "6.1.1": {
+   "anchor": "geographic-regions",
+   "title": "Geographic Regions"
+  },
+  "6.1.2": {
+   "anchor": "taxon-names-and-identifiers",
+   "title": "Taxon Names and Identifiers"
+  },
+  "6.2": {
+   "anchor": "alternative-coordinates",
+   "title": "Alternative Coordinates"
+  },
+  "7": {
+   "anchor": "_data_representative_of_cells",
+   "title": "Data Representative of Cells"
+  },
+  "7.1": {
+   "anchor": "cell-boundaries",
+   "title": "Cell Boundaries"
+  },
+  "7.1.1": {
+   "anchor": "bounds-one-d",
+   "title": "Bounds for one-dimensional coordinate variables"
+  },
+  "7.1.2": {
+   "anchor": "bounds-lat-lon",
+   "title": "Bounds for horizontal coordinate variables with four-sided cells"
+  },
+  "7.1.3": {
+   "anchor": "bounds-two-d",
+   "title": "Bounds for coordinate variables with p-sided cells in two spatial dimensions"
+  },
+  "7.1.4": {
+   "anchor": "boundaries-and-formula-terms",
+   "title": "Boundaries and Formula Terms"
+  },
+  "7.2": {
+   "anchor": "cell-measures",
+   "title": "Cell Measures"
+  },
+  "7.3": {
+   "anchor": "cell-methods",
+   "title": "Cell Methods"
+  },
+  "7.3.1": {
+   "anchor": "statistics-more-than-one-axis",
+   "title": "Statistics for more than one axis"
+  },
+  "7.3.2": {
+   "anchor": "recording-spacing-original-data",
+   "title": "Recording the spacing of the original data and other information"
+  },
+  "7.3.3": {
+   "anchor": "statistics-applying-portions",
+   "title": "Statistics applying to portions of cells"
+  },
+  "7.3.4": {
+   "anchor": "cell-methods-no-coordinates",
+   "title": "Cell methods when there are no coordinates"
+  },
+  "7.4": {
+   "anchor": "climatological-statistics",
+   "title": "Climatological Statistics"
+  },
+  "7.5": {
+   "anchor": "anomalies",
+   "title": "Anomaly data"
+  },
+  "7.5.1": {
+   "anchor": "anomalies-norm-data",
+   "title": "Anomalies with respect to a norm data variable"
+  },
+  "7.5.2": {
+   "anchor": "anomalies-norm-metadata",
+   "title": "Anomalies with respect to a norm metadata variable"
+  },
+  "7.5.3": {
+   "anchor": "temporal-anomalies",
+   "title": "Temporal anomalies using anomaly standard names"
+  },
+  "7.6": {
+   "anchor": "geometries",
+   "title": "Geometries"
+  },
+  "8": {
+   "anchor": "reduction-of-dataset-size",
+   "title": "Reduction of Dataset Size"
+  },
+  "8.1": {
+   "anchor": "packed-data",
+   "title": "Packed Data"
+  },
+  "8.2": {
+   "anchor": "compression-by-gathering",
+   "title": "Lossless Compression by Gathering"
+  },
+  "8.3": {
+   "anchor": "compression-by-coordinate-subsampling",
+   "title": "Lossy Compression by Coordinate Subsampling"
+  },
+  "8.3.1": {
+   "anchor": "compression-by-coordinate-subsampling-tie-points-and-interpolation-subareas",
+   "title": "Tie Points and Interpolation Subareas"
+  },
+  "8.3.2": {
+   "anchor": "compression-by-coordinate-subsampling-coordinate-interpolation-attribute",
+   "title": "Coordinate Interpolation Attribute"
+  },
+  "8.3.3": {
+   "anchor": "compression-by-coordinate-subsampling-interpolation-variable",
+   "title": "Interpolation Variable"
+  },
+  "8.3.4": {
+   "anchor": "compression-by-coordinate-subsampling-dimensions",
+   "title": "Subsampled, Interpolated and Non-Interpolated Dimensions"
+  },
+  "8.3.5": {
+   "anchor": "compression-by-coordinate-subsampling-tie-point-mapping-attribute",
+   "title": "Tie Point Mapping Attribute"
+  },
+  "8.3.6": {
+   "anchor": "compression-by-coordinate-subsampling-tie-point-dimension-mapping",
+   "title": "Tie Point Dimension Mapping"
+  },
+  "8.3.7": {
+   "anchor": "compression-by-coordinate-subsampling-tie-point-index-mapping",
+   "title": "Tie Point Index Mapping"
+  },
+  "8.3.8": {
+   "anchor": "compression-by-coordinate-subsampling-interpolation-parameters",
+   "title": "Interpolation Parameters"
+  },
+  "8.3.9": {
+   "anchor": "compression-by-coordinate-subsampling-interpolation-of-cell-boundaries",
+   "title": "Interpolation of Cell Boundaries"
+  },
+  "8.3.10": {
+   "anchor": "compression-by-coordinate-subsampling-interpolation-method-implementation",
+   "title": "Interpolation Method Implementation"
+  },
+  "8.4": {
+   "anchor": "lossy-compression-via-quantization",
+   "title": "Lossy Compression via Quantization"
+  },
+  "8.4.1": {
+   "anchor": "quantization-variables",
+   "title": "Quantization variables"
+  },
+  "8.4.2": {
+   "anchor": "per-variable-quantization-attributes",
+   "title": "Per-variable quantization attributes"
+  },
+  "8.4.3": {
+   "anchor": "quantization-algorithms-description",
+   "title": "Description of quantization algorithms"
+  },
+  "9": {
+   "anchor": "discrete-sampling-geometries",
+   "title": "Discrete Sampling Geometries"
+  },
+  "9.1": {
+   "anchor": "_features_and_feature_types",
+   "title": "Features and feature types"
+  },
+  "9.2": {
+   "anchor": "collections-instances-elements",
+   "title": "Collections, instances and elements"
+  },
+  "9.3": {
+   "anchor": "representations-features",
+   "title": "Representations of collections of features in data variables"
+  },
+  "9.3.1": {
+   "anchor": "orthogonal-multidimensional",
+   "title": "Orthogonal multidimensional array representation"
+  },
+  "9.3.2": {
+   "anchor": "incomplete-multidimensional",
+   "title": "Incomplete multidimensional array representation"
+  },
+  "9.3.3": {
+   "anchor": "contiguous-ragged",
+   "title": "Contiguous ragged array representation"
+  },
+  "9.3.4": {
+   "anchor": "indexed-ragged",
+   "title": "Indexed ragged array representation"
+  },
+  "9.4": {
+   "anchor": "featureType",
+   "title": "The featureType  attribute"
+  },
+  "9.5": {
+   "anchor": "coordinates-metadata",
+   "title": "Coordinates and metadata"
+  },
+  "9.6": {
+   "anchor": "ch9-missing-data",
+   "title": "Missing Data"
+  },
+  "A": {
+   "anchor": "attribute-appendix",
+   "title": "Attributes"
+  },
+  "B": {
+   "anchor": "standard-name-table-format",
+   "title": "Standard Name Table Format"
+  },
+  "C": {
+   "anchor": "standard-name-modifiers",
+   "title": "Standard Name Modifiers"
+  },
+  "D": {
+   "anchor": "parametric-v-coord",
+   "title": "Parametric Vertical Coordinates"
+  },
+  "E": {
+   "anchor": "appendix-cell-methods",
+   "title": "Cell Methods"
+  },
+  "F": {
+   "anchor": "appendix-grid-mappings",
+   "title": "Grid Mappings"
+  },
+  "G": {
+   "anchor": "_revision_history",
+   "title": "Revision History"
+  },
+  "H": {
+   "anchor": "appendix-examples-discrete-geometries",
+   "title": "Annotated Examples of Discrete Geometries"
+  },
+  "H.1": {
+   "anchor": "point-data",
+   "title": "Point Data"
+  },
+  "H.2": {
+   "anchor": "time-series-data",
+   "title": "Time Series Data"
+  },
+  "H.2.1": {
+   "anchor": "_orthogonal_multidimensional_array_representation_of_time_series",
+   "title": "Orthogonal multidimensional array representation of time series"
+  },
+  "H.2.2": {
+   "anchor": "_incomplete_multidimensional_array_representation_of_time_series",
+   "title": "Incomplete multidimensional array representation of time series"
+  },
+  "H.2.3": {
+   "anchor": "_single_time_series_including_deviations_from_a_nominal_fixed_spatial_location",
+   "title": "Single time series, including deviations from a nominal fixed spatial location"
+  },
+  "H.2.4": {
+   "anchor": "_contiguous_ragged_array_representation_of_time_series",
+   "title": "Contiguous ragged array representation of time series"
+  },
+  "H.2.5": {
+   "anchor": "_indexed_ragged_array_representation_of_time_series",
+   "title": "Indexed ragged array representation of time series"
+  },
+  "H.3": {
+   "anchor": "profile-data",
+   "title": "Profile Data"
+  },
+  "H.3.1": {
+   "anchor": "_orthogonal_multidimensional_array_representation_of_profiles",
+   "title": "Orthogonal multidimensional array representation of profiles"
+  },
+  "H.3.2": {
+   "anchor": "_incomplete_multidimensional_array_representation_of_profiles",
+   "title": "Incomplete multidimensional array representation of profiles"
+  },
+  "H.3.3": {
+   "anchor": "_single_profile",
+   "title": "Single profile"
+  },
+  "H.3.4": {
+   "anchor": "_contiguous_ragged_array_representation_of_profiles",
+   "title": "Contiguous ragged array representation of profiles"
+  },
+  "H.3.5": {
+   "anchor": "_indexed_ragged_array_representation_of_profiles",
+   "title": "Indexed ragged array representation of profiles"
+  },
+  "H.4": {
+   "anchor": "trajectory-data",
+   "title": "Trajectory Data"
+  },
+  "H.4.1": {
+   "anchor": "_multidimensional_array_representation_of_trajectories",
+   "title": "Multidimensional array representation of trajectories"
+  },
+  "H.4.2": {
+   "anchor": "_single_trajectory",
+   "title": "Single trajectory"
+  },
+  "H.4.3": {
+   "anchor": "_contiguous_ragged_array_representation_of_trajectories",
+   "title": "Contiguous ragged array representation of trajectories"
+  },
+  "H.4.4": {
+   "anchor": "_indexed_ragged_array_representation_of_trajectories",
+   "title": "Indexed ragged array representation of trajectories"
+  },
+  "H.5": {
+   "anchor": "time-series-profiles",
+   "title": "Time Series of Profiles"
+  },
+  "H.5.1": {
+   "anchor": "_multidimensional_array_representations_of_time_series_profiles",
+   "title": "Multidimensional array representations of time series profiles"
+  },
+  "H.5.2": {
+   "anchor": "_time_series_of_profiles_at_a_single_station",
+   "title": "Time series of profiles at a single station"
+  },
+  "H.5.3": {
+   "anchor": "_ragged_array_representation_of_time_series_profiles",
+   "title": "Ragged array representation of time series profiles"
+  },
+  "H.6": {
+   "anchor": "trajectory-profiles",
+   "title": "Trajectory of Profiles"
+  },
+  "H.6.1": {
+   "anchor": "_multidimensional_array_representation_of_trajectory_profiles",
+   "title": "Multidimensional array representation of trajectory profiles"
+  },
+  "H.6.2": {
+   "anchor": "_profiles_along_a_single_trajectory",
+   "title": "Profiles along a single trajectory"
+  },
+  "H.6.3": {
+   "anchor": "_ragged_array_representation_of_trajectory_profiles",
+   "title": "Ragged array representation of trajectory profiles"
+  },
+  "I": {
+   "anchor": "appendix-CF-data-model",
+   "title": "The CF data model"
+  },
+  "J": {
+   "anchor": "appendix-coordinate-subsampling",
+   "title": "Coordinate Interpolation Methods"
+  },
+  "K": {
+   "anchor": "appendix-mesh-topology-attributes",
+   "title": "Mesh Topologies"
+  },
+  "L": {
+   "anchor": "appendix-aggregation-examples",
+   "title": "Aggregation Variable Examples"
+  },
+  "M": {
+   "anchor": "appendix-leap-seconds",
+   "title": "Leap Seconds"
+  }
+ }
+}

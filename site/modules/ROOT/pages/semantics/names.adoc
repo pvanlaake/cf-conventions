@@ -1,5 +1,7 @@
 = Naming conventions
 
+cfref:2.3[]
+
 convention::conv-naming[]
 
 The word _letters_ means the standard ASCII letters uppercase `A` to `Z` and lowercase `a` to `z`.

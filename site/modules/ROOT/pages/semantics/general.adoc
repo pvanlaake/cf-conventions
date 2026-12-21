@@ -1,0 +1,5 @@
+= General topics
+
+This section groups together general topics that are relevant to all other topics of the CF conventions.
+
+subpages::[]

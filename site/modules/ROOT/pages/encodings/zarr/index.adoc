@@ -48,7 +48,7 @@ The table below identifies the Zarr conventions that are used in this Part II on
 It is a generic convention that provides a standardised way to reference attributes or Zarr arrays; it does not have a specific semantic meaning.
 
 | link:$$https://github.com/zarr-conventions/proj$$[proj^]
-| The `proj` convention describes the coordinate reference system of a dataset, using OGC WKT2 strings.
+| The `proj` convention identifies the coordinate reference system of a dataset, using OGC WKT2 strings or an identifier.
 It is part of the GeoZarr conventions.
 
 | link:$$https://github.com/R-CF/zarr_convention_geolocation$$[geolocation^]
