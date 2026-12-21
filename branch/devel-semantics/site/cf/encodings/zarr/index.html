@@ -69,13 +69,22 @@
     <a class="nav-link" href="../../semantics/index.html">Part I: Conventions</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../semantics/names.html">Naming conventions</a>
   </li>
-  <li class="nav-item" data-depth="2">
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../semantics/identification.html">Identification of the dataset and its contents</a>
   </li>
-  <li class="nav-item" data-depth="2">
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="../../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate systems</a>
   </li>
 </ul>
   </li>
@@ -88,13 +97,22 @@
     <a class="nav-link" href="../netcdf/index.html">netCDF</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../netcdf/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../netcdf/names.html">Naming conventions</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../netcdf/identification.html">Identification of the dataset and its contents</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../netcdf/coordinates.html">Coordinate systems</a>
   </li>
 </ul>
   </li>
@@ -103,13 +121,22 @@
     <a class="nav-link" href="index.html">Zarr</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="names.html">Naming conventions</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="coordinates.html">Coordinate systems</a>
   </li>
 </ul>
   </li>
@@ -247,7 +274,7 @@ It is a generic convention that provides a standardised way to reference attribu
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://github.com/zarr-conventions/proj" target="_blank" rel="noopener">proj</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>proj</code> convention describes the coordinate reference system of a dataset, using OGC WKT2 strings.
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>proj</code> convention identifies the coordinate reference system of a dataset, using OGC WKT2 strings or an identifier.
 It is part of the GeoZarr conventions.</p></td>
 </tr>
 <tr>

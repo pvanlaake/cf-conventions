@@ -69,13 +69,22 @@
     <a class="nav-link" href="index.html">Part I: Conventions</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="names.html">Naming conventions</a>
   </li>
-  <li class="nav-item" data-depth="2">
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
   </li>
-  <li class="nav-item is-current-page" data-depth="2">
+  <li class="nav-item is-current-page" data-depth="3">
     <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="coordinates.html">Coordinate systems</a>
   </li>
 </ul>
   </li>
@@ -88,13 +97,22 @@
     <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/netcdf/coordinates.html">Coordinate systems</a>
   </li>
 </ul>
   </li>
@@ -103,13 +121,22 @@
     <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
   </li>
-  <li class="nav-item" data-depth="3">
+  <li class="nav-item" data-depth="4">
     <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/coordinates.html">Coordinate systems</a>
   </li>
 </ul>
   </li>
@@ -145,6 +172,7 @@
   <ul>
     <li><a href="../index.html">CF Metadata Conventions</a></li>
     <li><a href="index.html">Part I: Conventions</a></li>
+    <li><a href="general.html">General topics</a></li>
     <li><a href="datatypes.html">Data types</a></li>
   </ul>
 </nav>
@@ -158,6 +186,9 @@
 <h1 class="page">Data types</h1>
 <div id="preamble">
 <div class="sectionbody">
+<div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_data_types" target="_blank" rel="noopener" title="Section 2.2: Data Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">2.2</span><span class="visually-hidden">: Data Types</span></a></p>
+</div>
 <div id="conv-datatypes" class="openblock normative" role="region" aria-labelledby="conv-datatypes-title">
 <div class="title" id="conv-datatypes-title"><span class="visually-hidden">Normative: </span>Data types</div>
 <div class="content">
@@ -354,6 +385,9 @@ A variable that is computed from a packed or quantized data variable does not in
 <div class="sect2">
 <h3 id="packed-data"><a class="anchor" href="#packed-data"></a>Packed data</h3>
 <div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#packed-data" target="_blank" rel="noopener" title="Section 8.1: Packed Data"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">8.1</span><span class="visually-hidden">: Packed Data</span></a></p>
+</div>
+<div class="paragraph">
 <p>Packing means altering the data in a way that reduces its precision (but has no other effect on accuracy).
 The packed values are stored in an integer type, together with a scale factor and an offset that are used to recover the unpacked floating-point values.
 The precision of the unpacked data is bounded by the scale factor, which is the difference between two adjacent values that can be represented.
@@ -366,6 +400,9 @@ The resulting precision is then a consequence of that choice and not a statement
 </div>
 <div class="sect2">
 <h3 id="quantization"><a class="anchor" href="#quantization"></a>Quantization</h3>
+<div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#lossy-compression-via-quantization" target="_blank" rel="noopener" title="Section 8.4: Lossy Compression via Quantization"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">8.4</span><span class="visually-hidden">: Lossy Compression via Quantization</span></a></p>
+</div>
 <div class="paragraph">
 <p>Geoscientific models and measurements generate false floating-point precision (scientifically meaningless data bits) that wastes storage space.
 False precision can mislead (by implying noise is signal) and is scientifically pointless.
