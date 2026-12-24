@@ -894,7 +894,7 @@ The <strong><code>points_per_latitude</code></strong> and <strong><code>accumula
 <dd>
 <p>In addition to the map parameters, the coordinate system is defined by a one-dimensional variable whose single dimension is identified by the <strong><code>latitude_dimension</code></strong> attribute, and whose name is the same as the name of its dimension.
 It must have a <strong><code>units</code></strong> attribute and may have other attributes to identify it as containing latitude coordinates (see Section 4.2).
-The latitudes correspond to the zeroes of the Legendre polynomial of order <em>N</em>.</p>
+The sines of the latitudes correspond to the zeroes of the Legendre polynomial of order <em>N</em>.</p>
 <div class="paragraph">
 <p>The data variable must have an integer-valued one-dimensional coordinate variable with <strong><code>standard_name</code></strong> attribute value <strong><code>reduced_gaussian_index</code></strong>.
 This is a discrete index with a unique value to identify each gridpoint.
@@ -902,21 +902,21 @@ The <strong><code>reduced_gaussian_index</code></strong>, together with the numb
 </div>
 <div class="paragraph">
 <p>The <strong><code>reduced_gaussian_index</code></strong> is strictly monotonic and non‑negative.
-It is a serial index for the points of the grid, ordered east to west and north to south, starting from 0 on the closest latitude line to the North Pole, proceeding eastward along each latitude line for the number of points specified for that latitude, and continuing to the last point on the latitude line closest to the South Pole.
+It is a serial index for the points of the grid, ordered west to east and north to south, starting from 0 on the closest latitude line to the North Pole, proceeding eastward along each latitude line for the number of points specified for that latitude, and continuing to the last point on the latitude line closest to the South Pole.
 The last index is <em>M</em>-1, where <em>M</em> is number of points in the global reduced Gaussian grid.
 Along each latitude line, the first point is at the longitude given by the <strong><code>longitude_of_first_meridian</code></strong> (by default 0 degrees East), and the points are evenly spaced.</p>
 </div>
 <div class="paragraph">
-<p>The <strong><code>latitude</code></strong> and <strong><code>longitude</code></strong> coordinates for each cell can be optionally included as 1D auxiliary coordinate variables.</p>
+<p>The <strong><code>latitude</code></strong> and <strong><code>longitude</code></strong> coordinates for each gridpoint can be optionally included as 1D auxiliary coordinate variables.</p>
 </div>
 </dd>
 <dt class="hdlist1"><em>Notes:</em></dt>
 <dd>
 <p>The reduced Gaussian grid is customarily identified by a nominal grid resolution.
-This number is half the number of latitudes <em>N</em>/2, equal to the number of latitudes in each hemisphere between pole and equator e.g. grid resolution of 1280 means that the size of the dimension named by the <strong><code>latitude_dimension</code></strong> attribute is <em>N</em>=2560.</p>
+This number is half the number of latitudes, <em>N</em>/2, equal to the number of latitudes in each hemisphere between pole and equator e.g. grid resolution of 1280 means that the size of the dimension named by the <strong><code>latitude_dimension</code></strong> attribute is <em>N</em>=2560.</p>
 <div class="paragraph">
 <p>The <strong><code>grid_subtype</code></strong> (e.g., Octahedral, Normal) and the number of latitudes from pole to equator (the nominal resolution) together identify the grid.
-For more information on the grid type, see <code><a href="#RGG">[RGG]</a></code> and <code><a href="#RGG-O">[RGG-O]</a></code>.</p>
+For more information on the grid type, see <a href="#RGG">[RGG]</a> and <a href="#RGG-O">[RGG-O]</a>.</p>
 </div>
 <div class="paragraph">
 <p>For a non-global domain (regional or selective e.g. land only), the number of reduced Gaussian gridpoints is smaller than <em>M</em> for the global grid.
@@ -945,7 +945,7 @@ variables:
         pl:long_name = "number of points per latitude" ;
         pl:units = "1" ;
    int reduced_gaussian_index(reduced_gaussian_index) ;
-        reduced_gaussian_index:standard_name = "reduced_gaussian_index"
+        reduced_gaussian_index:standard_name = "reduced_gaussian_index" ;
         reduced_gaussian_index:long_name = "Reduced Gaussian grid point index";
         reduced_gaussian_index:units = "1";
    float data(reduced_gaussian_index) ;
@@ -982,6 +982,83 @@ variables:
 <dt class="hdlist1"><em>Map coordinates:</em></dt>
 <dd>
 <p>The rotated latitude and longitude coordinates are identified by the <strong><code>standard_name</code></strong> attribute values <strong><code>grid_latitude</code></strong> and <strong><code>grid_longitude</code></strong> respectively.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_time_dependent_rotated_pole"><a class="anchor" href="#_time_dependent_rotated_pole"></a>Time-dependent rotated pole</h3>
+<div class="listingblock">
+<div class="content">
+<pre>grid_mapping_name = time_dependent_rotated_latitude_longitude</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This grid mapping describes a grid whose horizontal coordinates are the longitude and latitude in a rotated frame that turns about the Earth&#8217;s polar axis at a constant rate.
+It is intended for data, such as satellite swath data resampled onto a regular angular grid, in which each row of the grid has a single time.
+At the reference time the frame is the rotated pole of the <strong><code>rotated_latitude_longitude</code></strong> grid mapping.
+At any other time the frame has turned about the Earth&#8217;s polar axis through the rotation rate multiplied by the time elapsed since the reference time.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><em>Map parameters:</em></dt>
+<dd>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><code>grid_north_pole_latitude</code></strong> - The latitude of the north pole of the rotated frame. It does not change with time, because the frame turns about the Earth&#8217;s polar axis.</p>
+</li>
+<li>
+<p><strong><code>grid_north_pole_longitude</code></strong> - The longitude of the north pole of the rotated frame at the reference time.</p>
+</li>
+<li>
+<p><strong><code>north_pole_grid_longitude</code></strong> - This parameter is optional (default is 0).</p>
+</li>
+<li>
+<p><strong><code>eastward_rotation_rate</code></strong> - The rate at which the frame turns about the Earth&#8217;s polar axis, positive eastward.</p>
+</li>
+<li>
+<p><strong><code>units_of_eastward_rotation_rate</code></strong> - The units of <strong><code>eastward_rotation_rate</code></strong>.</p>
+</li>
+<li>
+<p><strong><code>reference_time</code></strong> - The time at which the frame is the rotated pole defined by the three preceding pole parameters. This parameter is optional (default is 0).</p>
+</li>
+<li>
+<p><strong><code>units_of_reference_time</code></strong> - The units of <strong><code>reference_time</code></strong>, in the form of the units of a time coordinate (<a href="#time-coordinate-units">[time-coordinate-units]</a>).</p>
+</li>
+<li>
+<p><strong><code>calendar_of_reference_time</code></strong> - The calendar (<a href="#calendar">[calendar]</a>) of <strong><code>reference_time</code></strong>, which must be the same as the calendar of the time coordinate used by the mapping.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1"><em>Map coordinates:</em></dt>
+<dd>
+<p>The x (abscissa) and y (ordinate) coordinates are identified by the <strong><code>standard_name</code></strong> attribute values <strong><code>longitude_on_time_dependent_rotated_grid</code></strong> and <strong><code>latitude_on_time_dependent_rotated_grid</code></strong>, respectively.
+The x coordinate is the longitude and the y coordinate the latitude in the rotated frame, in the same senses as <strong><code>grid_longitude</code></strong> and <strong><code>grid_latitude</code></strong> in the <strong><code>rotated_latitude_longitude</code></strong> grid mapping.
+The x coordinate must be one-dimensional, and its dimension is the row dimension of the grid.
+The time used by the mapping is that of the data variable&#8217;s coordinate with <strong><code>standard_name</code></strong> <strong><code>time</code></strong> which is one-dimensional over the row dimension.
+If the <strong><code>grid_mapping</code></strong> attribute of the data variable takes the simple form, this rule identifies the time coordinate.
+If it takes the expanded form, the time coordinate so identified must be listed for the grid mapping variable together with both angular coordinates, because coordinates that are not listed are unrelated to any grid mapping (<a href="#grid-mappings-and-projections">[grid-mappings-and-projections]</a>).
+The mapping cannot be applied at any point where the value of either angular coordinate or of the time coordinate is missing.</p>
+</dd>
+<dt class="hdlist1"><em>Notes:</em></dt>
+<dd>
+<p>Let λ′ and φ′ be the x and y coordinates of a point in a row whose time coordinate value identifies the instant <em>t</em>.
+Let φ and λ<sub>0</sub> be the latitude and longitude given by applying the <strong><code>rotated_latitude_longitude</code></strong> transformation, with the same three pole parameters, to λ′ and φ′.
+The latitude of the point is φ, and its longitude is λ = λ<sub>0</sub> + ω Δ<em>t</em>, reduced to the range of longitude in use, where ω is <strong><code>eastward_rotation_rate</code></strong> and Δ<em>t</em> is the time elapsed from <strong><code>reference_time</code></strong> to <em>t</em>, expressed in the time unit of <strong><code>units_of_eastward_rotation_rate</code></strong>.
+The elapsed time is the length of the time interval between the two instants in their common calendar, as defined for time coordinates in <a href="#time-coordinate-units">[time-coordinate-units]</a>.</p>
+<div class="paragraph">
+<p>Equivalently, at the instant <em>t</em> the mapping is the <strong><code>rotated_latitude_longitude</code></strong> grid mapping with the same <strong><code>grid_north_pole_latitude</code></strong> and <strong><code>north_pole_grid_longitude</code></strong> and with <strong><code>grid_north_pole_longitude</code></strong> increased by ω Δ<em>t</em>.
+Every longitude fixed in the rotated frame changes at the same rate ω, including the longitudes at which the rotated equator crosses the Earth&#8217;s equator.
+When the rotated equator follows the ground track of a satellite, those crossings are the nodes of the orbit, and ω is the rate at which their longitude changes relative to the Earth.
+The mapping itself does not require ω to equal any physical rate of the orbit.
+The value is the one stated by the producer of the data, and it may for example be fitted to reconstruct stored coordinates rather than derived from orbital mechanics.
+Values near -15 degrees per hour are typical for a frame aligned with a satellite orbit, because the Earth turns eastward under the orbital plane.</p>
+</div>
+<div class="paragraph">
+<p>The mapping converts angles only, and requires no Earth radius.</p>
+</div>
 </dd>
 </dl>
 </div>
@@ -1187,6 +1264,13 @@ This should not be confused with the PROJ geos projection.</p>
 Used by certain projections (e.g., Oblique Mercator) to define the orientation of the map projection relative to a reference direction.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>calendar_of_reference_time</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used by <strong><code>time_dependent_rotated_latitude_longitude</code></strong>.
+The calendar (<a href="#calendar">[calendar]</a>) of <strong><code>reference_time</code></strong>.
+It must be the same as the calendar of the time coordinate used by the mapping.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>crs_wkt</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">This optional attribute may be used to specify multiple coordinate system properties in well-known text (WKT) format.
@@ -1200,6 +1284,12 @@ Use of the <strong><code>crs_wkt</code></strong> attribute is described in secti
 This attribute should be specified for those projected coordinate reference systems in which the X-Y cartesian coordinates have been derived using a spherical Earth approximation.
 If the cartesian coordinates were derived using an ellipsoid, this attribute should not be defined.
 Example: "6371007", which is the radius of the GRS 1980 Authalic Sphere.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>eastward_rotation_rate</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used by <strong><code>time_dependent_rotated_latitude_longitude</code></strong>.
+The rate at which the rotated frame turns about the Earth&#8217;s polar axis, positive eastward, in the units given by <strong><code>units_of_eastward_rotation_rate</code></strong>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>false_easting</code></strong></p></td>
@@ -1263,11 +1353,12 @@ This attribute and <strong><code>geoid_name</code></strong> cannot both be speci
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>grid_north_pole_longitude</code></strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">True longitude (degrees_east) of the north pole of the rotated grid.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">True longitude (degrees_east) of the north pole of the rotated grid.
+For <strong><code>time_dependent_rotated_latitude_longitude</code></strong>, the longitude at the reference time.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>grid_subtype</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Reduced Gaussian grid type (case-insensitive).
 Normal or octahedral.</p></td>
 </tr>
@@ -1297,9 +1388,9 @@ If all three attributes are specified then the supplied values must be consisten
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>latitude_dimension</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The number of latitude lines from pole to equator (N) in a reduced Gaussian grid.
-The full grid therefore contains 2N latitude lines.
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a one-dimensional variable that contains the latitudes of the latitude lines of the global reduced Gaussian grid, and of its single dimension.
+The size of this dimension is the number of latitude lines from pole to pole (N).
 N must be an even number.</p></td>
 </tr>
 <tr>
@@ -1355,8 +1446,8 @@ Used by perspective-type map projections, for example the Vertical Perspective P
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>points_per_latitude</code></strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Number of longitude points that exist in a given latitude line for a reduced Gaussian grid.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a one-dimensional variable, along the dimension named by <strong><code>latitude_dimension</code></strong>, that contains the number of points on each latitude line of a reduced Gaussian grid.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>prime_meridian_name</code></strong></p></td>
@@ -1377,6 +1468,12 @@ Corresponds to a OGC WKT PROJCS node name.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The name of the reference ellipsoid.
 Valid names are given in <strong><code>ellipsoid.csv</code></strong>, following Table 2 in <a href="#CF-WKT">[CF-WKT]</a>.
 Corresponds to a OGC WKT SPHEROID node name.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>reference_time</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">N</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used by <strong><code>time_dependent_rotated_latitude_longitude</code></strong>.
+The time at which the rotated frame is the rotated pole defined by <strong><code>grid_north_pole_latitude</code></strong>, <strong><code>grid_north_pole_longitude</code></strong> and <strong><code>north_pole_grid_longitude</code></strong>, in the units given by <strong><code>units_of_reference_time</code></strong>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>scale_factor_at_central_meridian</code></strong></p></td>
@@ -1437,6 +1534,18 @@ If one of the attributes <code>fixed_angle_axis</code> or <code>sweep_angle_axis
 More precise datum transformations can be done with datum shift grids.
 Represented as a double-precision array, with 3, 6 or 7 values (if there are less than 7 values the remaining are considered to be zero).
 Corresponds to a OGC WKT TOWGS84 node.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>units_of_eastward_rotation_rate</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used by <strong><code>time_dependent_rotated_latitude_longitude</code></strong>.
+The units of <strong><code>eastward_rotation_rate</code></strong>, which must be physically equivalent to an angle divided by a time, for example <strong><code>degree s-1</code></strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong><code>units_of_reference_time</code></strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Used by <strong><code>time_dependent_rotated_latitude_longitude</code></strong>.
+The units of <strong><code>reference_time</code></strong>, in the form of the units of a time coordinate (<a href="#time-coordinate-units">[time-coordinate-units]</a>), comprising a unit of time, the word <strong><code>since</code></strong> and a reference datetime.</p></td>
 </tr>
 </tbody>
 </table>
