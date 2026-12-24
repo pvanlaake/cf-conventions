@@ -1,3 +1,36 @@
-= Coordinate systems
+= Coordinate system
+
+The terms of xref:semantics/coordinates.adoc#terms[Part I] correspond to the following Zarr constructs.
+
+NOTE: Draft. Only the terms that Zarr v3 itself defines are given; the encoding of coordinates, bounds and coordinate reference systems has yet to be written.
+
+[cols="1,3",options="header"]
+|===
+| Part I | Zarr
+
+| xref:semantics/coordinates.adoc#data-variable[data variable]
+| An array, with its attributes.
+
+| xref:semantics/coordinates.adoc#axis[axis]
+| An axis of the array, optionally named in its **`dimension_names`**.
+
+| xref:semantics/coordinates.adoc#size[size]
+| The entry for that axis in the **`shape`** of the array.
+
+| xref:semantics/coordinates.adoc#coordinate[coordinate]
+| _To be defined._
+
+| xref:semantics/coordinates.adoc#coordinate-tuple[coordinate tuple]
+| _To be defined._
+
+| xref:semantics/coordinates.adoc#cell[cell]
+| _To be defined._
+
+| xref:semantics/coordinates.adoc#boundaries[boundaries]
+| _To be defined._
+
+| xref:semantics/coordinates.adoc#crs[coordinate reference system]
+| _To be defined._
+|===
 
 subpages::[]

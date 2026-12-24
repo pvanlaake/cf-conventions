@@ -1,0 +1,27 @@
+= Coordinates along one axis
+
+cfref:1.3[] cfref:5[] cfref:5.1[] cfref:7.1[] cfref:7.1.1[] cfref:I[]
+
+convention::conv-axiscoord[]
+
+When each of the spatiotemporal axes of a data variable is a latitude, longitude, vertical or time axis, each of these axes has a coordinate of its own. cfref:5.1[]
+Such a coordinate identifies each position along its axis by its value, and each value by its position.
+Together, these coordinates give the coordinate tuple of every data value, as in the xref:semantics/coordinates.adoc#hypercube[example of the data hypercube].
+
+== Cell boundaries
+
+The coordinate values locate the gridpoints; the boundaries locate the boundaries between the cells. cfref:4[]
+Along a single axis, the boundaries of a cell are its two vertices: the start and the end of an interval.
+
+If no boundaries are provided, an application can make no assumption about the location or extent of the cells.
+It is then unknown whether adjacent cells are contiguous, separated by a gap, or overlapping. cfref:7.1[]
+
+If the data value pertains to the gridpoint alone, the cell is irrelevant to the data.
+Boundaries may nonetheless be included, for instance because other data variables on the same grid pertain to cells, or to give generic applications an indication of the cells for graphical purposes. cfref:7.1[]
+
+[NOTE,caption=Study notes]
+====
+* *A coordinate along one axis alone:* CF-1.13 requires a coordinate variable for every "independently varying latitude, longitude, vertical, or time dimension ... that has a size greater than one". cfref:5[]
+The size condition does not exempt axes of size one from having a coordinate: their coordinate may be stored either with a dimension of size one or as a scalar coordinate variable; see xref:semantics/axes.adoc#size-one[axes of size one].
+* *Order of the vertices:* CF-1.13 requires strict inequality of the boundaries, which excludes the cells of zero size it allows. cfref:7.1[] cfref:7.1.1[] Flagged, not fixed.
+====

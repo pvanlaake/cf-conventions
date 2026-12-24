@@ -1,0 +1,37 @@
+= Vertical coordinates
+
+cfref:4[] cfref:4.3[] cfref:4.3.1[] cfref:4.3.2[] cfref:4.3.3[] cfref:7.1.4[] cfref:D[]
+
+convention::conv-vertical[]
+
+[[deprecated-units]]
+The units **`level`**, **`layer`** and **`sigma_level`** for dimensionless vertical coordinates are deprecated.
+
+[[positive]]
+== Direction of positive
+
+The direction of positive says whether increasingly positive coordinate values indicate higher locations, further from the centre of the Earth (**`up`**), or lower locations (**`down`**). cfref:4.3[]
+For example, if the depth of the surface is 0 and the depth of 1000 m is 1000, the direction of positive is down; if the depth of 1000 m is -1000, it is up. cfref:4.3[]
+
+A vertical coordinate is identified by its direction of positive, or by units of pressure, of which it must have at least one.
+It may additionally be identified by its standard name and the identification of its axis as **`Z`**. cfref:4.3[]
+
+The direction of positive and the standard name should be consistent.
+For instance, if a depth of 1000 metres is represented by -1000 and the direction of positive is **`up`**, it would be inconsistent to give the standard name as **`depth`**, whose definition (vertical distance below the surface) implies positive down. cfref:4.3[]
+
+[[dimensional-vertical-coordinates]]
+== Dimensional vertical coordinates
+
+Dimensional vertical coordinates have a unit of measure, rather than being dimensionless numbers. cfref:4.3.1[]
+For units of pressure, the most commonly used include **`bar`**, **`millibar`**, **`decibar`**, **`atmosphere (atm)`**, **`pascal (Pa)`** and **`hPa`**; for units of length, **`meter (metre, m)`** and **`kilometer (km)`**.
+
+[[parametric-vertical-coordinates]]
+== Parametric vertical coordinates
+
+In some cases dimensional vertical coordinates are a function of horizontal location as well as of parameters which depend on vertical location, or time.
+The parametric, usually dimensionless, vertical coordinate then varies along the vertical axis alone, and the dimensional vertical coordinate is computed from it. cfref:4.3.3[]
+The definitions of the parametric vertical coordinates, identified by their standard names, give the formula and its terms. cfref:D[]
+The definition provides a mapping between the parametric vertical coordinate values and computed values that can positively and uniquely indicate the location of the data. cfref:4.3.3[]
+Some definitions may be supplemented with information about the vertical datum, given in a xref:semantics/crs.adoc[coordinate reference system].
+
+NOTE: To be migrated: the definitions of the parametric vertical coordinates. cfref:D[]

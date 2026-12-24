@@ -1,0 +1,71 @@
+= Time coordinates
+
+cfref:4.4.1[] cfref:4.4.2[] cfref:4.4.3[] cfref:4.4.5[]
+
+The units of a time coordinate are given by the **`units`** attribute of the coordinate variable, which takes a string value that follows the formatting requirements of the UDUNITS package. cfref:4.4.2[]
+The units comprise a unit of measure that is physically equivalent to the second, followed by the word **`since`** and a reference datetime.
+A coordinate variable is identifiable as a time coordinate variable from its **`units`** alone; it may additionally be identified by the **`standard_name`** attribute, and by the **`axis`** attribute with the value **`T`**. cfref:4.4.1[]
+
+[[time-axis-ex]]
+[caption="Example X.X. "]
+.Example of a time coordinate variable
+====
+
+----
+double time(time) ;
+  time:axis = "T" ;                          // axis attribute is optional
+  time:standard_name = "time" ;              // standard_name attribute is optional
+  time:calendar = "standard" ;               // calendar attribute is recommended
+  time:units = "days since 1990-01-01" ;     // units attribute is mandatory
+----
+
+====
+
+UDUNITS permits a number of alternatives to the word **`since`** in the **`units`** attribute of time coordinates.
+For compatibility with other software, CF strongly recommends that **`since`** should be used. cfref:4.4.2[]
+
+The calendar is given by the **`calendar`** attribute, with one of the values of the xref:semantics/time.adoc#calendars[calendars]. cfref:4.4.3[]
+An explicitly defined calendar is given by the attributes of the time coordinate variable: cfref:4.4.5[]
+
+**`month_lengths`**:: A vector of size 12, specifying the number of days in the months from January to December (in a non-leap year).
+**`leap_year`**:: An example of a leap year. All years that differ from this year by a multiple of four are also leap years. If this attribute is absent, there are no leap years.
+**`leap_month`**:: A value in the range 1-12, specifying which month is lengthened by a day in leap years (1=January). If this attribute is not present, February (2) is assumed. It is ignored if **`leap_year`** is not specified.
+
+The **`calendar`** attribute of an explicitly defined calendar may be given a value not defined in the list of calendars, or it may be omitted.
+
+[[paleoclimate-time-axis-ex]]
+[caption="Example X.X. "]
+.Paleoclimate time axis
+====
+
+----
+double time(time) ;
+  time:long_name = "time" ;
+  time:units = "days since 0001-01-01" ;
+  time:calendar = "126 kyr B.P." ;
+  time:month_lengths = 34, 31, 32, 30, 29, 27, 28, 28, 28, 32, 32, 34 ;
+----
+
+====
+
+The calendar **`none`** is used in experiments that simulate a fixed time of year. cfref:4.4.4[]
+
+[[perpetual-time-axis-ex]]
+[caption="Example X.X. "]
+.Perpetual time axis
+====
+
+----
+variables:
+  double time(time) ;
+    time:long_name = "time" ;
+    time:units = "days since 0001-07-15" ;
+    time:calendar = "none" ;
+data:
+  time = 0., 1., 2., ...;
+----
+
+
+Here, all days simulate the conditions of 15th July, so it does not make sense to give them different dates.
+The time coordinates are interpreted as 0, 1, 2, etc. days since the start of the experiment.
+====

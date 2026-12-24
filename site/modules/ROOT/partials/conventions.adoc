@@ -12,6 +12,8 @@
 //   Inline references in the text use <<conv-y>> or <<conv-y,own text>>.
 // - A page shows a section or a single entry with: convention::conv-x[]
 
+// Used capital letters: ACDHILMNRSTV
+
 [#conv-naming,code=N]
 == Naming conventions
 
@@ -82,3 +84,261 @@ The implementation MUST take the form "_software-name_ version _version-string_ 
 === Quantization parameter
 For the BitRound algorithm the parameter MUST be the number of significant bits (NSB), with **`1 \<= NSB \<= 23`** for single precision and **`1 \<= NSB \<= 52`** for double precision floating-point data.
 For the BitGroom, DigitRound and Granular BitRound algorithms the parameter MUST be the number of significant digits (NSD), with **`1 \<= NSD \<= 7`** for single precision and **`1 \<= NSD \<= 15`** for double precision floating-point data.
+
+// ------------------------------------------------------------ Coordinate systems
+
+[#conv-axes,code=A]
+== Axes
+
+[#conv-axes-size]
+=== Size
+Every axis of a data variable MUST have a size of at least one.
+
+[#conv-axes-identification]
+=== Identification of an axis
+An axis MAY be identified as **`X`**, **`Y`**, **`Z`** or **`T`**, which usually stands for a longitude, latitude, vertical or time axis, respectively.
+It is RECOMMENDED that generic spatial axes are identified as **`X`**, **`Y`** or **`Z`**.
+**`X`** and **`Y`** SHOULD identify horizontal axes.
+
+[#conv-axes-unique,depends="conv-axes-identification"]
+=== One axis for each identification
+Each of **`X`**, **`Y`**, **`Z`** and **`T`** MUST NOT identify more than one axis of a data variable.
+
+[#conv-axes-handedness,depends="conv-axes-identification"]
+=== Right-handed coordinate system
+If both an **`X`** and a **`Y`** axis are identified, **`X-Y-up`** SHOULD define a right-handed coordinate system, i.e. rotation from the positive X direction to the positive Y direction is anticlockwise if viewed from above.
+
+[#conv-axes-order,depends="conv-axes-identification"]
+=== Order of the axes
+It is RECOMMENDED that, written in row-major order (the last axis varying most rapidly), the axes identified as **`T`**, **`Z`**, **`Y`** and **`X`** appear in that relative order.
+Any other axes SHOULD, whenever possible, be placed before them.
+The data MAY be stored in another order; see xref:semantics/coordinates.adoc#axis-order[the order of the axes].
+
+[#conv-axes-discrete,related="conv-labels-labels"]
+=== Discrete axis
+An axis which indicates either an ordered list or an unordered collection, and does not correspond to any continuous coordinate, is a discrete axis.
+By default, the positions along a discrete axis are its coordinates.
+A discrete axis MAY additionally have one or more other coordinates, such as labels.
+
+[#conv-axes-size-one]
+=== Axis of size one
+A single-valued coordinate is the coordinate of an axis of size one.
+If two or more single-valued coordinates are not independent, but have related values, such as time and forecast period, they SHOULD be coordinates of the same axis of size one.
+
+[#conv-axiscoord,code=C]
+== Coordinates along one axis
+
+[#conv-axiscoord-required,depends="conv-axes-identification"]
+=== Spatiotemporal axes
+An axis along which latitude, longitude, vertical position or time varies independently of the other spatiotemporal coordinates MUST have a coordinate that varies along that axis alone.
+The values of such a coordinate MUST be numeric, not missing, and strictly monotonic.
+
+[#conv-axiscoord-bounds]
+=== Cell boundaries
+Cell boundaries MAY be provided for a coordinate.
+If cell boundaries are provided, it is RECOMMENDED that each coordinate value lies within its own cell or upon its boundary.
+
+[#conv-axiscoord-point,depends="conv-axiscoord-bounds"]
+=== Values at a point
+If a data value pertains to the gridpoint alone, rather than to an interval, area or volume of non-zero size, it is RECOMMENDED to indicate this with the cell method **`point`**.
+The boundaries are then arbitrary, but MAY still be given.
+
+[#conv-axiscoord-zero,depends="conv-axiscoord-bounds"]
+=== Cells of zero size
+A cell of truly zero size MAY be indicated by giving it coincident boundaries.
+
+[#conv-axiscoord-vertices,depends="conv-axiscoord-bounds"]
+=== Two vertices
+The cells of a coordinate along a single axis MUST have two vertices.
+
+[#conv-axiscoord-order,depends="conv-axiscoord-vertices"]
+=== Order of the vertices
+If the axis has a size greater than one, the boundaries of each cell MUST be ordered consistently with the coordinate values: the first boundary is less than the second boundary if the coordinate values increase, and greater if they decrease.
+
+[#conv-axiscoord-contiguous,depends="conv-axiscoord-vertices"]
+=== Contiguous cells
+If any two cells are contiguous, their shared boundary MUST be represented identically in each instance where it occurs.
+
+[#conv-multicoord,code=M]
+== Coordinates spanning several axes
+
+[#conv-multicoord-subset]
+=== Axes of a coordinate
+A coordinate MAY span more than one axis.
+The axes of a coordinate MUST be a subset of the axes of the data variable.
+
+[#conv-multicoord-vertices,depends="conv-axiscoord-bounds conv-multicoord-subset"]
+=== Vertices of four-sided cells
+For a coordinate that spans two horizontal axes and has four-sided cells, all four vertices MUST be specified individually.
+
+[#conv-multicoord-order,depends="conv-multicoord-vertices",related="conv-axes-handedness"]
+=== Order of the vertices
+The vertices MUST be ordered such that, when visiting the vertices in order, the four-sided perimeter of the cell is traversed anticlockwise on the longitude-latitude surface as seen from above.
+
+[#conv-cs,code=S]
+== Coordinate systems and domain
+
+[#conv-cs-tuple,depends="conv-axiscoord-required conv-multicoord-subset"]
+=== Coordinate tuple
+A coordinate tuple consists of one coordinate value for each axis of a data variable.
+A set of coordinates that gives a coordinate tuple for every data value is a coordinate system of the data variable.
+
+[#conv-cs-several,depends="conv-cs-tuple",related="conv-crs-several"]
+=== Multiple coordinate systems
+A data variable MAY have more than one set of coordinates that each give a coordinate tuple for its data values.
+
+[#conv-cs-domain]
+=== Domain
+The domain of a data variable consists of its axes with their coordinates and cell boundaries, its cell measures and its coordinate reference systems.
+Ancillary data and cell methods are not part of the domain.
+
+[#conv-cs-domain-alone,depends="conv-cs-domain"]
+=== Domain without data
+A domain MAY be described in the absence of any data values.
+
+[#conv-latlon,code=H]
+== Latitude and longitude
+
+[#conv-latlon-lat-units]
+=== Units of latitude and longitude
+Latitude and longitude coordinates MUST have units; there is no default.
+
+[#conv-latlon-identification,related="conv-axes-identification"]
+=== Identification
+A latitude coordinate MAY be identified by the standard name **`latitude`** and its axis as **`Y`**; a longitude coordinate by the standard name **`longitude`** and its axis as **`X`**.
+
+[#conv-vertical,code=V]
+== Vertical coordinates
+
+[#conv-vertical-units]
+=== Units of vertical coordinates
+Dimensional vertical coordinates MUST have units consistent with UDUNITS; there is no default.
+Acceptable units include units of pressure, units of length, and other units that may under certain circumstances reference vertical position, such as units of density or temperature.
+Dimensionless vertical coordinates are not required to have units.
+
+[#conv-vertical-positive,depends="conv-vertical-units"]
+=== Direction of positive
+A vertical coordinate MUST have either a direction of positive, **`up`** or **`down`**, or units of pressure.
+**`up`** means that increasingly positive coordinate values indicate higher locations, i.e. further from the centre of the Earth, and **`down`** that they indicate lower locations.
+If the units are units of pressure, the default direction is **`down`**.
+
+[#conv-vertical-consistency,depends="conv-vertical-positive"]
+=== Consistency with the standard name
+If both the direction of positive and the standard name of a vertical coordinate are given, it is RECOMMENDED that they are consistent.
+If an application detects an inconsistency, the user SHOULD be warned, and the direction of positive SHOULD be used to determine the sign convention.
+
+[#conv-vertical-parametric,related="conv-crs-declare"]
+=== Parametric vertical coordinates
+It is strongly RECOMMENDED that a parametric vertical coordinate is associated with its definition by its standard name, that the terms of the definition are associated with their values, and that the standard name of the computed vertical coordinate is given.
+
+[#conv-vertical-bounds,depends="conv-vertical-parametric conv-axiscoord-bounds"]
+=== Boundaries of parametric vertical coordinates
+If a parametric vertical coordinate has boundaries, the terms of its definition MUST also be associated with the boundaries, using the same definition.
+
+[#conv-time,code=T]
+== Time coordinates
+
+[#conv-time-units]
+=== Units
+Time coordinates MUST have units; there is no default.
+The units MUST comprise a unit of measure that is physically equivalent to the second and a reference datetime.
+
+[#conv-time-unit-of-measure,depends="conv-time-units"]
+=== Unit of measure
+It is NOT RECOMMENDED to use decimal prefixes with any unit of time other than **`second`**.
+It is RECOMMENDED that **`year`** and **`month`** are not used.
+
+[#conv-time-reference,depends="conv-time-units conv-time-calendar"]
+=== Reference datetime
+The reference datetime MUST be a valid datetime in the calendar of the time coordinate.
+It is RECOMMENDED that a non-zero time zone offset is not specified in any situation; a non-zero offset MUST NOT be used in the **`utc`** and **`tai`** calendars.
+
+[#conv-time-datetime,related="conv-time-reference"]
+=== Datetime strings
+Datetimes MUST be written in the format __y__-__m__-__d__ [__H__:__M__:__S__[ __TZ__]], where [...] indicates an optional element, __y__ is an integer of four or more digits, which MAY be prefixed with a minus sign for years before year 0, __m__, __d__, __H__ and __M__ are integers of two digits, and __S__ is an integer of two digits, possibly followed by a fractional part.
+The time zone offset __TZ__ MUST be **`Z`**, or ±__nn__ or ±__nn__:__nn__ for the hour, or the hour and minute; zero hours MUST have a positive sign.
+The date and time are separated by a single space, which MAY be replaced by the letter **`T`**.
+Leading zeros MAY be omitted from all the elements, but it is RECOMMENDED to include them.
+
+[#conv-time-calendar]
+=== Calendar
+It is RECOMMENDED that the calendar of a time coordinate is given, rather than relying on the default, the **`standard`** calendar.
+
+[#conv-time-julian,depends="conv-time-calendar conv-time-reference"]
+=== Julian and standard calendars
+In the **`julian`** and **`standard`** calendars, dates in years before year 0 MUST NOT be used in the reference datetime.
+In the **`standard`** calendar, datetimes from 1582-10-05 00:00:00 until 1582-10-15 00:00:00 (excluded) MUST NOT be used as reference datetime, and it is RECOMMENDED that a reference datetime before this discontinuity is not used for datetimes after it, and vice-versa.
+In these calendars, datetimes in year 0 indicate a climatology; this use is deprecated.
+
+[#conv-time-valid,depends="conv-time-calendar"]
+=== Valid datetimes
+In calendars without leap seconds, datetimes with seconds of 60 or more MUST NOT be used, and time coordinates and datetimes MUST be interconverted assuming 60 seconds in every minute.
+In the **`utc`** calendar, datetimes with seconds of 60 or more are valid and MUST be counted in time coordinates; datetimes earlier than 1972-01-01 00:00:00 or in the future MUST NOT be used.
+In the **`tai`** calendar, datetimes earlier than 1958-01-01 00:00:00 MUST NOT be used.
+
+[#conv-time-choice,depends="conv-time-calendar"]
+=== Choice of calendar
+For a dataset which follows the Gregorian calendar, it is RECOMMENDED to use the **`utc`** calendar for observational data since 1972 based on UTC if precision to the second is needed, the **`tai`** calendar for observational data with TAI datetimes, the **`standard`** calendar for observational data in other cases, and the **`proleptic_gregorian`** calendar for model-generated data.
+
+[#conv-time-utc,depends="conv-time-choice"]
+=== The `utc` calendar
+In the **`utc`** calendar, it is RECOMMENDED that the second is the unit of measure, and that a datetime during a leap second is not used as reference datetime.
+When a datetime is converted to a time coordinate value or vice-versa, any leap seconds that occurred between the datetime and the reference datetime MUST be counted.
+
+[#conv-time-none,depends="conv-time-calendar"]
+=== No annual cycle
+The calendar **`none`** MAY be used in experiments that simulate a fixed time of year, which is then given by the date of the reference datetime.
+
+[#conv-time-explicit,depends="conv-time-calendar"]
+=== Explicitly defined calendar
+If none of the defined calendars applies, a calendar MAY be defined explicitly by the lengths of its twelve months.
+If the calendar has leap years, an example of a leap year MUST also be given; the month lengthened by a day in leap years MAY be given, and is February by default.
+
+[#conv-labels,code=L]
+== Labels and alternative coordinates
+
+[#conv-labels-labels,related="conv-axes-discrete"]
+=== Labels
+Character strings MAY be used to provide a name or label for each position of an axis.
+Such labels are coordinates.
+
+[#conv-labels-regions,depends="conv-labels-labels"]
+=== Geographic regions
+When data are representative of geographic regions which can be identified by names but have complex boundaries, labels SHOULD be used to identify the regions.
+It is RECOMMENDED that the names are chosen from the list of standardized region names whenever possible.
+Labels with standardized region names MUST have the standard name **`region`**.
+
+[#conv-labels-taxa,depends="conv-labels-labels"]
+=== Taxon names and identifiers
+Taxa MUST be identified by labels with their plain-language names, with the standard name **`biological_taxon_name`**.
+It is strongly RECOMMENDED that Life Science Identifiers (LSID) are also given, with the standard name **`biological_taxon_lsid`**; if they are available for only some taxa, the others SHOULD have missing values.
+If both are given, each name MUST exactly match the name resolved from its identifier.
+
+[#conv-labels-alternative]
+=== Alternative coordinates
+An axis MAY have alternative sets of coordinate values.
+
+[#conv-crs,code=R]
+== Coordinate reference systems
+
+[#conv-crs-declare]
+=== Declaring a CRS
+A coordinate reference system MAY be declared for the horizontal coordinates of a data variable, for instance to declare the figure of the Earth on which latitude and longitude are based, or the map projection of projected coordinates.
+
+[#conv-crs-geolocation,depends="conv-crs-declare"]
+=== Geolocation
+If the horizontal coordinates are not latitude and longitude, the horizontal position MUST be geolocated: either a coordinate reference system MUST be declared, or latitude and longitude coordinates MUST be provided, or both.
+
+[#conv-crs-bounds,depends="conv-crs-geolocation conv-multicoord-vertices"]
+=== Boundaries in another CRS
+If the data values represent cells of non-zero size and the horizontal coordinates are not latitude and longitude, boundaries SHOULD be provided in the horizontal coordinates.
+If no coordinate reference system is declared, the boundaries in latitude and longitude SHOULD be provided as well.
+
+[#conv-crs-several,depends="conv-crs-declare",related="conv-cs-several"]
+=== Multiple coordinate reference systems
+The coordinates of a data variable MAY be related to more than one coordinate reference system.
+Each coordinate is then related to no more than one of them.
+
+[#conv-crs-identification,depends="conv-crs-declare"]
+=== Coordinates of a projection
+To compute latitude and longitude from the coordinates of a map projection, the coordinates MUST be identified with the standard names given for that projection.

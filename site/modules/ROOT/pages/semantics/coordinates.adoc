@@ -1,3 +1,147 @@
 = Coordinate systems
 
+// First draft. Sources are given as CF-1.13 badges; statements that are only
+// implicit in CF-1.13 are listed under "Study notes" at the end of the page.
+
+A data variable holds the values of one quantity, such as air temperature, together with the metadata that describe them. cfref:I[]
+Its values form an _n_-dimensional array: they are arranged along the _n_ axes of the array, and each value has a position along every axis.
+The purpose of CF is that each of these values can be located in space (relative to earth-based coordinates) and time. cfref:1.1[]
+The terms below describe how; this Part I uses each of them with this one meaning.
+
+The information on this page is informative: the conventions are stated in the topics.
+
+[[terms]]
+== Terms used in Part I
+
+[cols="1,3",options="header"]
+|===
+| Term | Meaning
+
+| [[data-variable]]data variable
+| The values of one quantity, arranged as an _n_-dimensional array, with the metadata that describe them.
+
+| [[axis]]axis
+| An independent direction along which the values of a data variable are arranged, of which there are _n_ to the array of a data variable.
+The positions along an axis are numbered from 0 to _size - 1_.
+
+| [[size]]size
+| The number of positions along an axis.
+The sizes of all the axes of a data variable together form its shape.
+
+| [[coordinate]]coordinate
+| The value of one quantity on an axis, such as latitude or time, that locates a position along an axis of a data variable.
+A coordinate may vary along a single axis, or it may span several axes.
+
+| [[coordinate-tuple]]coordinate tuple
+| The _n_ coordinate values that locate one data value: one value for each axis of the data variable, taken from a set of coordinates.
+A data variable may have more than one such set, each giving its own coordinate tuple for the same datavalue.
+
+| [[cell]]cell
+| The extent in time and space, or in another quantity, that a value in a data variable represents.
+
+| [[boundaries]]boundaries
+| The vertices of a cell that define its extent.
+
+| [[crs]]coordinate reference system (CRS)
+| The reference frame that relates coordinate tuples to locations on, above or below the Earth, or in time.
+|===
+
+Each encoding may have its own terms for these concepts; the pages of each encoding list them.
+
+NOTE: Part I does not use the word _dimension_.
+In CF-1.13 it means, depending on the context, a netCDF dimension, an axis of a data variable, or the number of axes; and in OGC standards it means the number of axes.
+In Part II for the netCDF encoding it is used in the same way as in CF-1.13.
+Part I says _axis_ for the direction and _size_ for its number of positions.
+
+[[hypercube]]
+== Axes, sizes and coordinates
+
+image::coordinates-hypercube.svg["A data variable drawn in perspective as a box of 5 by 3 by 4 cells. Longitude (axis X, size 5) runs to the right and latitude (axis Y, size 3) to the back, together forming the horizontal plane; time (axis T, size 4) runs upwards. Along each edge the positions are numbered from 0 and labelled with their coordinate values. One cell on the top layer, at index 3, 1, 1, is highlighted; its coordinate tuple is 4 January 12:00, 41.5 degrees north, 11.5 degrees east."]
+
+A data variable is an _n_-dimensional array of values, having _n_ axes.
+Each of its axes has a size, and the sizes together form the shape of the array: the example has the shape **`(4, 3, 5)`** and holds 60 values.
+A position along an axis is just a number; it is the coordinate that says where that position is, for instance at 11.5 °E.
+The coordinate tuple of the highlighted value, **`(4 Jan 12:00, 41.5 °N, 11.5 °E)`**, takes one value from each of the three coordinates.
+
+Coordinates are commonly used to locate the data in space and time, but they may be provided for any other continuous quantity, such as wavelength or density, or for a discrete category, such as area type or ensemble member. cfref:4[]
+
+Four types of coordinate receive special treatment in CF: latitude, longitude, vertical and time. cfref:4[]
+The axes along which they vary can be identified as **`X`** (longitude, or more generally horizontal), **`Y`** (latitude, or horizontal), **`Z`** (vertical) and **`T`** (time). cfref:4[] cfref:5[]
+Each of these identifications applies to at most one axis of a data variable.
+A data variable may still have several axes whose coordinates are times, as in the output of a weather forecast with both a reference time and a forecast period, but only one of them is the **`T`** axis.
+
+An axis may have a size of one.
+It then has a single position, such as a height of 2 m for air temperature, and that position has a coordinate like any other. cfref:5.7[]
+
+[[axis-order]]
+== Order of the axes
+
+This document writes the axes of a data variable in row-major order, as in the CDL notation used in its examples: the last axis varies most rapidly.
+Air temperature on the grid above is thus written as
+
+[source]
+----
+tas(time, latitude, longitude)
+----
+
+with longitude varying most rapidly, and its shape **`(4, 3, 5)`** is given in the same order.
+The spatiotemporal axes are written in the relative order **`T`**, **`Z`**, **`Y`**, **`X`**, with any other axes before them, as in **`ta(realization, time, pressure, latitude, longitude)`** for air temperature from an ensemble of model runs. cfref:2.4[]
+
+Row-major order is preferred for storing the data as well, but it is not required.
+Where it performs better, the data may be stored in column-major order, in which the first axis varies most rapidly: the values of **`tas(time, latitude, longitude)`** are then stored with time varying most rapidly, which suits reading long time series at single locations.
+The data variable, and the way it is written in this document, are the same in either case; each encoding records how the stored values are ordered. cfref:1.5[]
+
+[[curvilinear]]
+== Coordinates spanning several axes
+
+image::coordinates-curvilinear.svg["A model grid of 5 by 3 cells drawn over lines of latitude and longitude. The grid lines are curved and rotated relative to the lines of latitude and longitude, so latitude and longitude change along both axes of the grid."]
+
+The axes of a data variable need not follow lines of latitude and longitude.
+On the grid of many ocean and atmosphere models, for instance, latitude and longitude change along both horizontal axes, so each of them is a coordinate that spans both axes.
+The axes may have coordinates of their own as well, such as the x and y of a map projection. cfref:5.2[]
+Each data value can then be located in two ways: by the tuple **`(time, y, x)`**, using the projection coordinates, or by the tuple **`(time, latitude, longitude)`**.
+Both tuples have one value for each axis; they differ only in the coordinates they are taken from.
+Each such set of coordinates is a coordinate system of the data variable. cfref:I[]
+
+A coordinate that varies along a single axis, and whose values are numeric, never missing and strictly monotonic, identifies each position along that axis by its value, and each value by its position. cfref:I[]
+The coordinates of the box above are all of this kind.
+Other coordinates, such as latitude and longitude on this grid, still locate every value, but a single coordinate value no longer picks out one position.
+
+[[cells]]
+== Cells and bounds
+
+image::coordinates-cell.svg["Left: the horizontal cell from the box above, a square with its coordinates 11.5 degrees east, 41.5 degrees north at the centre and its four vertices at 11 and 12 degrees east, 41 and 42 degrees north, surrounded by dashed neighbouring cells. Right: the same cell along the time axis, an interval from 4 January 00:00 to 5 January 00:00 with the coordinate 4 January 12:00 inside it."]
+
+The coordinates locate the gridpoints; the boundaries describe the extents of the cells. cfref:4[]
+Along a single axis a cell has two vertices, its start and end; a horizontal cell, like the one in the diagram, has more.
+
+Without boundaries, nothing can be assumed about the location or extent of the cells. cfref:7.1[]
+A daily mean located at 4 January 12:00 could represent the 24 hours around that time, the 24 hours prior to the indicated time, the calendar day, or something else entirely: only the boundaries say which.
+
+[[reference-systems]]
+== Coordinate reference systems
+
+Coordinate values are numbers.
+A coordinate reference system (CRS) says what those numbers mean on the Earth or in time: the reference frame that defines their origin, and how they convert to other coordinates, as from the x and y of a map projection to latitude and longitude. cfref:I[] cfref:5.6[]
+
+The time coordinates have a reference system as well: the reference datetime in their units, such as **`days since 2000-01-01`**, and their calendar. cfref:4.4[]
+A CRS may declare, for instance, the figure of the Earth on which latitude and longitude are based, such as the WGS84 ellipsoid or a sphere. cfref:5.6[]
+Where none is given, the conventions do not say which one applies.
+
+[NOTE,caption=Study notes]
+====
+These statements are implicit in CF-1.13 and are made explicit on this page:
+
+* *The coordinate tuple.* CF-1.13 uses the term only once, for the order in which coordinate values are combined when a CRS is given in the CRS-WKT format. cfref:5.6[]
+Otherwise it states only the purpose, that "each value can be located in space (relative to earth-based coordinates) and time". cfref:1.1[]
+The CF data model comes closest with its coordinate systems, each "constructed from a subset of the dimension and auxiliary coordinate constructs". cfref:I[]
+* *At most one axis each for X, Y, Z and T.* CF-1.13 states this only for the netCDF `axis` attribute: "there must be no more than one `axis` attribute for `X` for any data variable". cfref:5[]
+* *The time reference is part of a CRS.* CF-1.13 describes it under the `units` and `calendar` attributes of time coordinates; the data model does not include it in the coordinate reference construct. cfref:4.4[] cfref:I[]
+* *Without a reference system, the reference frame is unknown.* CF-1.13 does not state a default; it only provides the means to declare one. cfref:5.6[]
+* *A size-one axis has a coordinate like any other.* CF-1.13 describes this as an encoding convenience, the scalar coordinate variable. cfref:5.7[]
+====
+
+[[topics]]
+== Topics
+
 subpages::[]

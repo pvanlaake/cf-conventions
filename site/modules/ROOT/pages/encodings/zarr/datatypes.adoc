@@ -86,7 +86,7 @@ Also to be resolved: the `fill_value` of the data array is a value of the unpack
 === Packed data in existing datasets
 
 Software reading CF-encoded Zarr data should be prepared to encounter data arrays that were packed with attributes rather than with a codec.
-Xarray, for instance, applies the netCDF packing rules when it writes a data array to Zarr, including when a netCDF file that contains packed data is saved as Zarr.
+Xarray, for instance, applies the netCDF packing rules when it writes a data array to Zarr, including when a netCDF dataset that contains packed data is saved as Zarr.
 Such a data array has an integer `data_type` and attributes **`scale_factor`** and/or **`add_offset`**, and usually a **`_FillValue`** attribute with a value in the packed integer type.
 
 After the data values of such a data array have been read, they are to be multiplied by the **`scale_factor`**, and have **`add_offset`** added to them.

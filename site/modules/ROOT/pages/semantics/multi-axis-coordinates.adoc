@@ -1,0 +1,17 @@
+= Coordinates spanning several axes
+
+cfref:5[] cfref:5.2[] cfref:7.1[] cfref:7.1.2[]
+
+convention::conv-multicoord[]
+
+The latitude and longitude coordinates of a horizontal grid that was not defined as a Cartesian product of latitude and longitude axes vary along both horizontal axes. cfref:5.2[]
+This is the case for the grids of many ocean and atmosphere models, and for grids in a map projection; see the xref:semantics/coordinates.adoc#curvilinear[example of a curvilinear grid].
+The axes may also have coordinates of their own, such as the x and y of the projection, which give a second coordinate tuple for each data value (see xref:semantics/coordinate-systems.adoc[]).
+
+== Cell boundaries
+
+Since the sides of the cells of such a grid do not generally have constant latitude or longitude, all four vertices of a four-sided cell have to be given individually. cfref:7.1.2[]
+Their order around the cell follows the same right-handed convention as the horizontal axes.
+
+Cells with other numbers of sides, and cells of more complex geometry, are described elsewhere.
+CF can currently describe boundaries for cells having coordinates which span one or two spatial dimensions, but not for cells with coordinates spanning three spatial dimensions. cfref:7.1[]

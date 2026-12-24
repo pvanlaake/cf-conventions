@@ -1,0 +1,40 @@
+= Axes
+
+cfref:2.4[] cfref:4[] cfref:4.5[] cfref:5[] cfref:5.7[] cfref:I[]
+
+convention::conv-axes[]
+
+The values of a data variable are arranged along its axes; each axis has a size, the number of positions along it (see xref:semantics/coordinates.adoc#terms[the terms used in Part I]).
+A data variable with no axes holds a single value.
+
+[[identification]]
+== Identifying axes
+
+Four types of coordinates receive special treatment by these conventions: xref:semantics/latitude-longitude.adoc[latitude, longitude], xref:semantics/vertical.adoc[vertical] and xref:semantics/time.adoc[time].
+The axes along which they vary can be identified as **`X`**, **`Y`**, **`Z`** and **`T`**, respectively.
+Each encoding may provide additional means of identification for axes, which are described on the pages of that encoding.
+
+A data variable can have several axes whose coordinates are times, as in the output of a weather forecast with both a reference time and a forecast period, but only one of them can be identified as **`T`**.
+
+[[discrete-axes]]
+== Discrete axis
+
+The latitude, longitude, vertical and time coordinates are continuous, and other quantities such as density, temperature or radiation wavelength may likewise serve as continuous coordinates.
+By contrast, an axis may indicate an ordered list or an unordered collection, such as observing stations, geographic regions, model levels or ensemble members.
+Such an axis is called discrete.
+Its positions serve as its coordinates by default; often the positions are also identified by xref:semantics/labels.adoc[labels] or other coordinates, but this is not required.
+
+[[size-one]]
+== Axis of size one
+
+An axis may have a single position, such as a height of 2 m for air temperature or the analysis time of a forecast.
+Its coordinate has a single value.
+Single-valued coordinates are regarded as independent axes of size one, unless their values are related.
+
+[NOTE,caption=Study notes]
+====
+* *A size of at least one* is stated in the CF data model only, which defines a domain axis by "a positive integer". cfref:I[]
+* *One axis for each identification* is stated in CF-1.13 only for the netCDF **`axis`** attribute: "there must be no more than one `axis` attribute for `X` for any data variable". cfref:5[]
+* *Axes of size one:* CF-1.13 describes them only in terms of their encoding: either a dimension of size one, or a scalar coordinate variable without a dimension. cfref:5.7[] Both are acceptable encodings of the same axis of size one.
+* *Positions as coordinates of a discrete axis:* CF-1.13 says only that a discrete axis "might not have a coordinate variable" and that "there might be one or more auxiliary coordinate variables". cfref:4.5[] That its positions serve as its coordinates by default is made explicit here.
+====

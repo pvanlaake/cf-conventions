@@ -20,7 +20,7 @@ It is recognised that there are limits to what a set of conventions can practica
 The main purpose therefore, is to propose a clear, adequate and flexible definition of the metadata needed for climate and forecast data.
 
 Initially, the conventions were designed for use with data stored in the netCDF file format, but they are not restricted to that format and most of the ideas are of wider application.
-This document includes a definition of metadata conventions for use with netCDF files, covering the full set of defined conventions, as well as a subset of the same conventions for use with the Zarr format.
+This document includes a definition of metadata conventions for use with netCDF, covering the full set of defined conventions, as well as a subset of the same conventions for use with the Zarr format.
 Conversion of the metadata to additional formats will be facilitated if there is an established need for that.
 
 == Principles for design
@@ -45,7 +45,7 @@ Therefore these conventions do not use codes, but instead rely on controlled voc
 
 8. Conventions are provided to allow data-producers to describe the data they wish to produce, rather than attempting to prescribe what data they should produce; consequently most conventions are optional.
 
-9. Because many datasets remain in use for a long time after production, metadata written according to later versions of the conventions should be compliant with and have the same interpretation as under previous versions.
+9. Because many datasets remain in use for a long time after production, it is desirable that metadata written according to previous versions of the conventions should also be compliant with and have the same interpretation under later versions.
 
 10. Because all previous versions must generally continue to be supported in software for the sake of archived datasets, and in order to limit the complexity of the conventions, there is a strong preference against introducing any new capability to the conventions when there is already some method that can adequately serve the same purpose (even if a different method would arguably be better than the existing one).
 

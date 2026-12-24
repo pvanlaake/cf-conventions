@@ -1,7 +1,8 @@
 'use strict'
 
 // Badges linking to a section of a published CF release, in the style of
-// shields.io: the release on the left, the section number on the right.
+// shields.io: the release on the left, the section number on the right
+// (§7.1 for a section, App A for an appendix).
 //
 //   cfref:7.1[]          section 7.1 of the default release
 //   cfref:A[]            Appendix A
@@ -43,7 +44,8 @@ module.exports.register = function ({ playbook }) {
         `title="${esc(`${kind} ${num}: ${sec.title}`)}">` +
         `<span class="cf-badge-version">CF-${esc(version)}</span>` +
         `<span class="visually-hidden"> ${kind.toLowerCase()} </span>` +
-        `<span class="cf-badge-section">${esc(num)}</span>` +
+        // The section sign and "App" are visual only; screen readers hear "section" or "appendix".
+        `<span class="cf-badge-section"><span aria-hidden="true">${kind === 'Section' ? '\u00a7' : 'App\u00a0'}</span>${esc(num)}</span>` +
         `<span class="visually-hidden">: ${esc(sec.title)}</span></a>+++`
     }
 

@@ -1,0 +1,5 @@
+= Latitude and longitude
+
+cfref:4.1[] cfref:4.2[]
+
+convention::conv-latlon[]

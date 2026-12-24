@@ -1,0 +1,228 @@
+= Coordinate reference systems
+
+cfref:5.6[] cfref:5.6.1[] cfref:F[]
+
+A coordinate reference system is a grid mapping variable, referenced by a data variable in its **`grid_mapping`** attribute. cfref:5.6[]
+A grid mapping variable provides the description of the mapping via a collection of attached attributes.
+It is of arbitrary type since it contains no data; its purpose is to act as a container for the attributes that define the mapping.
+The one attribute that all grid mapping variables must have is **`grid_mapping_name`**, which takes a string value that contains the mapping's name.
+The other attributes that define a specific mapping depend on the value of **`grid_mapping_name`**. cfref:F[]
+
+If no grid mapping variable is provided and the coordinate variables for a horizontal grid are not longitude and latitude, then the latitude and longitude coordinates must be supplied via the **`coordinates`** attribute. cfref:5.6[]
+A grid mapping variable may be needed when the coordinate variables for a horizontal grid are longitude and latitude, to identify their datum; the **`grid_mapping_name`** of **`latitude_longitude`** should be used in this case.
+
+== The grid_mapping attribute
+
+The **`grid_mapping`** attribute is attached to data variables so that variables with different mappings may be present in a single dataset.
+It takes a string value with two possible formats. cfref:5.6[]
+
+. A single word, which names a grid mapping variable.
+Then 2D latitude and longitude coordinates for a projected coordinate reference system use the same geographic coordinate reference system (ellipsoid and prime meridian) as the projection is projected from.
+. A blank-separated list of words **`<gridMappingVariable>: <coordinatesVariable> [<coordinatesVariable> ...] [<gridMappingVariable>: <coordinatesVariable>...]`**, which identifies one or more grid mapping variables, and with each grid mapping associates one or more coordinate variables or auxiliary coordinate variables.
+This form is required to store coordinate information for more than one coordinate reference system.
+All coordinates and auxiliary coordinates of the data variable not named in the attribute are then unrelated to any grid mapping variable.
+
+In the second format, the order of the coordinate variables within a definition provides an explicit order for these coordinate value variables, which is used if they are to be combined into individual coordinate tuples.
+This order is only significant if **`crs_wkt`** is also specified within the referenced grid mapping variable. cfref:5.6[]
+
+To associate the coordinate variables with the independent variables of the mapping, a **`standard_name`** is assigned to each coordinate variable; the appropriate values depend on the grid mapping. cfref:5.6[] cfref:F[]
+
+[[rotated-pole-grid-ex]]
+[caption="Example X.X. "]
+.Rotated pole grid
+====
+
+----
+dimensions:
+  rlon = 128 ;
+  rlat = 64 ;
+  lev = 18 ;
+variables:
+  float T(lev,rlat,rlon) ;
+    T:long_name = "temperature" ;
+    T:units = "K" ;
+    T:coordinates = "lon lat" ;
+    T:grid_mapping = "rotated_pole" ;
+  char rotated_pole ;
+    rotated_pole:grid_mapping_name = "rotated_latitude_longitude" ;
+    rotated_pole:grid_north_pole_latitude = 32.5 ;
+    rotated_pole:grid_north_pole_longitude = 170. ;
+  float rlon(rlon) ;
+    rlon:long_name = "longitude in rotated pole grid" ;
+    rlon:units = "degrees" ;
+    rlon:standard_name = "grid_longitude";
+  float rlat(rlat) ;
+    rlat:long_name = "latitude in rotated pole grid" ;
+    rlat:units = "degrees" ;
+    rlat:standard_name = "grid_latitude";
+  float lev(lev) ;
+    lev:long_name = "pressure level" ;
+    lev:units = "hPa" ;
+  float lon(rlat,rlon) ;
+    lon:long_name = "longitude" ;
+    lon:units = "degrees_east" ;
+  float lat(rlat,rlon) ;
+    lat:long_name = "latitude" ;
+    lat:units = "degrees_north" ;
+----
+
+
+A CF compliant application can determine that rlon and rlat are longitude and latitude values in the rotated grid by recognizing the standard names `grid_longitude` and `grid_latitude`.
+Note that the units of the rotated longitude and latitude axes are given as `degrees`.
+This should prevent applications that identify coordinates by their units from mistaking the variables `rlon` and `rlat` to be actual longitude and latitude coordinates.
+The entries for these names in the standard name table indicate the appropriate sign conventions for the units of `degrees`.
+====
+
+[[lambert-conformal-projection, "Lambert conformal projection"]]
+[caption="Example X.X. "]
+.Lambert conformal projection
+====
+
+----
+dimensions:
+  y = 228 ;
+  x = 306 ;
+  time = 41 ;
+
+variables:
+  int Lambert_Conformal ;
+    Lambert_Conformal:grid_mapping_name = "lambert_conformal_conic" ;
+    Lambert_Conformal:standard_parallel = 25.0 ;
+    Lambert_Conformal:longitude_of_central_meridian = 265.0 ;
+    Lambert_Conformal:latitude_of_projection_origin = 25.0 ;
+  double y(y) ;
+    y:units = "km" ;
+    y:long_name = "y coordinate of projection" ;
+    y:standard_name = "projection_y_coordinate" ;
+  double x(x) ;
+    x:units = "km" ;
+    x:long_name = "x coordinate of projection" ;
+    x:standard_name = "projection_x_coordinate" ;
+  double lat(y, x) ;
+    lat:units = "degrees_north" ;
+    lat:long_name = "latitude coordinate" ;
+    lat:standard_name = "latitude" ;
+  double lon(y, x) ;
+    lon:units = "degrees_east" ;
+    lon:long_name = "longitude coordinate" ;
+    lon:standard_name = "longitude" ;
+  int time(time) ;
+    time:long_name = "forecast time" ;
+    time:units = "hours since 2004-06-23 22:00:00" ;
+    time:calendar = "standard" ;
+  float Temperature(time, y, x) ;
+    Temperature:units = "K" ;
+    Temperature:long_name = "Temperature @ surface" ;
+    Temperature:missing_value = 9999.0 ;
+    Temperature:coordinates = "lat lon" ;
+    Temperature:grid_mapping = "Lambert_Conformal" ;
+----
+
+An application can determine that `x` and `y` are the projection coordinates by recognizing the standard names `projection_x_coordinate` and `projection_y_coordinate`.
+The grid mapping variable `Lambert_Conformal` contains the mapping parameters as attributes, and is associated with the `Temperature` variable via its `grid_mapping` attribute.
+====
+
+[[latitude-and-longitude-on-a-spherical-earth]]
+[caption="Example X.X. "]
+.Latitude and longitude on a spherical Earth
+====
+----
+dimensions:
+  lat = 18 ;
+  lon = 36 ;
+variables:
+  double lat(lat) ;
+  double lon(lon) ;
+  float temp(lat, lon) ;
+    temp:long_name = "temperature" ;
+    temp:units = "K" ;
+    temp:grid_mapping = "crs" ;
+  int crs ;
+    crs:grid_mapping_name = "latitude_longitude"
+    crs:semi_major_axis = 6371000.0 ;
+    crs:inverse_flattening = 0 ;
+----
+====
+
+[[latitude-and-longitude-on-the-wgs-1984-datum]]
+[caption="Example X.X. "]
+.Latitude and longitude on the WGS 1984 datum
+====
+----
+dimensions:
+  lat = 18 ;
+  lon = 36 ;
+variables:
+  double lat(lat) ;
+  double lon(lon) ;
+  float temp(lat, lon) ;
+    temp:long_name = "temperature" ;
+    temp:units = "K" ;
+    temp:grid_mapping = "crs" ;
+  int crs ;
+    crs:grid_mapping_name = "latitude_longitude";
+    crs:longitude_of_prime_meridian = 0.0 ;
+    crs:semi_major_axis = 6378137.0 ;
+    crs:inverse_flattening = 298.257223563 ;
+----
+//    crs:crs_wkt = "GEODCRS[\"WGS 84\", DATUM[\"World Geodetic System 1984\", ELLIPSOID[\"WGS 84\",6378137,298.257223563, LENGTHUNIT[\"metre\",1.0]]], PRIMEM[\"Greenwich\",0], CS[ellipsoidal,3], AXIS[\"(lat)\",north,ANGLEUNIT[\"degree\",0.0174532925199433]], AXIS[\"(lon)\",east,ANGLEUNIT[\"degree\",0.0174532925199433]], AXIS[\"ellipsoidal height (h)\",up,LENGTHUNIT[\"metre\",1.0]]]"
+====
+
+[[british-national-grid]]
+[caption="Example X.X. "]
+.British National Grid
+====
+----
+dimensions:
+    z = 100;
+    y = 100000 ;
+    x = 100000 ;
+  variables:
+    double x(x) ;
+      x:standard_name = "projection_x_coordinate" ;
+      x:long_name = "Easting" ;
+      x:units = "m" ;
+    double y(y) ;
+      y:standard_name = "projection_y_coordinate" ;
+      y:long_name = "Northing" ;
+      y:units = "m" ;
+    double z(z) ;
+      z:standard_name = "height_above_reference_ellipsoid" ;
+      z:long_name = "height_above_osgb_newlyn_datum_masl" ;
+      z:units = "m" ;
+    double lat(y, x) ;
+      lat:standard_name = "latitude" ;
+      lat:units = "degrees_north" ;
+    double lon(y, x) ;
+      lon:standard_name = "longitude" ;
+      lon:units = "degrees_east" ;
+    float temp(z, y, x) ;
+      temp:standard_name = "air_temperature" ;
+      temp:units = "K" ;
+      temp:coordinates = "lat lon" ;
+      temp:grid_mapping = "crsOSGB: x y crsWGS84: lat lon" ;
+    float pres(z, y, x) ;
+      pres:standard_name = "air_pressure" ;
+      pres:units = "Pa" ;
+      pres:coordinates = "lat lon" ;
+      pres:grid_mapping = "crsOSGB: x y crsWGS84: lat lon" ;
+    int crsOSGB ;
+      crsOSGB:grid_mapping_name = "transverse_mercator";
+      crsOSGB:semi_major_axis = 6377563.396 ;
+      crsOSGB:inverse_flattening = 299.3249646 ;
+      crsOSGB:longitude_of_prime_meridian = 0.0 ;
+      crsOSGB:latitude_of_projection_origin = 49.0 ;
+      crsOSGB:longitude_of_central_meridian = -2.0 ;
+      crsOSGB:scale_factor_at_central_meridian = 0.9996012717 ;
+      crsOSGB:false_easting = 400000.0 ;
+      crsOSGB:false_northing = -100000.0 ;
+      crsOSGB:unit = "metre" ;
+    int crsWGS84 ;
+      crsWGS84:grid_mapping_name = "latitude_longitude";
+      crsWGS84:longitude_of_prime_meridian = 0.0 ;
+      crsWGS84:semi_major_axis = 6378137.0 ;
+      crsWGS84:inverse_flattening = 298.257223563 ;
+----
+====
+
+NOTE: To be migrated: the grid mappings and their attributes, and the **`crs_wkt`** attribute. cfref:F[] cfref:5.6.1[]

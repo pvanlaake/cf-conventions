@@ -1,0 +1,55 @@
+= Latitude and longitude
+
+cfref:4.1[] cfref:4.2[]
+
+The units of latitude and longitude coordinates are given by the **`units`** attribute of the coordinate variable or auxiliary coordinate variable.
+
+The RECOMMENDED unit for latitude is **`degrees_north`**.
+Also accepted are **`degree_north`**, **`degree_N`**, **`degrees_N`**, **`degreeN`** and **`degreesN`**.
+
+The RECOMMENDED unit for longitude is **`degrees_east`**.
+Also accepted are **`degree_east`**, **`degree_E`**, **`degrees_E`**, **`degreeE`** and **`degreesE`**.
+
+The standard name is given by the **`standard_name`** attribute, and the identification of the axis by the **`axis`** attribute.
+
+A latitude or longitude coordinate is recognised by its **`units`** attribute, or additionally by its standard name and the identification of its axis.
+
+The units **`degrees_north`** and **`degrees_east`** both stand for `π/180` radians; only the words "north" and "east" make the difference.
+Application writers should note that the UDUNITS package does not recognize the directionality implied by the "north" part of the unit specification, and has limited recognition of the "east" part. cfref:4.1[] cfref:4.2[]
+It only recognizes the size, i.e., 1 degree is defined to be `π/180` radians.
+Hence, determination that a coordinate is a latitude or longitude type should be done via a string match between the given unit and one of the acceptable forms of **`degrees_north`** or **`degrees_east`**.
+
+Coordinates with respect to a rotated pole should be given in **`degrees`**, so that applications which use the units to identify axes do not mistake them for true latitude and longitude, and draw incorrect coastlines, for instance.
+
+
+[[latitude-axis-ex]]
+[caption="Example X.X. "]
+.Latitude axis
+====
+
+----
+
+float lat(lat) ;
+  lat:long_name = "latitude" ;
+  lat:units = "degrees_north" ;
+  lat:standard_name = "latitude" ;
+
+----
+
+====
+
+[[longitude-axis-ex]]
+[caption="Example X.X. "]
+.Longitude axis
+====
+
+----
+
+float lon(lon) ;
+  lon:long_name = "longitude" ;
+  lon:units = "degrees_east" ;
+  lon:standard_name = "longitude" ;
+
+----
+
+====

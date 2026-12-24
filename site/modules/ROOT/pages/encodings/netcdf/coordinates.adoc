@@ -1,3 +1,42 @@
-= Coordinate systems
+= Coordinate system
+
+The terms of xref:semantics/coordinates.adoc#terms[Part I] correspond to the following netCDF constructs.
+
+[cols="1,3",options="header"]
+|===
+| Part I | netCDF
+
+| xref:semantics/coordinates.adoc#data-variable[data variable]
+| A data variable: a netCDF variable with its dimensions and attributes.
+
+| xref:semantics/coordinates.adoc#axis[axis]
+| A dimension of the data variable, or for an axis of size one, alternatively a scalar coordinate variable (see coordinate tuple).
+
+| xref:semantics/coordinates.adoc#size[size]
+| The length of the dimension. An unlimited dimension has a size like any other; being unlimited only affects how the dataset can grow.
+
+| xref:semantics/coordinates.adoc#coordinate[coordinate]
+| A coordinate variable (one-dimensional, with the same name as its dimension, e.g. **`time(time)`**), an auxiliary coordinate variable, or a scalar coordinate variable. cfref:1.3[]
+
+| xref:semantics/coordinates.adoc#coordinate-tuple[coordinate tuple]
+a| The values, at the position of a data value, of one variable for each axis, taken from:
+
+* the coordinate variables of the dimensions of the data variable
+* the auxiliary coordinate variables and scalar coordinate variables named in the **`coordinates`** attribute of the data variable. cfref:5[] cfref:5.7[]
+
+On a projected grid, for example, the coordinate variables `x` and `y` give one tuple and the auxiliary coordinate variables `lat` and `lon` another.
+A scalar coordinate variable is the coordinate of an axis of size one that has no dimension in the data variable. cfref:5.7[]
+
+| xref:semantics/coordinates.adoc#cell[cell]
+| Not a construct of its own: a cell is described by the boundaries of the coordinates and by the **`cell_methods`** attribute.
+
+| xref:semantics/coordinates.adoc#boundaries[boundaries]
+| A boundary variable, named in the **`bounds`** attribute of a coordinate variable or auxiliary coordinate variable, with one extra dimension for the vertices. cfref:7.1[]
+
+| xref:semantics/coordinates.adoc#crs[coordinate reference system]
+| For horizontal coordinates, a grid mapping variable, named in the **`grid_mapping`** attribute of the data variable. cfref:5.6[]
+For parametric vertical coordinates, the **`formula_terms`** attribute of the vertical coordinate variable. cfref:4.3[]
+For time coordinates, the reference datetime in the **`units`** attribute and the **`calendar`** attribute. cfref:4.4[]
+|===
 
 subpages::[]

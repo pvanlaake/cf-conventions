@@ -1,0 +1,11 @@
+= Labels and alternative coordinates
+
+cfref:6[] cfref:6.1[] cfref:6.1.1[] cfref:6.1.2[] cfref:6.2[]
+
+convention::conv-labels[]
+
+Labels are particularly useful for xref:semantics/axes.adoc#discrete-axes[discrete axes].
+For instance, the names of observing stations can label the positions along a station axis, and the names of geographic regions the positions along a region axis. cfref:6.1[]
+A label is a coordinate like any other, and gives a coordinate tuple for every data value along with the coordinates of the other axes.
+
+An axis may have alternative sets of coordinates, for instance both the vertical coordinate and the model level number of each level. cfref:6.2[]

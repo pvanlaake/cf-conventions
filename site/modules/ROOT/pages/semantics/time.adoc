@@ -1,0 +1,193 @@
+= Time coordinates
+
+cfref:4.4[] cfref:4.4.1[] cfref:4.4.2[] cfref:4.4.3[] cfref:4.4.4[] cfref:4.4.5[] cfref:M[]
+
+convention::conv-time[]
+
+A time coordinate is a number which identifies an instant along the continuous axis of time, expressed as elapsed time relative to a specified reference instant.
+Its units define both the unit of measure of elapsed time and the reference instant: in **`days since 1990-01-01`**, the unit of measure is **`days`** and the reference instant **`1990-01-01`**. cfref:4.4[]
+
+The interpretation of the numeric values as dates and times depends on both the units and the calendar.
+Given the units and the calendar, a time coordinate value and its corresponding representation as a date and time are interconvertible. cfref:4.4[]
+Together, they are the coordinate reference system of the time coordinate (see xref:semantics/coordinates.adoc#reference-systems[]).
+CF defines several different calendars to meet diverse requirements, both for the real world and for models.
+
+In reality, the need for explicit calendar definitions arises in part because the natural astronomical periods of year and day, which are based on the Earth's orbit and rotation, are not constants and do not align exactly.
+A year is not an integer multiple of days, the length of a day varies with changes in Earth's rotation, and the timing of seasons within the astronomical year is affected by the precession of the equinoxes.
+Calendars introduce an extra day (a "leap day", in leap years) to keep their annual cycles aligned with the astronomical year, and leap seconds are occasionally inserted into Coordinated Universal Time (UTC) to maintain agreement with observed rotation.
+Some CF real-world calendars either explicitly omit leap seconds or tacitly assume they are ignored.
+
+In addition to real-world calendars, CF defines several simplified calendars that are widely used in numerical models including, for example, the **`360_day`** calendar (with twelve 30-day months) and the **`366_day`** calendar (with a leap day every year).
+These calendars consistently represent the lengths of days and years in those models, where the astronomical cycles are themselves simplified. cfref:4.4[]
+
+[[units]]
+== Units
+
+The units of a time coordinate comprise a unit of measure that is physically equivalent to the SI base unit of time, the second, and a reference datetime. cfref:4.4.2[]
+The time coordinate exactly equals the length of the time interval from the instant identified by the reference datetime to the instant identified by the time coordinate, in all cases except when leap seconds occur between the two instants in the **`standard`** calendar (see cfref:M[]).
+
+CF follows UDUNITS in the definition of the acceptable units of measure for time.
+The most commonly used of these units (and their symbols) are **`day`** (**`d`**), **`hour`** (**`h`**), **`minute`** (**`min`**) and **`second`** (**`s`**).
+Plural forms are also acceptable.
+Following UDUNITS, any unit may optionally have one of the decimal prefixes for multiples and submultiples, e.g. **`millisecond`** or **`ms`**, but the SI does not allow them except with **`second`**. cfref:4.4.2[]
+
+UDUNITS defines a **`year`** to be exactly 365.242198781 days (the interval between 2 successive passages of the sun through vernal equinox).
+__It is not a calendar year.__
+UDUNITS defines a **`month`** to be exactly **`year/12`**, which is __not a calendar month__.
+Hence the recommendation not to use **`year`** and **`month`**, because of the potential for mistakes and confusion.
+
+UDUNITS defines a **`minute`** as 60 **`seconds`**, an **`hour`** as 3600 **`seconds`** and a **`day`** as 86400 **`seconds`**, consistent with the SI definitions of these non-SI units.
+These are fixed units of measure.
+When a leap second is inserted into UTC, the minute, hour and day affected differ by one second from their usual durations according to clock time, but the units of **`minute`**, **`hour`** and **`day`** do not. cfref:4.4.2[]
+To avoid mistakes and confusion, the second is therefore the only recommended unit in the **`utc`** calendar.
+
+[[datetime-strings]]
+== Datetime strings
+
+The reference datetime uses the default format of datetime strings, __y__-__m__-__d__ [__H__:__M__:__S__[ __TZ__]], where [...] indicates an optional element and __TZ__ is the time zone offset. cfref:4.4.2[]
+This closely resembles the specifications of ISO 8601, but with some adjustments to accommodate the various calendars defined by these conventions.
+The default datetime string format can represent datetimes in all calendars defined in these conventions, and thereby extends the allowable set of datetime strings as defined by ISO 8601, which only recognizes the Gregorian calendar.
+Representing datetime strings in CF calendars that do not follow the Gregorian calendar (in particular the **`julian`** calendar and all the model-only calendars) may fail with software libraries implementing the ISO 8601 standard; in these cases tailor-made software libraries for the CF calendars may be required.
+
+__TZ__ is __not__ a time zone name or acronym; it is an interval of time.
+The default time zone offset is zero, which may also be indicated explicitly in any of the numeric formats, or by the letter **`Z`**, sometimes referred to as "Zulu Time".
+It is suggested that a zero offset be stated explicitly, to avoid confusion in situations where omitting it might be misunderstood as indicating local time.
+A non-zero time zone offset is easy to get wrong, in the sign of the offset and in the allowance for daylight-saving or summer time.
+
+In a time zone with zero offset, time (approximately) equals mean solar time for 0 degrees of longitude.
+If both time and time zone offset are omitted the time is `00:00:00`, the beginning of the day, i.e. midnight in the time zone with zero offset.
+Thus, **`days since 1990-01-01`** means the same as **`days since 1990-01-01 00:00:00Z`**.
+
+For example, **`1992-10-08 15:15:42.5`** indicates 42.5 seconds after 3.15 pm on 8th October 1992, in the time zone with zero offset.
+Subtracting the time zone offset from a given datetime converts it to the equivalent datetime with zero time zone offset, e.g. **`1992-10-08 09:15:42.5-06`** identifies the same instant as **`1992-10-08 15:15:42.5`**.
+For reasons of backwards compatibility with existing datasets, the instant **`2026-06-10 00:00:00+03:00`** may also be written as **`2026-6-10 0:0:0+3`**. cfref:4.4.2[]
+
+[[calendars]]
+== Calendars
+
+A calendar defines a set of valid datetimes and their order; note that the CF meaning of "calendar" refers to datetimes, not to dates alone. cfref:4.4.3[]
+The table below lists the calendars and their key characteristics.
+
+[[table-calendars]]
+[options="header",cols="20,8,22,8,8,10,10"]
+|===
+| Calendar | Days in year | Leap days | Leap seconds | Exact intervals | First date | Last date
+| **`standard`** before CF 1.13 .2+| 365/366 .2+| Julian before 1582-10-05
+Gregorian from 1582-10-15 | unknown | unknown .2+| 0001-01-01 .2+| +∞
+| **`standard`** since CF 1.13 | no | some
+| **`julian`** | 365/366 | Julian | no | all | 0001-01-01 | +∞
+| **`proleptic_gregorian`** | 365/366 | Gregorian | no | all | -∞ | +∞
+| **`noleap`**/**`365_day`** | 365 | never | no | all | -∞ | +∞
+| **`all_leap`**/**`366_day`** | 366 | every year | no | all | -∞ | +∞
+| **`360_day`** | 360 | never | no | all | -∞ | +∞
+| **`utc`** | 365/366 | Gregorian | yes | all | 1972-01-01 | today
+| **`tai`** | 365/366 | Gregorian | no | all | 1958-01-01 | +∞
+|===
+
+In this table, "/" means "or", "-∞" means "any date (provided it is earlier than the **Last date**, if any)" and "+∞" means "any date (provided it is later than the **First date**, if any)".
+Besides those listed in the table, the calendar may also be **`none`** or any other value, with the meanings given below.
+In the **Leap days** column, "Gregorian" and "Julian" identify different rules for determining whether a given year is a common year (with 365 days) or a leap year (with 366).
+By the Gregorian rule, a year is a leap year if either (i) it is divisible by 4 but not by 100 or (ii) it is divisible by 400.
+By the Julian rule, any year that is divisible by 4 is a leap year, even if it is also divisible by 100.
+In the **Leap seconds** column: "no" means that seconds ≥60 are not allowed in datetimes, and that time coordinates and datetimes are interconverted assuming 60 seconds in every minute, as if leap seconds never occurred; "yes" means that datetimes with seconds ≥60 are valid and are counted in time coordinates.
+In the **Exact intervals** column: "all" means that the difference between two time coordinates __always__ exactly equals the interval between the instants they identify; "some" means this is __not always__ true. cfref:4.4.3[]
+
+The lengths of the months defined by the Julian and Gregorian calendars (12 months in the year, 31 days in January, etc.) are used in all calendars except **`360_day`** (in which there are 12 months of 30 days each), **`none`** and explicitly defined calendars.
+The calendars differ in their treatment of leap years (when there are 29 days in February instead of 28).
+
+In a given calendar, each valid datetime identifies a particular instant in the continuous physical dimension of time.
+A datetime which is invalid in a given calendar cannot be converted into a time coordinate value in that calendar.
+For example, `2025-01-31` is a valid datetime in the **`standard`** calendar but not in the **`360_day`** calendar (in which January has 30 days), while `2025-02-29 11:00:00` is valid in the **`all_leap`** calendar (in which 2025 is a leap year) but not in the **`standard`** calendar.
+
+A given instant in the continuous physical dimension of time may be identified by different datetimes in different calendars.
+For example, `1917-11-07 12:00:00` in the **`standard`** calendar and `1917-10-25 12:00:00` in the **`julian`** calendar identify the same instant.
+Because the calendars have different sets of valid datetimes, a given time coordinate value with a given reference datetime can represent different datetimes in different calendars.
+For example, a time coordinate of **1** with units **`days since 2020-02-28 23:10:00`** represents the datetime `2020-02-29 23:10:00` in the **`standard`** calendar, but `2020-03-01 23:10:00` in the **`noleap`** calendar (in which 2020 is not a leap year).
+
+In all calendars __except__ **`julian`** and **`standard`**, year 0 is the year before year 1, and negative years are allowed.
+In the **`julian`** and **`standard`** calendars, datetimes in year 0 indicate a climatology; this use is deprecated in favour of climatological statistics. cfref:4.4.3[] cfref:7.4[]
+
+[[leap-seconds]]
+=== UTC and leap seconds
+
+Since 1972-01-01, UTC has been the basis of civil time internationally, and the definition of the time zone with zero offset, which is the default time zone in UDUNITS and CF.
+Owing to variations in Earth rotation, positive or negative leap seconds are inserted into UTC in order to keep it close to mean solar time at 0 degrees of longitude.
+When a single positive leap second is inserted at the end of a minute, that minute contains 61 seconds.
+The net number of leap seconds added to UTC between 1972-01-01 and 2026-01-01 is 27. cfref:4.4.3[]
+
+WARNING: The **`utc`** calendar requires both the writer **and the user** of the dataset to have software that takes leap seconds into account for converting between datetimes and time coordinates.
+Leap seconds are ignored by most software, including UDUNITS.
+
+The treatment of leap seconds in these calendars, and the recommended choice of calendar, are explained in cfref:M[].
+Leap seconds do not need to be considered in the **`360_day`**, **`365_day`** and **`366_day`** calendars.
+
+[[calendar-details]]
+=== The calendars
+
+**`standard`**:: The Gregorian–Julian calendar as defined by UDUNITS.
+This is the default calendar when no calendar is given, except when the lengths of the months are given (see <<explicit-calendar>>).
+A deprecated alternative name for this calendar is **`gregorian`**.
+The Gregorian and Julian calendars have the same lengths of their months; they differ only in respect of the rules that decide which years are leap years.
+In the **`standard`** calendar, datetimes after, and including, `1582-10-15 00:00:00` follow the Gregorian rule for leap years.
+Datetimes before, and excluding, `1582-10-05 00:00:00` follow the Julian rule for leap years.
+Year 1 AD or CE in the **`standard`** calendar is also year 1 of the **`julian`** calendar.
+Negative years are invalid in time coordinates and reference datetimes in the **`standard`** calendar.
++
+In the **`standard`** calendar, datetimes in the range from (and including) `1582-10-05 00:00:00` until (but excluding) `1582-10-15 00:00:00` are invalid.
+The interval between the datetimes `1582-10-04 00:00:00` and `1582-10-15 00:00:00` is exactly 1 day.
++
+The **`standard`** calendar has been used for both observational data and model-generated data with real-world datetimes.
+In data written with CF versions before 1.13 in the **`standard`** calendar for dates since 1972, datetimes and time coordinates should be regarded as uncertain by a number of seconds (but less than a minute), because leap seconds may or may not have been taken into account.
+For such datasets, this uncertainty can be eliminated only if there is separate information about how leap seconds were treated.
++
+In real-world data written with CF 1.13 or later in the **`standard`** calendar,
++
+* datetimes since 1972 are UTC,
+* the difference between two time coordinates is less than the length of the time interval between them by the number of intervening leap seconds.
+
+**`proleptic_gregorian`**:: A calendar with the Gregorian rule for leap years, extended to dates before `1582-10-15`.
+All dates consistent with these rules are allowed, both before and after `1582-10-15`.
+There are no leap seconds in this CF calendar.
+
+**`julian`**:: A calendar which follows the Julian rule for leap years.
+Year 1 AD or CE in the **`julian`** calendar is also year 1 of the **`standard`** calendar.
+Negative years are invalid in time coordinates and reference datetimes in the **`julian`** calendar.
+
+**`utc`**:: A Gregorian calendar __with leap seconds__ prescribed by UTC.
+Earlier datetimes than `1972-01-01 00:00:00` are not allowed in the UTC calendar, whose current definition came into force at that instant.
+The same instant has the datetime `1972-01-01 00:00:10` in the **`tai`** calendar.
+The difference of 10 seconds between these datetimes is an adjustment for variations in Earth rotation between `1958-01-01 00:00:00`, when TAI began, and `1972-01-01 00:00:00`.
+The difference (**`tai`** minus **`utc`**) between the datetimes for any subsequent instant is 10 seconds plus the net number of leap seconds introduced since `1972-01-01`.
+A given datetime in the **`utc`** calendar represents an instant that is later than the same datetime in the **`tai`** calendar.
+Datetimes in the future are not allowed in this calendar, because it is unknown when future leap seconds will occur.
+If time coordinates in the **`utc`** calendar are converted to datetimes by software that does not take leap seconds into account, they will be later than the correct UTC datetimes by a number of seconds.
+
+**`tai`**:: A Gregorian calendar __without leap seconds__ that is based on International Atomic Time (TAI), which began on `1958-01-01 00:00:00`.
+Earlier datetimes than this are not allowed in the **`tai`** calendar.
+The difference between the two datetimes (**`tai`** minus **`utc`**) for a given instant of time is 10 seconds plus the net number of leap seconds introduced since the instant with the datetime `1972-01-01 00:00:10` in the **`tai`** calendar, when the current definition of UTC came into force.
+The same instant has the datetime `1972-01-01 00:00:00` in the **`utc`** calendar.
+A given datetime in the **`tai`** calendar represents an instant that is earlier than the same datetime in the **`utc`** calendar.
+
+**`noleap`** or **`365_day`**:: A model calendar with no leap years, i.e., all years are 365 days long.
+
+**`all_leap`** or **`366_day`**:: A model calendar in which every year is a leap year, i.e., all years are 366 days long.
+
+**`360_day`**:: A model calendar in which all years are 360 days, and divided into 30 day months.
+
+**`none`**:: To be used when there is no annual cycle; see <<none-calendar>>.
+
+Any other value may be given to the calendar to describe an explicitly defined calendar; see <<explicit-calendar>>. cfref:4.4.3[]
+
+[[none-calendar]]
+== Time coordinates with no annual cycle
+
+The calendar **`none`** may be used in climate experiments that simulate a fixed time of year.
+The time of year is indicated by the date of the reference datetime.
+In a perpetual July experiment, for instance, all days simulate the conditions of 15th July, so it does not make sense to give them different dates: the time coordinates are interpreted as 0, 1, 2, etc. days since the start of the experiment. cfref:4.4.4[]
+
+[[explicit-calendar]]
+== Explicitly defined calendar
+
+If none of the calendars defined above applies (e.g., calendars appropriate to a different paleoclimate era), a calendar can be explicitly defined, in terms of permissible year-month-day combinations, by the lengths of each of its 12 months, from January to December, in a non-leap year. cfref:4.4.5[]
+If leap years are included, an example of a leap year is given; all years that differ from this year by a multiple of four are also leap years.
+The month that is lengthened by a day in leap years may also be given; by default it is February.

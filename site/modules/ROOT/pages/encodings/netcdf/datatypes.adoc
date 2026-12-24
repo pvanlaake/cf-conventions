@@ -41,7 +41,7 @@ A text string consisting only of ASCII characters is guaranteed to conform with 
 The trailing dimension of a `char` array must be large enough for the longest text string in the array, measured in bytes of its UTF-8 encoding rather than in number of characters.
 
 Before version 1.12, CF did not require UTF-8 encoding, and did not provide or endorse any convention to record what encoding was used.
-However, if the text string is stored in a **`char`** variable, the encoding might be recorded by the **`_Encoding`** attribute, although this is not a CF or NUG convention.
+However, if the text string is stored in a **`char`** variable, the encoding might be recorded by the **`_Encoding`** attribute, although this is not a CF convention.
 
 An __n__-dimensional array of strings may be implemented as a variable or an attribute of type **`string`** with _n_ dimensions (only _n_=1 is allowed for an attribute) or as a variable of type **`char`** with _n_+1 dimensions, where the most rapidly varying dimension (the last dimension in CDL order) is large enough to contain the longest string in the variable.
 For example, a **`char`** variable containing the names of the months would be dimensioned (12,9) in order to accommodate "September", the month with the longest name.
@@ -185,6 +185,6 @@ Since the netCDF library did not perform the quantization, there is no system-de
 
 The netCDF C and Fortran libraries can directly invoke BitRound, BitGroom, and Granular BitRound (link:$$https://doi.org/10.5065/D6H70CW6$$[NetCDF^]).
 The netCDF library attaches a long, system-defined attribute to every data variable that it quantizes, such as **`_QuantizeBitRoundNumberOfSignificantBits = 9`** in <<example-quantization-nsb-libnetcdf>>.
-The leading underscore indicates that the netCDF library wrote this attribute (link:$$https://docs.unidata.ucar.edu/nug/current/index.html$$[NUG^]).
+The leading underscore indicates that the netCDF library wrote this attribute (link:$$https://docs.unidata.ucar.edu/nug/current/index.html$$[netCDF documentation^]).
 Any variable that has the library-defined attribute must, in addition, contain the corresponding CF metadata.
 <<example-quantization-nsd-multiple-variables-nco>> shows how the CF metadata might appear for other (non-netCDF library) implementations of quantization algorithms.

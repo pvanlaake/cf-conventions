@@ -1,0 +1,19 @@
+= Coordinate systems and domain
+
+cfref:5[] cfref:5.6[] cfref:5.8[] cfref:I[]
+
+convention::conv-cs[]
+
+A coordinate system is a set of coordinates that together locate every data value of a data variable, one coordinate value for each axis.
+On a grid in a map projection, for example, the projection coordinates form one coordinate system, **`(time, y, x)`**, and latitude and longitude another, **`(time, latitude, longitude)`**.
+Both locate the same data values.
+
+The domain of a data variable describes the locations of its data values and the properties of their cells: its axes, its coordinates with their cell boundaries, its cell measures and its coordinate reference systems. cfref:5.8[]
+A domain can be described on its own, without data values, for applications that need the locations but not the values at those locations. cfref:5.8[]
+
+[NOTE,caption=Study notes]
+====
+* *The coordinate tuple.* CF-1.13 uses the term only once, for the order in which coordinate values are combined when a coordinate reference system is given in the CRS-WKT format. cfref:5.6[]
+The CF data model describes coordinate systems as "constructed from a subset of the dimension and auxiliary coordinate constructs". cfref:I[]
+* *Discrete axes:* a discrete axis need not have any coordinate other than its positions, which serve as its coordinate by default (see xref:semantics/axes.adoc#discrete-axes[discrete axes]). Its data values therefore always have a complete coordinate tuple.
+====

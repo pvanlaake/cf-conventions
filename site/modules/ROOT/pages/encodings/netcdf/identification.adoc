@@ -8,7 +8,7 @@ The `Conventions` attribute is required and must follow the indicated format.
 The other attributes are recommended to be included.
 There are no requirements on the contents of these attributes, except where indicated in the table, below.
 
-All attributes may be placed in the root group of the netCDF file, i.e. as `NC_GLOBAL` attributes, in which case they describe the dataset as a whole.
+All attributes may be placed in the root group of the netCDF dataset, i.e. as `NC_GLOBAL` attributes, in which case they describe the dataset as a whole.
 Except for the `Conventions` attribute, they may also be placed in a sub-group or a variable, in which case they describe subsidiary data of the dataset in the sub-group or the variable.
 Attributes in a sub-group or variable do not override the same attributes in the root group, but rather provide additional information about the data in the sub-group or variable.
 
