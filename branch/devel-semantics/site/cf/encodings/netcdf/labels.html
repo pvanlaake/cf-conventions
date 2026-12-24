@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Labels and alternative coordinates :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="4">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../zarr/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../zarr/coordinates.html">Coordinate system</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../appendices/index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">CF Metadata Conventions</a></li>
+    <li><a href="../index.html">Part II: Encodings</a></li>
+    <li><a href="index.html">netCDF</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
+    <li><a href="labels.html">Labels and alternative coordinates</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/encodings/netcdf/labels.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Labels and alternative coordinates</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph part-link">
+<p><a href="../../semantics/labels.html" class="xref page">Conventions</a></p>
+</div>
+<div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#labels" target="_blank" rel="noopener" title="Section 6.1: Labels"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>6.1</span><span class="visually-hidden">: Labels</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#alternative-coordinates" target="_blank" rel="noopener" title="Section 6.2: Alternative Coordinates"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>6.2</span><span class="visually-hidden">: Alternative Coordinates</span></a></p>
+</div>
+<div class="paragraph">
+<p>Character strings labelling the elements of an axis are regarded as string-valued auxiliary coordinate variables. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#labels" target="_blank" rel="noopener" title="Section 6.1: Labels"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>6.1</span><span class="visually-hidden">: Labels</span></a>
+The <strong><code>coordinates</code></strong> attribute of the data variable names the variable that contains the string array.
+An application processing the variables listed in the <strong><code>coordinates</code></strong> attribute can recognize a string-valued auxiliary coordinate variable because it has a type of <strong><code>char</code></strong> or <strong><code>string</code></strong>.
+If the variable has a type of <strong><code>char</code></strong>, the inner dimension (last dimension in CDL terms) is the maximum length of each string, and the other dimensions are axis dimensions.</p>
+</div>
+<div class="paragraph">
+<p>If an auxiliary coordinate variable has a type of <strong><code>string</code></strong> and has no dimensions, or has a type of <strong><code>char</code></strong> and has only one dimension (the maximum length of the string), it is a string-valued scalar coordinate variable.
+As such, it has the same information content and can be used in the same contexts as a string-valued auxiliary coordinate variable of a size one dimension. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#labels" target="_blank" rel="noopener" title="Section 6.1: Labels"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>6.1</span><span class="visually-hidden">: Labels</span></a></p>
+</div>
+<div id="northward-heat-transport-in-atlantic-ocean-ex" class="exampleblock">
+<div class="title">Example X.X. Northward heat transport in Atlantic Ocean</div>
+<div class="content">
+<div class="paragraph">
+<p>Suppose one has data representing northward heat transport across a set of zonal slices in the Atlantic Ocean.
+Note that the standard names to describe this quantity do not include location information.
+That is provided by the latitude coordinate and the labeled axis:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  times = 20 ;
+  lat = 5 ;
+  lbl = 1 ;
+variables:
+  float n_heat_transport(time,lat,lbl) ;
+    n_heat_transport:units = "W" ;
+    n_heat_transport:coordinates = "geo_region" ;
+    n_heat_transport:standard_name = "northward_ocean_heat_transport" ;
+  double time(time) ;
+    time:long_name = "time" ;
+    time:units = "days since 1990-01-01" ;
+    time:calendar = "standard" ;
+  float lat(lat) ;
+    lat:long_name = "latitude" ;
+    lat:units = "degrees_north" ;
+  string geo_region(lbl) ;
+    geo_region:standard_name = "region" ;
+data:
+  geo_region = "atlantic_ocean" ;
+  lat = 10., 20., 30., 40., 50. ;</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The standard names of labels, such as <strong><code>region</code></strong>, <strong><code>biological_taxon_name</code></strong> and <strong><code>biological_taxon_lsid</code></strong>, are given by the <strong><code>standard_name</code></strong> attribute.</p>
+</div>
+<div id="taxa-ex" class="exampleblock">
+<div class="title">Example X.X. Taxon names and identifiers</div>
+<div class="content">
+<div class="paragraph">
+<p>A skeleton example for taxonomic abundance time series.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>dimension:
+  time = 100 ;
+  string80 = 80 ;
+  taxon = 2 ;
+variables:
+  float time(time) ;
+    time:standard_name = "time" ;
+    time:units = "days since 2019-01-01" ;
+    time:calendar = "standard" ;
+  float abundance(time,taxon) ;
+    abundance:standard_name = "number_concentration_of_biological_taxon_in_sea_water" ;
+    abundance:coordinates = "taxon_lsid taxon_name" ;
+  char taxon_name(taxon,string80) ;
+    taxon_name:standard_name = "biological_taxon_name" ;
+  char taxon_lsid(taxon,string80) ;
+    taxon_lsid:standard_name = "biological_taxon_lsid" ;
+data:
+  time = // 100 values ;
+  abundance = // 200 values ;
+  taxon_name = "Calanus finmarchicus", "Calanus helgolandicus" ;
+  taxon_lsid = "urn:lsid:marinespecies.org:taxname:104464", "urn:lsid:marinespecies.org:taxname:104466" ;</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_alternative_coordinates"><a class="anchor" href="#_alternative_coordinates"></a>Alternative coordinates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Since there can only be one coordinate variable for a dimension (the variable with the same name as the dimension), any alternative sets of values have to be stored in auxiliary coordinate variables. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#alternative-coordinates" target="_blank" rel="noopener" title="Section 6.2: Alternative Coordinates"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>6.2</span><span class="visually-hidden">: Alternative Coordinates</span></a>
+For such alternative coordinate variables, there are no mandatory attributes, but they may have any of the attributes allowed for coordinate variables.</p>
+</div>
+<div id="model-level-numbers-ex" class="exampleblock">
+<div class="title">Example X.X. Model level numbers</div>
+<div class="content">
+<div class="paragraph">
+<p>Levels on a vertical axis may be described by both the physical coordinate and the ordinal model level number.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>float xwind(sigma,lat);
+  xwind:coordinates="model_level";
+float sigma(sigma); // physical height coordinate
+  sigma:long_name="sigma";
+  sigma:positive="down";
+int model_level(sigma); // model level number at each height
+  model_level:long_name="model level number";
+  model_level:positive="up";</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

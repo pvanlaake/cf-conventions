@@ -84,7 +84,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -112,7 +142,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -136,7 +196,7 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="../zarr/coordinates.html">Coordinate systems</a>
+    <a class="nav-link" href="../zarr/coordinates.html">Coordinate system</a>
   </li>
 </ul>
   </li>
@@ -189,7 +249,7 @@
 <p><a href="../../semantics/identification.html" class="xref page">Conventions</a></p>
 </div>
 <div class="paragraph">
-<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#identification-of-conventions" target="_blank" rel="noopener" title="Section 2.6.1: Identification of Conventions"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">2.6.1</span><span class="visually-hidden">: Identification of Conventions</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#description-of-file-contents" target="_blank" rel="noopener" title="Section 2.6.2: Description of file contents"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">2.6.2</span><span class="visually-hidden">: Description of file contents</span></a></p>
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#identification-of-conventions" target="_blank" rel="noopener" title="Section 2.6.1: Identification of Conventions"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>2.6.1</span><span class="visually-hidden">: Identification of Conventions</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#description-of-file-contents" target="_blank" rel="noopener" title="Section 2.6.2: Description of file contents"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>2.6.2</span><span class="visually-hidden">: Description of file contents</span></a></p>
 </div>
 <div class="paragraph">
 <p>The attributes in the table below may be used to identify a dataset, its producer and its intended use.</p>
@@ -200,7 +260,7 @@ The other attributes are recommended to be included.
 There are no requirements on the contents of these attributes, except where indicated in the table, below.</p>
 </div>
 <div class="paragraph">
-<p>All attributes may be placed in the root group of the netCDF file, i.e. as <code>NC_GLOBAL</code> attributes, in which case they describe the dataset as a whole.
+<p>All attributes may be placed in the root group of the netCDF dataset, i.e. as <code>NC_GLOBAL</code> attributes, in which case they describe the dataset as a whole.
 Except for the <code>Conventions</code> attribute, they may also be placed in a sub-group or a variable, in which case they describe subsidiary data of the dataset in the sub-group or the variable.
 Attributes in a sub-group or variable do not override the same attributes in the root group, but rather provide additional information about the data in the sub-group or variable.</p>
 </div>

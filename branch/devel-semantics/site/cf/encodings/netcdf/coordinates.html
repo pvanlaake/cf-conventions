@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Coordinate systems :: CF Metadata Conventions (semantics dev branch)</title>
+    <title>Coordinate system :: CF Metadata Conventions (semantics dev branch)</title>
     <meta name="generator" content="Antora 3.2.2">
     <link rel="stylesheet" href="../../../_/css/site.css">
 <link rel="stylesheet" href="../../../_/css/site-extra.css">
@@ -84,7 +84,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -112,7 +142,37 @@
 </ul>
   </li>
   <li class="nav-item is-current-page" data-depth="3">
-    <a class="nav-link" href="coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -136,7 +196,7 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="../zarr/coordinates.html">Coordinate systems</a>
+    <a class="nav-link" href="../zarr/coordinates.html">Coordinate system</a>
   </li>
 </ul>
   </li>
@@ -173,7 +233,7 @@
     <li><a href="../../index.html">CF Metadata Conventions</a></li>
     <li><a href="../index.html">Part II: Encodings</a></li>
     <li><a href="index.html">netCDF</a></li>
-    <li><a href="coordinates.html">Coordinate systems</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
   </ul>
 </nav>
 <div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/encodings/netcdf/coordinates.adoc">Edit this Page</a></div>
@@ -183,8 +243,105 @@
   <div class="toc-menu"></div>
 </aside>
 <article class="doc">
-<h1 class="page">Coordinate systems</h1>
-
+<h1 class="page">Coordinate system</h1>
+<div class="paragraph">
+<p>The terms of <a href="../../semantics/coordinates.html#terms" class="xref page">Part I</a> correspond to the following netCDF constructs.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Part I</th>
+<th class="tableblock halign-left valign-top">netCDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#data-variable" class="xref page">data variable</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A data variable: a netCDF variable with its dimensions and attributes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#axis" class="xref page">axis</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A dimension of the data variable, or for an axis of size one, alternatively a scalar coordinate variable (see coordinate tuple).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#size" class="xref page">size</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The length of the dimension. An unlimited dimension has a size like any other; being unlimited only affects how the dataset can grow.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#coordinate" class="xref page">coordinate</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A coordinate variable (one-dimensional, with the same name as its dimension, e.g. <strong><code>time(time)</code></strong>), an auxiliary coordinate variable, or a scalar coordinate variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#terminology" target="_blank" rel="noopener" title="Section 1.3: Terminology"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>1.3</span><span class="visually-hidden">: Terminology</span></a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#coordinate-tuple" class="xref page">coordinate tuple</a></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>The values, at the position of a data value, of one variable for each axis, taken from:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>the coordinate variables of the dimensions of the data variable</p>
+</li>
+<li>
+<p>the auxiliary coordinate variables and scalar coordinate variables named in the <strong><code>coordinates</code></strong> attribute of the data variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-system" target="_blank" rel="noopener" title="Section 5: Coordinate Systems and Domain"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5</span><span class="visually-hidden">: Coordinate Systems and Domain</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#scalar-coordinate-variables" target="_blank" rel="noopener" title="Section 5.7: Scalar Coordinate Variables"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.7</span><span class="visually-hidden">: Scalar Coordinate Variables</span></a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>On a projected grid, for example, the coordinate variables <code>x</code> and <code>y</code> give one tuple and the auxiliary coordinate variables <code>lat</code> and <code>lon</code> another.
+A scalar coordinate variable is the coordinate of an axis of size one that has no dimension in the data variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#scalar-coordinate-variables" target="_blank" rel="noopener" title="Section 5.7: Scalar Coordinate Variables"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.7</span><span class="visually-hidden">: Scalar Coordinate Variables</span></a></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#cell" class="xref page">cell</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not a construct of its own: a cell is described by the boundaries of the coordinates and by the <strong><code>cell_methods</code></strong> attribute.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#boundaries" class="xref page">boundaries</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A boundary variable, named in the <strong><code>bounds</code></strong> attribute of a coordinate variable or auxiliary coordinate variable, with one extra dimension for the vertices. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#cell-boundaries" target="_blank" rel="noopener" title="Section 7.1: Cell Boundaries"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1</span><span class="visually-hidden">: Cell Boundaries</span></a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#crs" class="xref page">coordinate reference system</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For horizontal coordinates, a grid mapping variable, named in the <strong><code>grid_mapping</code></strong> attribute of the data variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
+For parametric vertical coordinates, the <strong><code>formula_terms</code></strong> attribute of the vertical coordinate variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a>
+For time coordinates, the reference datetime in the <strong><code>units</code></strong> attribute and the <strong><code>calendar</code></strong> attribute. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#time-coordinate" target="_blank" rel="noopener" title="Section 4.4: Time Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.4</span><span class="visually-hidden">: Time Coordinate</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="axes.html" class="xref page">Axes</a></p>
+</li>
+<li>
+<p><a href="axis-coordinates.html" class="xref page">Coordinates along one axis</a></p>
+</li>
+<li>
+<p><a href="multi-axis-coordinates.html" class="xref page">Coordinates spanning several axes</a></p>
+</li>
+<li>
+<p><a href="coordinate-systems.html" class="xref page">Coordinate systems and domain</a></p>
+</li>
+<li>
+<p><a href="latitude-longitude.html" class="xref page">Latitude and longitude</a></p>
+</li>
+<li>
+<p><a href="vertical.html" class="xref page">Vertical coordinates</a></p>
+</li>
+<li>
+<p><a href="time.html" class="xref page">Time coordinates</a></p>
+</li>
+<li>
+<p><a href="labels.html" class="xref page">Labels and alternative coordinates</a></p>
+</li>
+<li>
+<p><a href="crs.html" class="xref page">Coordinate reference systems</a></p>
+</li>
+</ul>
+</div>
 </article>
   </div>
 </main>

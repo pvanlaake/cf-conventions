@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Coordinates spanning several axes :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/coordinates.html">Coordinate system</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendices/index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">CF Metadata Conventions</a></li>
+    <li><a href="index.html">Part I: Conventions</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
+    <li><a href="multi-axis-coordinates.html">Coordinates spanning several axes</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/semantics/multi-axis-coordinates.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Coordinates spanning several axes</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-system" target="_blank" rel="noopener" title="Section 5: Coordinate Systems and Domain"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5</span><span class="visually-hidden">: Coordinate Systems and Domain</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_two_dimensional_latitude_longitude_coordinate_variables" target="_blank" rel="noopener" title="Section 5.2: Two-Dimensional Latitude, Longitude, Coordinate Variables"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.2</span><span class="visually-hidden">: Two-Dimensional Latitude, Longitude, Coordinate Variables</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#cell-boundaries" target="_blank" rel="noopener" title="Section 7.1: Cell Boundaries"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1</span><span class="visually-hidden">: Cell Boundaries</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#bounds-lat-lon" target="_blank" rel="noopener" title="Section 7.1.2: Bounds for horizontal coordinate variables with four-sided cells"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1.2</span><span class="visually-hidden">: Bounds for horizontal coordinate variables with four-sided cells</span></a></p>
+</div>
+<div id="conv-multicoord" class="openblock normative" role="region" aria-labelledby="conv-multicoord-title">
+<div class="title" id="conv-multicoord-title"><span class="visually-hidden">Normative: </span>Coordinates spanning several axes</div>
+<div class="content">
+<div class="paragraph convention-entry">
+<p><a id="conv-multicoord-subset"></a><strong>M.1 Axes of a coordinate</strong></p>
+</div>
+<div class="paragraph">
+<p>A coordinate MAY span more than one axis.
+The axes of a coordinate MUST be a subset of the axes of the data variable.</p>
+</div>
+<div class="paragraph convention-entry">
+<p><a id="conv-multicoord-vertices"></a><strong>M.2 Vertices of four-sided cells</strong></p>
+</div>
+<div class="paragraph">
+<p>For a coordinate that spans two horizontal axes and has four-sided cells, all four vertices MUST be specified individually.</p>
+</div>
+<div class="paragraph convention-relations">
+<p>Depends on: <a href="axis-coordinates.html#conv-axiscoord-bounds" class="xref page">C.2 Cell boundaries</a>, <a href="#conv-multicoord-subset">M.1 Axes of a coordinate</a>.</p>
+</div>
+<div class="paragraph convention-entry">
+<p><a id="conv-multicoord-order"></a><strong>M.3 Order of the vertices</strong></p>
+</div>
+<div class="paragraph">
+<p>The vertices MUST be ordered such that, when visiting the vertices in order, the four-sided perimeter of the cell is traversed anticlockwise on the longitude-latitude surface as seen from above.</p>
+</div>
+<div class="paragraph convention-relations">
+<p>Depends on: <a href="#conv-multicoord-vertices">M.2 Vertices of four-sided cells</a>.<br>
+Related: <a href="axes.html#conv-axes-handedness" class="xref page">A.4 Right-handed coordinate system</a>.</p>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The latitude and longitude coordinates of a horizontal grid that was not defined as a Cartesian product of latitude and longitude axes vary along both horizontal axes. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_two_dimensional_latitude_longitude_coordinate_variables" target="_blank" rel="noopener" title="Section 5.2: Two-Dimensional Latitude, Longitude, Coordinate Variables"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.2</span><span class="visually-hidden">: Two-Dimensional Latitude, Longitude, Coordinate Variables</span></a>
+This is the case for the grids of many ocean and atmosphere models, and for grids in a map projection; see the <a href="coordinates.html#curvilinear" class="xref page">example of a curvilinear grid</a>.
+The axes may also have coordinates of their own, such as the x and y of the projection, which give a second coordinate tuple for each data value (see <a href="coordinate-systems.html" class="xref page">Coordinate systems and domain</a>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_cell_boundaries"><a class="anchor" href="#_cell_boundaries"></a>Cell boundaries</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Since the sides of the cells of such a grid do not generally have constant latitude or longitude, all four vertices of a four-sided cell have to be given individually. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#bounds-lat-lon" target="_blank" rel="noopener" title="Section 7.1.2: Bounds for horizontal coordinate variables with four-sided cells"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1.2</span><span class="visually-hidden">: Bounds for horizontal coordinate variables with four-sided cells</span></a>
+Their order around the cell follows the same right-handed convention as the horizontal axes.</p>
+</div>
+<div class="paragraph">
+<p>Cells with other numbers of sides, and cells of more complex geometry, are described elsewhere.
+CF can currently describe boundaries for cells having coordinates which span one or two spatial dimensions, but not for cells with coordinates spanning three spatial dimensions. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#cell-boundaries" target="_blank" rel="noopener" title="Section 7.1: Cell Boundaries"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1</span><span class="visually-hidden">: Cell Boundaries</span></a></p>
+</div>
+<div class="ulist encoding-links">
+<ul>
+<li>
+<p><a href="../encodings/netcdf/multi-axis-coordinates.html" class="xref page">netCDF</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vertical coordinates :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../_/css/site.css">
+<link rel="stylesheet" href="../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/zarr/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../encodings/zarr/coordinates.html">Coordinate system</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../appendices/index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">CF Metadata Conventions</a></li>
+    <li><a href="index.html">Part I: Conventions</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
+    <li><a href="vertical.html">Vertical coordinates</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/semantics/vertical.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Vertical coordinates</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-types" target="_blank" rel="noopener" title="Section 4: Coordinate Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4</span><span class="visually-hidden">: Coordinate Types</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_dimensional_vertical_coordinate" target="_blank" rel="noopener" title="Section 4.3.1: Dimensional Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.1</span><span class="visually-hidden">: Dimensional Vertical Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#dimensionless-vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3.2: Dimensionless Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.2</span><span class="visually-hidden">: Dimensionless Vertical Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3.3: Parametric Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.3</span><span class="visually-hidden">: Parametric Vertical Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#boundaries-and-formula-terms" target="_blank" rel="noopener" title="Section 7.1.4: Boundaries and Formula Terms"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1.4</span><span class="visually-hidden">: Boundaries and Formula Terms</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-v-coord" target="_blank" rel="noopener" title="Appendix D: Parametric Vertical Coordinates"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>D</span><span class="visually-hidden">: Parametric Vertical Coordinates</span></a></p>
+</div>
+<div id="conv-vertical" class="openblock normative" role="region" aria-labelledby="conv-vertical-title">
+<div class="title" id="conv-vertical-title"><span class="visually-hidden">Normative: </span>Vertical coordinates</div>
+<div class="content">
+<div class="paragraph convention-entry">
+<p><a id="conv-vertical-units"></a><strong>V.1 Units of vertical coordinates</strong></p>
+</div>
+<div class="paragraph">
+<p>Dimensional vertical coordinates MUST have units consistent with UDUNITS; there is no default.
+Acceptable units include units of pressure, units of length, and other units that may under certain circumstances reference vertical position, such as units of density or temperature.
+Dimensionless vertical coordinates are not required to have units.</p>
+</div>
+<div class="paragraph convention-entry">
+<p><a id="conv-vertical-positive"></a><strong>V.2 Direction of positive</strong></p>
+</div>
+<div class="paragraph">
+<p>A vertical coordinate MUST have either a direction of positive, <strong><code>up</code></strong> or <strong><code>down</code></strong>, or units of pressure.
+<strong><code>up</code></strong> means that increasingly positive coordinate values indicate higher locations, i.e. further from the centre of the Earth, and <strong><code>down</code></strong> that they indicate lower locations.
+If the units are units of pressure, the default direction is <strong><code>down</code></strong>.</p>
+</div>
+<div class="paragraph convention-relations">
+<p>Depends on: <a href="#conv-vertical-units">V.1 Units of vertical coordinates</a>.</p>
+</div>
+<div class="paragraph convention-entry">
+<p><a id="conv-vertical-consistency"></a><strong>V.3 Consistency with the standard name</strong></p>
+</div>
+<div class="paragraph">
+<p>If both the direction of positive and the standard name of a vertical coordinate are given, it is RECOMMENDED that they are consistent.
+If an application detects an inconsistency, the user SHOULD be warned, and the direction of positive SHOULD be used to determine the sign convention.</p>
+</div>
+<div class="paragraph convention-relations">
+<p>Depends on: <a href="#conv-vertical-positive">V.2 Direction of positive</a>.</p>
+</div>
+<div class="paragraph convention-entry">
+<p><a id="conv-vertical-parametric"></a><strong>V.4 Parametric vertical coordinates</strong></p>
+</div>
+<div class="paragraph">
+<p>It is strongly RECOMMENDED that a parametric vertical coordinate is associated with its definition by its standard name, that the terms of the definition are associated with their values, and that the standard name of the computed vertical coordinate is given.</p>
+</div>
+<div class="paragraph convention-relations">
+<p>Related: <a href="crs.html#conv-crs-declare" class="xref page">R.1 Declaring a CRS</a>.</p>
+</div>
+<div class="paragraph convention-entry">
+<p><a id="conv-vertical-bounds"></a><strong>V.5 Boundaries of parametric vertical coordinates</strong></p>
+</div>
+<div class="paragraph">
+<p>If a parametric vertical coordinate has boundaries, the terms of its definition MUST also be associated with the boundaries, using the same definition.</p>
+</div>
+<div class="paragraph convention-relations">
+<p>Depends on: <a href="#conv-vertical-parametric">V.4 Parametric vertical coordinates</a>, <a href="axis-coordinates.html#conv-axiscoord-bounds" class="xref page">C.2 Cell boundaries</a>.</p>
+</div>
+</div>
+</div>
+<div id="deprecated-units" class="paragraph">
+<p>The units <strong><code>level</code></strong>, <strong><code>layer</code></strong> and <strong><code>sigma_level</code></strong> for dimensionless vertical coordinates are deprecated.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="positive"><a class="anchor" href="#positive"></a>Direction of positive</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The direction of positive says whether increasingly positive coordinate values indicate higher locations, further from the centre of the Earth (<strong><code>up</code></strong>), or lower locations (<strong><code>down</code></strong>). <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a>
+For example, if the depth of the surface is 0 and the depth of 1000 m is 1000, the direction of positive is down; if the depth of 1000 m is -1000, it is up. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a></p>
+</div>
+<div class="paragraph">
+<p>A vertical coordinate is identified by its direction of positive, or by units of pressure, of which it must have at least one.
+It may additionally be identified by its standard name and the identification of its axis as <strong><code>Z</code></strong>. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a></p>
+</div>
+<div class="paragraph">
+<p>The direction of positive and the standard name should be consistent.
+For instance, if a depth of 1000 metres is represented by -1000 and the direction of positive is <strong><code>up</code></strong>, it would be inconsistent to give the standard name as <strong><code>depth</code></strong>, whose definition (vertical distance below the surface) implies positive down. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dimensional-vertical-coordinates"><a class="anchor" href="#dimensional-vertical-coordinates"></a>Dimensional vertical coordinates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Dimensional vertical coordinates have a unit of measure, rather than being dimensionless numbers. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_dimensional_vertical_coordinate" target="_blank" rel="noopener" title="Section 4.3.1: Dimensional Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.1</span><span class="visually-hidden">: Dimensional Vertical Coordinate</span></a>
+For units of pressure, the most commonly used include <strong><code>bar</code></strong>, <strong><code>millibar</code></strong>, <strong><code>decibar</code></strong>, <strong><code>atmosphere (atm)</code></strong>, <strong><code>pascal (Pa)</code></strong> and <strong><code>hPa</code></strong>; for units of length, <strong><code>meter (metre, m)</code></strong> and <strong><code>kilometer (km)</code></strong>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="parametric-vertical-coordinates"><a class="anchor" href="#parametric-vertical-coordinates"></a>Parametric vertical coordinates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In some cases dimensional vertical coordinates are a function of horizontal location as well as of parameters which depend on vertical location, or time.
+The parametric, usually dimensionless, vertical coordinate then varies along the vertical axis alone, and the dimensional vertical coordinate is computed from it. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3.3: Parametric Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.3</span><span class="visually-hidden">: Parametric Vertical Coordinate</span></a>
+The definitions of the parametric vertical coordinates, identified by their standard names, give the formula and its terms. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-v-coord" target="_blank" rel="noopener" title="Appendix D: Parametric Vertical Coordinates"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>D</span><span class="visually-hidden">: Parametric Vertical Coordinates</span></a>
+The definition provides a mapping between the parametric vertical coordinate values and computed values that can positively and uniquely indicate the location of the data. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3.3: Parametric Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.3</span><span class="visually-hidden">: Parametric Vertical Coordinate</span></a>
+Some definitions may be supplemented with information about the vertical datum, given in a <a href="crs.html" class="xref page">coordinate reference system</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+To be migrated: the definitions of the parametric vertical coordinates. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-v-coord" target="_blank" rel="noopener" title="Appendix D: Parametric Vertical Coordinates"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>D</span><span class="visually-hidden">: Parametric Vertical Coordinates</span></a>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist encoding-links">
+<ul>
+<li>
+<p><a href="../encodings/netcdf/vertical.html" class="xref page">netCDF</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../_/js/site.js" data-ui-root-path="../../_"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

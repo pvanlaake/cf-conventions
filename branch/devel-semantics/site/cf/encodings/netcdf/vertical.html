@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vertical coordinates :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="4">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../zarr/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../zarr/coordinates.html">Coordinate system</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../appendices/index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">CF Metadata Conventions</a></li>
+    <li><a href="../index.html">Part II: Encodings</a></li>
+    <li><a href="index.html">netCDF</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
+    <li><a href="vertical.html">Vertical coordinates</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/encodings/netcdf/vertical.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Vertical coordinates</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph part-link">
+<p><a href="../../semantics/vertical.html" class="xref page">Conventions</a></p>
+</div>
+<div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-types" target="_blank" rel="noopener" title="Section 4: Coordinate Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4</span><span class="visually-hidden">: Coordinate Types</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_dimensional_vertical_coordinate" target="_blank" rel="noopener" title="Section 4.3.1: Dimensional Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.1</span><span class="visually-hidden">: Dimensional Vertical Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#dimensionless-vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3.2: Dimensionless Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.2</span><span class="visually-hidden">: Dimensionless Vertical Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3.3: Parametric Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.3</span><span class="visually-hidden">: Parametric Vertical Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#boundaries-and-formula-terms" target="_blank" rel="noopener" title="Section 7.1.4: Boundaries and Formula Terms"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1.4</span><span class="visually-hidden">: Boundaries and Formula Terms</span></a></p>
+</div>
+<div class="paragraph">
+<p>Variables representing vertical coordinates must have either the <strong><code>positive</code></strong> attribute, with one of the values <strong><code>up</code></strong> or <strong><code>down</code></strong> (case insensitive), or a <strong><code>units</code></strong> attribute containing units of pressure (as determined by UDUNITS). <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a>
+If the <strong><code>units</code></strong> attribute value is a valid pressure unit the default value of the <strong><code>positive</code></strong> attribute is <strong><code>down</code></strong>.
+The <strong><code>positive</code></strong> attribute may be applied both to coordinate variables and to auxiliary coordinate variables that contain vertical coordinate data.</p>
+</div>
+<div class="paragraph">
+<p>Variables representing dimensional vertical coordinates must always explicitly include <strong><code>units</code></strong> consistent with UDUNITS; there is no default value. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_dimensional_vertical_coordinate" target="_blank" rel="noopener" title="Section 4.3.1: Dimensional Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.1</span><span class="visually-hidden">: Dimensional Vertical Coordinate</span></a>
+For units of pressure, the most commonly used of these include <strong><code>bar</code></strong>, <strong><code>millibar</code></strong>, <strong><code>decibar</code></strong>, <strong><code>atmosphere (atm)</code></strong>, <strong><code>pascal (Pa)</code></strong>, and <strong><code>hPa</code></strong>; for units of length, <strong><code>meter (metre, m)</code></strong>, and <strong><code>kilometer (km)</code></strong>.</p>
+</div>
+<div class="paragraph">
+<p>For example, if an oceanographic dataset encodes the depth of the surface as 0 and the depth of 1000 meters as 1000 then the axis would use attributes as follows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>axis_name:units = "meters" ;
+axis_name:positive = "down" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If, on the other hand, the depth of 1000 meters were represented as -1000 then the value of the <strong><code>positive</code></strong> attribute would be <strong><code>up</code></strong>. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3: Vertical (Height or Depth) Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3</span><span class="visually-hidden">: Vertical (Height or Depth) Coordinate</span></a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_parametric_vertical_coordinates"><a class="anchor" href="#_parametric_vertical_coordinates"></a>Parametric vertical coordinates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong><code>standard_name</code></strong> of the parametric vertical coordinate variable identifies its definition. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-vertical-coordinate" target="_blank" rel="noopener" title="Section 4.3.3: Parametric Vertical Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.3.3</span><span class="visually-hidden">: Parametric Vertical Coordinate</span></a>
+The <strong><code>formula_terms</code></strong> attribute associates terms in the definition with variables in the dataset, and the <strong><code>computed_standard_name</code></strong> attribute supplies the <strong><code>standard_name</code></strong> of the computed vertical coordinate values.
+The use of these attributes is not required, but is strongly recommended.
+Information about the vertical datum may be stored in a <a href="crs.html" class="xref page">grid mapping variable</a>.</p>
+</div>
+<div id="atm-sigma-coord-ex" class="exampleblock">
+<div class="title">Example X.X. Atmosphere sigma coordinate</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>float lev(lev) ;
+  lev:long_name = "sigma at layer midpoints" ;
+  lev:positive = "down" ;
+  lev:standard_name = "atmosphere_sigma_coordinate" ;
+  lev:formula_terms = "sigma: lev ps: PS ptop: PTOP" ;
+  lev:computed_standard_name = "air_pressure" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In this example the <strong><code>standard_name</code></strong> value <strong><code>atmosphere_sigma_coordinate</code></strong> identifies the following definition from <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#parametric-v-coord" target="_blank" rel="noopener" title="Appendix D: Parametric Vertical Coordinates"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>D</span><span class="visually-hidden">: Parametric Vertical Coordinates</span></a> which specifies how to compute pressure at gridpoint <strong><code>(n,k,j,i)</code></strong> where <strong><code>j</code></strong> and <strong><code>i</code></strong> are horizontal indices, <strong><code>k</code></strong> is a vertical index, and <strong><code>n</code></strong> is a time index:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>p(n,k,j,i) = ptop + sigma(k)*(ps(n,j,i)-ptop)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <strong><code>formula_terms</code></strong> attribute associates the variable <strong><code>lev</code></strong> with the term <strong><code>sigma</code></strong>, the variable <strong><code>PS</code></strong> with the term <strong><code>ps</code></strong>, and the variable <strong><code>PTOP</code></strong> with the term <strong><code>ptop</code></strong>.
+Thus the pressure at gridpoint <strong><code>(n,k,j,i)</code></strong> would be calculated by</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>p(n,k,j,i) = PTOP + lev(k)*(PS(n,j,i)-PTOP)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>computed_standard_name</code> attribute indicates that the values in variable <code>p</code> would have a <code>standard_name</code> of <code>air_pressure</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="bounds"><a class="anchor" href="#bounds"></a>Bounds of parametric vertical coordinates</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If a parametric coordinate variable with a <strong><code>formula_terms</code></strong> attribute also has a <strong><code>bounds</code></strong> attribute, its boundary variable must have a <strong><code>formula_terms</code></strong> attribute too. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#boundaries-and-formula-terms" target="_blank" rel="noopener" title="Section 7.1.4: Boundaries and Formula Terms"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1.4</span><span class="visually-hidden">: Boundaries and Formula Terms</span></a>
+The same terms appear in both, but for any term that depends on the vertical dimension the variable names differ from those in the <strong><code>formula_terms</code></strong> attribute of the coordinate variable itself, because the boundary variables for formula terms are two-dimensional.</p>
+</div>
+<div class="paragraph">
+<p>Whenever a <strong><code>formula_terms</code></strong> attribute is attached to a boundary variable, the formula terms may additionally be identified using a second method: variables appearing in the vertical coordinates' <strong><code>formula_terms</code></strong> may be declared to be coordinate, scalar coordinate or auxiliary coordinate variables, with <strong><code>bounds</code></strong> attributes that identify their boundary variables.
+In that case, the <strong><code>bounds</code></strong> attribute of a formula terms variable must be consistent with the <strong><code>formula_terms</code></strong> attribute of the boundary variable.
+Software digesting datasets constructed prior to version 1.7 may have to rely in some cases on the first method and in other cases on the second; starting from version 1.7, the first method is sufficient. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#boundaries-and-formula-terms" target="_blank" rel="noopener" title="Section 7.1.4: Boundaries and Formula Terms"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1.4</span><span class="visually-hidden">: Boundaries and Formula Terms</span></a></p>
+</div>
+<div id="specifying-formula_terms-ex" class="exampleblock">
+<div class="title">Example X.X. Specifying <strong><code>formula_terms</code></strong> when a parametric coordinate variable has bounds.</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>float eta(eta) ;
+   eta:long_name = "eta at full levels" ;
+   eta:positive = "down" ;
+   eta:standard_name = " atmosphere_hybrid_sigma_pressure_coordinate" ;
+   eta:formula_terms = "a: A b: B ps: PS p0: P0" ;
+   eta:bounds="eta_bnds" ;
+ float eta_bnds(eta, 2) ;
+   eta_bnds:formula_terms = "a: A_bnds b: B_bnds ps: PS p0: P0" ; // This attribute is mandatory
+ float A(eta) ;
+   A:long_name = "'a' coefficient for vertical coordinate at full levels" ;
+   A:units = "Pa" ;
+   A:bounds = "A_bnds" ; // This attribute is included for the optional second method
+ float B(eta) ;
+   B:long_name = "'b' coefficient for vertical coordinate at full levels" ;
+   B:units = "1" ;
+   B:bounds = "B_bnds" ; // This attribute is included for the optional second method
+ float A_bnds(eta, 2) ;
+ float B_bnds(eta, 2) ;
+ float PS(lat, lon) ;
+   PS:units = "Pa" ;
+ float P0 ;
+   P0:units = "Pa" ;
+ float temp(eta, lat, lon) ;
+   temp:standard_name = "air_temperature" ;
+   temp:units = "K";
+   temp:coordinates = "A B" ; // This attribute is included for the optional second method</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

@@ -84,7 +84,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -112,7 +142,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -136,7 +196,7 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="../zarr/coordinates.html">Coordinate systems</a>
+    <a class="nav-link" href="../zarr/coordinates.html">Coordinate system</a>
   </li>
 </ul>
   </li>
@@ -191,7 +251,7 @@
 <p><a href="../../semantics/datatypes.html" class="xref page">Conventions</a></p>
 </div>
 <div class="paragraph">
-<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_data_types" target="_blank" rel="noopener" title="Section 2.2: Data Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">2.2</span><span class="visually-hidden">: Data Types</span></a></p>
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_data_types" target="_blank" rel="noopener" title="Section 2.2: Data Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>2.2</span><span class="visually-hidden">: Data Types</span></a></p>
 </div>
 <div class="paragraph">
 <p>The data types of the CF conventions are stored in the netCDF data types given in the table below.</p>
@@ -261,7 +321,7 @@ The trailing dimension of a <code>char</code> array must be large enough for the
 </div>
 <div class="paragraph">
 <p>Before version 1.12, CF did not require UTF-8 encoding, and did not provide or endorse any convention to record what encoding was used.
-However, if the text string is stored in a <strong><code>char</code></strong> variable, the encoding might be recorded by the <strong><code>_Encoding</code></strong> attribute, although this is not a CF or NUG convention.</p>
+However, if the text string is stored in a <strong><code>char</code></strong> variable, the encoding might be recorded by the <strong><code>_Encoding</code></strong> attribute, although this is not a CF convention.</p>
 </div>
 <div class="paragraph">
 <p>An <em>n</em>-dimensional array of strings may be implemented as a variable or an attribute of type <strong><code>string</code></strong> with <em>n</em> dimensions (only <em>n</em>=1 is allowed for an attribute) or as a variable of type <strong><code>char</code></strong> with <em>n</em>+1 dimensions, where the most rapidly varying dimension (the last dimension in CDL order) is large enough to contain the longest string in the variable.
@@ -296,7 +356,7 @@ variables:
 <h2 id="packed-data"><a class="anchor" href="#packed-data"></a>Packed data</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#packed-data" target="_blank" rel="noopener" title="Section 8.1: Packed Data"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">8.1</span><span class="visually-hidden">: Packed Data</span></a></p>
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#packed-data" target="_blank" rel="noopener" title="Section 8.1: Packed Data"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>8.1</span><span class="visually-hidden">: Packed Data</span></a></p>
 </div>
 <div class="paragraph">
 <p>At the current time the netCDF interface does not provide for packing data.
@@ -325,7 +385,7 @@ See section 2.5.1 "Missing data, valid and actual range of data" for a discussio
 <h2 id="quantization"><a class="anchor" href="#quantization"></a>Quantization</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#lossy-compression-via-quantization" target="_blank" rel="noopener" title="Section 8.4: Lossy Compression via Quantization"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section">8.4</span><span class="visually-hidden">: Lossy Compression via Quantization</span></a></p>
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#lossy-compression-via-quantization" target="_blank" rel="noopener" title="Section 8.4: Lossy Compression via Quantization"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>8.4</span><span class="visually-hidden">: Lossy Compression via Quantization</span></a></p>
 </div>
 <div class="paragraph">
 <p>The CF conventions of this section define a metadata framework to record quantization properties alongside quantized floating-point data variables.
@@ -431,7 +491,7 @@ Since the netCDF library did not perform the quantization, there is no system-de
 <div class="paragraph">
 <p>The netCDF C and Fortran libraries can directly invoke BitRound, BitGroom, and Granular BitRound (<a href="https://doi.org/10.5065/D6H70CW6" target="_blank" rel="noopener">NetCDF</a>).
 The netCDF library attaches a long, system-defined attribute to every data variable that it quantizes, such as <strong><code>_QuantizeBitRoundNumberOfSignificantBits = 9</code></strong> in <a href="#example-quantization-nsb-libnetcdf">Quantization performed by BitRound algorithm in libnetcdf</a>.
-The leading underscore indicates that the netCDF library wrote this attribute (<a href="https://docs.unidata.ucar.edu/nug/current/index.html" target="_blank" rel="noopener">NUG</a>).
+The leading underscore indicates that the netCDF library wrote this attribute (<a href="https://docs.unidata.ucar.edu/nug/current/index.html" target="_blank" rel="noopener">netCDF documentation</a>).
 Any variable that has the library-defined attribute must, in addition, contain the corresponding CF metadata.
 <a href="#example-quantization-nsd-multiple-variables-nco">Quantization performed by Granular BitRound algorithm in NCO</a> shows how the CF metadata might appear for other (non-netCDF library) implementations of quantization algorithms.</p>
 </div>

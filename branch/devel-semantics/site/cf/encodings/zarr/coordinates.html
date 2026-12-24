@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Coordinate systems :: CF Metadata Conventions (semantics dev branch)</title>
+    <title>Coordinate system :: CF Metadata Conventions (semantics dev branch)</title>
     <meta name="generator" content="Antora 3.2.2">
     <link rel="stylesheet" href="../../../_/css/site.css">
 <link rel="stylesheet" href="../../../_/css/site-extra.css">
@@ -84,7 +84,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -112,7 +142,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="../netcdf/coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../netcdf/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../netcdf/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -136,7 +196,7 @@
 </ul>
   </li>
   <li class="nav-item is-current-page" data-depth="3">
-    <a class="nav-link" href="coordinates.html">Coordinate systems</a>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
   </li>
 </ul>
   </li>
@@ -173,7 +233,7 @@
     <li><a href="../../index.html">CF Metadata Conventions</a></li>
     <li><a href="../index.html">Part II: Encodings</a></li>
     <li><a href="index.html">Zarr</a></li>
-    <li><a href="coordinates.html">Coordinate systems</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
   </ul>
 </nav>
 <div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/encodings/zarr/coordinates.adoc">Edit this Page</a></div>
@@ -183,8 +243,68 @@
   <div class="toc-menu"></div>
 </aside>
 <article class="doc">
-<h1 class="page">Coordinate systems</h1>
-
+<h1 class="page">Coordinate system</h1>
+<div class="paragraph">
+<p>The terms of <a href="../../semantics/coordinates.html#terms" class="xref page">Part I</a> correspond to the following Zarr constructs.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Draft. Only the terms that Zarr v3 itself defines are given; the encoding of coordinates, bounds and coordinate reference systems has yet to be written.
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Part I</th>
+<th class="tableblock halign-left valign-top">Zarr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#data-variable" class="xref page">data variable</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An array, with its attributes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#axis" class="xref page">axis</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An axis of the array, optionally named in its <strong><code>dimension_names</code></strong>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#size" class="xref page">size</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The entry for that axis in the <strong><code>shape</code></strong> of the array.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#coordinate" class="xref page">coordinate</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>To be defined.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#coordinate-tuple" class="xref page">coordinate tuple</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>To be defined.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#cell" class="xref page">cell</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>To be defined.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#boundaries" class="xref page">boundaries</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>To be defined.</em></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="../../semantics/coordinates.html#crs" class="xref page">coordinate reference system</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>To be defined.</em></p></td>
+</tr>
+</tbody>
+</table>
 </article>
   </div>
 </main>

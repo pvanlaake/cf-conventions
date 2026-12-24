@@ -84,7 +84,37 @@
 </ul>
   </li>
   <li class="nav-item is-current-page" data-depth="2">
-    <a class="nav-link" href="coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -112,7 +142,37 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="../encodings/netcdf/coordinates.html">Coordinate systems</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../encodings/netcdf/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../encodings/netcdf/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -136,7 +196,7 @@
 </ul>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="../encodings/zarr/coordinates.html">Coordinate systems</a>
+    <a class="nav-link" href="../encodings/zarr/coordinates.html">Coordinate system</a>
   </li>
 </ul>
   </li>
@@ -172,7 +232,7 @@
   <ul>
     <li><a href="../index.html">CF Metadata Conventions</a></li>
     <li><a href="index.html">Part I: Conventions</a></li>
-    <li><a href="coordinates.html">Coordinate systems</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
   </ul>
 </nav>
 <div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/semantics/coordinates.adoc">Edit this Page</a></div>
@@ -183,7 +243,270 @@
 </aside>
 <article class="doc">
 <h1 class="page">Coordinate systems</h1>
-
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>A data variable holds the values of one quantity, such as air temperature, together with the metadata that describe them. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-CF-data-model" target="_blank" rel="noopener" title="Appendix I: The CF data model"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>I</span><span class="visually-hidden">: The CF data model</span></a>
+Its values form an <em>n</em>-dimensional array: they are arranged along the <em>n</em> axes of the array, and each value has a position along every axis.
+The purpose of CF is that each of these values can be located in space (relative to earth-based coordinates) and time. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_goals" target="_blank" rel="noopener" title="Section 1.1: Goals"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>1.1</span><span class="visually-hidden">: Goals</span></a>
+The terms below describe how; this Part I uses each of them with this one meaning.</p>
+</div>
+<div class="paragraph">
+<p>The information on this page is informative: the conventions are stated in the topics.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="terms"><a class="anchor" href="#terms"></a>Terms used in Part I</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Term</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="data-variable"></a>data variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The values of one quantity, arranged as an <em>n</em>-dimensional array, with the metadata that describe them.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="axis"></a>axis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An independent direction along which the values of a data variable are arranged, of which there are <em>n</em> to the array of a data variable.
+The positions along an axis are numbered from 0 to <em>size - 1</em>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="size"></a>size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of positions along an axis.
+The sizes of all the axes of a data variable together form its shape.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="coordinate"></a>coordinate</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The value of one quantity on an axis, such as latitude or time, that locates a position along an axis of a data variable.
+A coordinate may vary along a single axis, or it may span several axes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="coordinate-tuple"></a>coordinate tuple</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <em>n</em> coordinate values that locate one data value: one value for each axis of the data variable, taken from a set of coordinates.
+A data variable may have more than one such set, each giving its own coordinate tuple for the same datavalue.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="cell"></a>cell</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The extent in time and space, or in another quantity, that a value in a data variable represents.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="boundaries"></a>boundaries</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The vertices of a cell that define its extent.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="crs"></a>coordinate reference system (CRS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The reference frame that relates coordinate tuples to locations on, above or below the Earth, or in time.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each encoding may have its own terms for these concepts; the pages of each encoding list them.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Part I does not use the word <em>dimension</em>.
+In CF-1.13 it means, depending on the context, a netCDF dimension, an axis of a data variable, or the number of axes; and in OGC standards it means the number of axes.
+In Part II for the netCDF encoding it is used in the same way as in CF-1.13.
+Part I says <em>axis</em> for the direction and <em>size</em> for its number of positions.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="hypercube"><a class="anchor" href="#hypercube"></a>Axes, sizes and coordinates</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="../_images/coordinates-hypercube.svg" alt="A data variable drawn in perspective as a box of 5 by 3 by 4 cells. Longitude (axis X, size 5) runs to the right and latitude (axis Y, size 3) to the back, together forming the horizontal plane; time (axis T, size 4) runs upwards. Along each edge the positions are numbered from 0 and labelled with their coordinate values. One cell on the top layer, at index 3, 1, 1, is highlighted; its coordinate tuple is 4 January 12:00, 41.5 degrees north, 11.5 degrees east.">
+</div>
+</div>
+<div class="paragraph">
+<p>A data variable is an <em>n</em>-dimensional array of values, having <em>n</em> axes.
+Each of its axes has a size, and the sizes together form the shape of the array: the example has the shape <strong><code>(4, 3, 5)</code></strong> and holds 60 values.
+A position along an axis is just a number; it is the coordinate that says where that position is, for instance at 11.5 °E.
+The coordinate tuple of the highlighted value, <strong><code>(4 Jan 12:00, 41.5 °N, 11.5 °E)</code></strong>, takes one value from each of the three coordinates.</p>
+</div>
+<div class="paragraph">
+<p>Coordinates are commonly used to locate the data in space and time, but they may be provided for any other continuous quantity, such as wavelength or density, or for a discrete category, such as area type or ensemble member. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-types" target="_blank" rel="noopener" title="Section 4: Coordinate Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4</span><span class="visually-hidden">: Coordinate Types</span></a></p>
+</div>
+<div class="paragraph">
+<p>Four types of coordinate receive special treatment in CF: latitude, longitude, vertical and time. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-types" target="_blank" rel="noopener" title="Section 4: Coordinate Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4</span><span class="visually-hidden">: Coordinate Types</span></a>
+The axes along which they vary can be identified as <strong><code>X</code></strong> (longitude, or more generally horizontal), <strong><code>Y</code></strong> (latitude, or horizontal), <strong><code>Z</code></strong> (vertical) and <strong><code>T</code></strong> (time). <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-types" target="_blank" rel="noopener" title="Section 4: Coordinate Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4</span><span class="visually-hidden">: Coordinate Types</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-system" target="_blank" rel="noopener" title="Section 5: Coordinate Systems and Domain"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5</span><span class="visually-hidden">: Coordinate Systems and Domain</span></a>
+Each of these identifications applies to at most one axis of a data variable.
+A data variable may still have several axes whose coordinates are times, as in the output of a weather forecast with both a reference time and a forecast period, but only one of them is the <strong><code>T</code></strong> axis.</p>
+</div>
+<div class="paragraph">
+<p>An axis may have a size of one.
+It then has a single position, such as a height of 2 m for air temperature, and that position has a coordinate like any other. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#scalar-coordinate-variables" target="_blank" rel="noopener" title="Section 5.7: Scalar Coordinate Variables"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.7</span><span class="visually-hidden">: Scalar Coordinate Variables</span></a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="axis-order"><a class="anchor" href="#axis-order"></a>Order of the axes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document writes the axes of a data variable in row-major order, as in the CDL notation used in its examples: the last axis varies most rapidly.
+Air temperature on the grid above is thus written as</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">tas(time, latitude, longitude)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>with longitude varying most rapidly, and its shape <strong><code>(4, 3, 5)</code></strong> is given in the same order.
+The spatiotemporal axes are written in the relative order <strong><code>T</code></strong>, <strong><code>Z</code></strong>, <strong><code>Y</code></strong>, <strong><code>X</code></strong>, with any other axes before them, as in <strong><code>ta(realization, time, pressure, latitude, longitude)</code></strong> for air temperature from an ensemble of model runs. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#dimensions" target="_blank" rel="noopener" title="Section 2.4: Dimensions"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>2.4</span><span class="visually-hidden">: Dimensions</span></a></p>
+</div>
+<div class="paragraph">
+<p>Row-major order is preferred for storing the data as well, but it is not required.
+Where it performs better, the data may be stored in column-major order, in which the first axis varies most rapidly: the values of <strong><code>tas(time, latitude, longitude)</code></strong> are then stored with time varying most rapidly, which suits reading long time series at single locations.
+The data variable, and the way it is written in this document, are the same in either case; each encoding records how the stored values are ordered. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coards-relationship" target="_blank" rel="noopener" title="Section 1.5: Relationship to the COARDS Conventions"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>1.5</span><span class="visually-hidden">: Relationship to the COARDS Conventions</span></a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="curvilinear"><a class="anchor" href="#curvilinear"></a>Coordinates spanning several axes</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="../_images/coordinates-curvilinear.svg" alt="A model grid of 5 by 3 cells drawn over lines of latitude and longitude. The grid lines are curved and rotated relative to the lines of latitude and longitude, so latitude and longitude change along both axes of the grid.">
+</div>
+</div>
+<div class="paragraph">
+<p>The axes of a data variable need not follow lines of latitude and longitude.
+On the grid of many ocean and atmosphere models, for instance, latitude and longitude change along both horizontal axes, so each of them is a coordinate that spans both axes.
+The axes may have coordinates of their own as well, such as the x and y of a map projection. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_two_dimensional_latitude_longitude_coordinate_variables" target="_blank" rel="noopener" title="Section 5.2: Two-Dimensional Latitude, Longitude, Coordinate Variables"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.2</span><span class="visually-hidden">: Two-Dimensional Latitude, Longitude, Coordinate Variables</span></a>
+Each data value can then be located in two ways: by the tuple <strong><code>(time, y, x)</code></strong>, using the projection coordinates, or by the tuple <strong><code>(time, latitude, longitude)</code></strong>.
+Both tuples have one value for each axis; they differ only in the coordinates they are taken from.
+Each such set of coordinates is a coordinate system of the data variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-CF-data-model" target="_blank" rel="noopener" title="Appendix I: The CF data model"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>I</span><span class="visually-hidden">: The CF data model</span></a></p>
+</div>
+<div class="paragraph">
+<p>A coordinate that varies along a single axis, and whose values are numeric, never missing and strictly monotonic, identifies each position along that axis by its value, and each value by its position. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-CF-data-model" target="_blank" rel="noopener" title="Appendix I: The CF data model"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>I</span><span class="visually-hidden">: The CF data model</span></a>
+The coordinates of the box above are all of this kind.
+Other coordinates, such as latitude and longitude on this grid, still locate every value, but a single coordinate value no longer picks out one position.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="cells"><a class="anchor" href="#cells"></a>Cells and bounds</h2>
+<div class="sectionbody">
+<div class="imageblock">
+<div class="content">
+<img src="../_images/coordinates-cell.svg" alt="Left: the horizontal cell from the box above, a square with its coordinates 11.5 degrees east, 41.5 degrees north at the centre and its four vertices at 11 and 12 degrees east, 41 and 42 degrees north, surrounded by dashed neighbouring cells. Right: the same cell along the time axis, an interval from 4 January 00:00 to 5 January 00:00 with the coordinate 4 January 12:00 inside it.">
+</div>
+</div>
+<div class="paragraph">
+<p>The coordinates locate the gridpoints; the boundaries describe the extents of the cells. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-types" target="_blank" rel="noopener" title="Section 4: Coordinate Types"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4</span><span class="visually-hidden">: Coordinate Types</span></a>
+Along a single axis a cell has two vertices, its start and end; a horizontal cell, like the one in the diagram, has more.</p>
+</div>
+<div class="paragraph">
+<p>Without boundaries, nothing can be assumed about the location or extent of the cells. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#cell-boundaries" target="_blank" rel="noopener" title="Section 7.1: Cell Boundaries"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>7.1</span><span class="visually-hidden">: Cell Boundaries</span></a>
+A daily mean located at 4 January 12:00 could represent the 24 hours around that time, the 24 hours prior to the indicated time, the calendar day, or something else entirely: only the boundaries say which.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="reference-systems"><a class="anchor" href="#reference-systems"></a>Coordinate reference systems</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Coordinate values are numbers.
+A coordinate reference system (CRS) says what those numbers mean on the Earth or in time: the reference frame that defines their origin, and how they convert to other coordinates, as from the x and y of a map projection to latitude and longitude. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-CF-data-model" target="_blank" rel="noopener" title="Appendix I: The CF data model"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>I</span><span class="visually-hidden">: The CF data model</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a></p>
+</div>
+<div class="paragraph">
+<p>The time coordinates have a reference system as well: the reference datetime in their units, such as <strong><code>days since 2000-01-01</code></strong>, and their calendar. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#time-coordinate" target="_blank" rel="noopener" title="Section 4.4: Time Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.4</span><span class="visually-hidden">: Time Coordinate</span></a>
+A CRS may declare, for instance, the figure of the Earth on which latitude and longitude are based, such as the WGS84 ellipsoid or a sphere. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
+Where none is given, the conventions do not say which one applies.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Study notes"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>These statements are implicit in CF-1.13 and are made explicit on this page:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>The coordinate tuple.</strong> CF-1.13 uses the term only once, for the order in which coordinate values are combined when a CRS is given in the CRS-WKT format. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
+Otherwise it states only the purpose, that "each value can be located in space (relative to earth-based coordinates) and time". <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#_goals" target="_blank" rel="noopener" title="Section 1.1: Goals"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>1.1</span><span class="visually-hidden">: Goals</span></a>
+The CF data model comes closest with its coordinate systems, each "constructed from a subset of the dimension and auxiliary coordinate constructs". <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-CF-data-model" target="_blank" rel="noopener" title="Appendix I: The CF data model"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>I</span><span class="visually-hidden">: The CF data model</span></a></p>
+</li>
+<li>
+<p><strong>At most one axis each for X, Y, Z and T.</strong> CF-1.13 states this only for the netCDF <code>axis</code> attribute: "there must be no more than one <code>axis</code> attribute for <code>X</code> for any data variable". <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#coordinate-system" target="_blank" rel="noopener" title="Section 5: Coordinate Systems and Domain"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5</span><span class="visually-hidden">: Coordinate Systems and Domain</span></a></p>
+</li>
+<li>
+<p><strong>The time reference is part of a CRS.</strong> CF-1.13 describes it under the <code>units</code> and <code>calendar</code> attributes of time coordinates; the data model does not include it in the coordinate reference construct. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#time-coordinate" target="_blank" rel="noopener" title="Section 4.4: Time Coordinate"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>4.4</span><span class="visually-hidden">: Time Coordinate</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-CF-data-model" target="_blank" rel="noopener" title="Appendix I: The CF data model"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>I</span><span class="visually-hidden">: The CF data model</span></a></p>
+</li>
+<li>
+<p><strong>Without a reference system, the reference frame is unknown.</strong> CF-1.13 does not state a default; it only provides the means to declare one. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a></p>
+</li>
+<li>
+<p><strong>A size-one axis has a coordinate like any other.</strong> CF-1.13 describes this as an encoding convenience, the scalar coordinate variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#scalar-coordinate-variables" target="_blank" rel="noopener" title="Section 5.7: Scalar Coordinate Variables"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.7</span><span class="visually-hidden">: Scalar Coordinate Variables</span></a></p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="topics"><a class="anchor" href="#topics"></a>Topics</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="axes.html" class="xref page">Axes</a></p>
+</li>
+<li>
+<p><a href="axis-coordinates.html" class="xref page">Coordinates along one axis</a></p>
+</li>
+<li>
+<p><a href="multi-axis-coordinates.html" class="xref page">Coordinates spanning several axes</a></p>
+</li>
+<li>
+<p><a href="coordinate-systems.html" class="xref page">Coordinate systems and domain</a></p>
+</li>
+<li>
+<p><a href="latitude-longitude.html" class="xref page">Latitude and longitude</a></p>
+</li>
+<li>
+<p><a href="vertical.html" class="xref page">Vertical coordinates</a></p>
+</li>
+<li>
+<p><a href="time.html" class="xref page">Time coordinates</a></p>
+</li>
+<li>
+<p><a href="labels.html" class="xref page">Labels and alternative coordinates</a></p>
+</li>
+<li>
+<p><a href="crs.html" class="xref page">Coordinate reference systems</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
 </article>
   </div>
 </main>

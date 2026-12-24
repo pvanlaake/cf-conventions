@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Coordinate reference systems :: CF Metadata Conventions (semantics dev branch)</title>
+    <meta name="generator" content="Antora 3.2.2">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/site-extra.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">CF Metadata Conventions (semantics dev branch)</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cf" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../index.html">CF Metadata Conventions</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">CF Metadata Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../ifyouarenew.html">Getting started with the CF Conventions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/index.html">Part I: Conventions</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../semantics/coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../semantics/crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Part II: Encodings</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">netCDF</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="coordinates.html">Coordinate system</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axes.html">Axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="axis-coordinates.html">Coordinates along one axis</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="multi-axis-coordinates.html">Coordinates spanning several axes</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="coordinate-systems.html">Coordinate systems and domain</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="latitude-longitude.html">Latitude and longitude</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="vertical.html">Vertical coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="time.html">Time coordinates</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="labels.html">Labels and alternative coordinates</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="4">
+    <a class="nav-link" href="crs.html">Coordinate reference systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../zarr/index.html">Zarr</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../zarr/general.html">General topics</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/names.html">Naming conventions</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/identification.html">Identification of the dataset and its contents</a>
+  </li>
+  <li class="nav-item" data-depth="4">
+    <a class="nav-link" href="../zarr/datatypes.html">Data types</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../zarr/coordinates.html">Coordinate system</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../appendices/index.html">Appendices</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">CF Metadata Conventions</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../../index.html">CF Metadata Conventions</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">CF Metadata Conventions</a></li>
+    <li><a href="../index.html">Part II: Encodings</a></li>
+    <li><a href="index.html">netCDF</a></li>
+    <li><a href="coordinates.html">Coordinate system</a></li>
+    <li><a href="crs.html">Coordinate reference systems</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/pvanlaake/cf-conventions/edit/devel-semantics/site/modules/ROOT/pages/encodings/netcdf/crs.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Coordinate reference systems</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph part-link">
+<p><a href="../../semantics/crs.html" class="xref page">Conventions</a></p>
+</div>
+<div class="paragraph">
+<p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#use-of-the-crs-well-known-text-format" target="_blank" rel="noopener" title="Section 5.6.1: Use of the CRS Well-known Text Format"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6.1</span><span class="visually-hidden">: Use of the CRS Well-known Text Format</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-grid-mappings" target="_blank" rel="noopener" title="Appendix F: Grid Mappings"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>F</span><span class="visually-hidden">: Grid Mappings</span></a></p>
+</div>
+<div class="paragraph">
+<p>A coordinate reference system is a grid mapping variable, referenced by a data variable in its <strong><code>grid_mapping</code></strong> attribute. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
+A grid mapping variable provides the description of the mapping via a collection of attached attributes.
+It is of arbitrary type since it contains no data; its purpose is to act as a container for the attributes that define the mapping.
+The one attribute that all grid mapping variables must have is <strong><code>grid_mapping_name</code></strong>, which takes a string value that contains the mapping&#8217;s name.
+The other attributes that define a specific mapping depend on the value of <strong><code>grid_mapping_name</code></strong>. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-grid-mappings" target="_blank" rel="noopener" title="Appendix F: Grid Mappings"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>F</span><span class="visually-hidden">: Grid Mappings</span></a></p>
+</div>
+<div class="paragraph">
+<p>If no grid mapping variable is provided and the coordinate variables for a horizontal grid are not longitude and latitude, then the latitude and longitude coordinates must be supplied via the <strong><code>coordinates</code></strong> attribute. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
+A grid mapping variable may be needed when the coordinate variables for a horizontal grid are longitude and latitude, to identify their datum; the <strong><code>grid_mapping_name</code></strong> of <strong><code>latitude_longitude</code></strong> should be used in this case.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_grid_mapping_attribute"><a class="anchor" href="#_the_grid_mapping_attribute"></a>The grid_mapping attribute</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <strong><code>grid_mapping</code></strong> attribute is attached to data variables so that variables with different mappings may be present in a single dataset.
+It takes a string value with two possible formats. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>A single word, which names a grid mapping variable.
+Then 2D latitude and longitude coordinates for a projected coordinate reference system use the same geographic coordinate reference system (ellipsoid and prime meridian) as the projection is projected from.</p>
+</li>
+<li>
+<p>A blank-separated list of words <strong><code>&lt;gridMappingVariable&gt;: &lt;coordinatesVariable&gt; [&lt;coordinatesVariable&gt; &#8230;&#8203;] [&lt;gridMappingVariable&gt;: &lt;coordinatesVariable&gt;&#8230;&#8203;]</code></strong>, which identifies one or more grid mapping variables, and with each grid mapping associates one or more coordinate variables or auxiliary coordinate variables.
+This form is required to store coordinate information for more than one coordinate reference system.
+All coordinates and auxiliary coordinates of the data variable not named in the attribute are then unrelated to any grid mapping variable.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>In the second format, the order of the coordinate variables within a definition provides an explicit order for these coordinate value variables, which is used if they are to be combined into individual coordinate tuples.
+This order is only significant if <strong><code>crs_wkt</code></strong> is also specified within the referenced grid mapping variable. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a></p>
+</div>
+<div class="paragraph">
+<p>To associate the coordinate variables with the independent variables of the mapping, a <strong><code>standard_name</code></strong> is assigned to each coordinate variable; the appropriate values depend on the grid mapping. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-grid-mappings" target="_blank" rel="noopener" title="Appendix F: Grid Mappings"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>F</span><span class="visually-hidden">: Grid Mappings</span></a></p>
+</div>
+<div id="rotated-pole-grid-ex" class="exampleblock">
+<div class="title">Example X.X. Rotated pole grid</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  rlon = 128 ;
+  rlat = 64 ;
+  lev = 18 ;
+variables:
+  float T(lev,rlat,rlon) ;
+    T:long_name = "temperature" ;
+    T:units = "K" ;
+    T:coordinates = "lon lat" ;
+    T:grid_mapping = "rotated_pole" ;
+  char rotated_pole ;
+    rotated_pole:grid_mapping_name = "rotated_latitude_longitude" ;
+    rotated_pole:grid_north_pole_latitude = 32.5 ;
+    rotated_pole:grid_north_pole_longitude = 170. ;
+  float rlon(rlon) ;
+    rlon:long_name = "longitude in rotated pole grid" ;
+    rlon:units = "degrees" ;
+    rlon:standard_name = "grid_longitude";
+  float rlat(rlat) ;
+    rlat:long_name = "latitude in rotated pole grid" ;
+    rlat:units = "degrees" ;
+    rlat:standard_name = "grid_latitude";
+  float lev(lev) ;
+    lev:long_name = "pressure level" ;
+    lev:units = "hPa" ;
+  float lon(rlat,rlon) ;
+    lon:long_name = "longitude" ;
+    lon:units = "degrees_east" ;
+  float lat(rlat,rlon) ;
+    lat:long_name = "latitude" ;
+    lat:units = "degrees_north" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A CF compliant application can determine that rlon and rlat are longitude and latitude values in the rotated grid by recognizing the standard names <code>grid_longitude</code> and <code>grid_latitude</code>.
+Note that the units of the rotated longitude and latitude axes are given as <code>degrees</code>.
+This should prevent applications that identify coordinates by their units from mistaking the variables <code>rlon</code> and <code>rlat</code> to be actual longitude and latitude coordinates.
+The entries for these names in the standard name table indicate the appropriate sign conventions for the units of <code>degrees</code>.</p>
+</div>
+</div>
+</div>
+<div id="lambert-conformal-projection" class="exampleblock">
+<div class="title">Example X.X. Lambert conformal projection</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  y = 228 ;
+  x = 306 ;
+  time = 41 ;
+
+variables:
+  int Lambert_Conformal ;
+    Lambert_Conformal:grid_mapping_name = "lambert_conformal_conic" ;
+    Lambert_Conformal:standard_parallel = 25.0 ;
+    Lambert_Conformal:longitude_of_central_meridian = 265.0 ;
+    Lambert_Conformal:latitude_of_projection_origin = 25.0 ;
+  double y(y) ;
+    y:units = "km" ;
+    y:long_name = "y coordinate of projection" ;
+    y:standard_name = "projection_y_coordinate" ;
+  double x(x) ;
+    x:units = "km" ;
+    x:long_name = "x coordinate of projection" ;
+    x:standard_name = "projection_x_coordinate" ;
+  double lat(y, x) ;
+    lat:units = "degrees_north" ;
+    lat:long_name = "latitude coordinate" ;
+    lat:standard_name = "latitude" ;
+  double lon(y, x) ;
+    lon:units = "degrees_east" ;
+    lon:long_name = "longitude coordinate" ;
+    lon:standard_name = "longitude" ;
+  int time(time) ;
+    time:long_name = "forecast time" ;
+    time:units = "hours since 2004-06-23 22:00:00" ;
+    time:calendar = "standard" ;
+  float Temperature(time, y, x) ;
+    Temperature:units = "K" ;
+    Temperature:long_name = "Temperature @ surface" ;
+    Temperature:missing_value = 9999.0 ;
+    Temperature:coordinates = "lat lon" ;
+    Temperature:grid_mapping = "Lambert_Conformal" ;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An application can determine that <code>x</code> and <code>y</code> are the projection coordinates by recognizing the standard names <code>projection_x_coordinate</code> and <code>projection_y_coordinate</code>.
+The grid mapping variable <code>Lambert_Conformal</code> contains the mapping parameters as attributes, and is associated with the <code>Temperature</code> variable via its <code>grid_mapping</code> attribute.</p>
+</div>
+</div>
+</div>
+<div id="latitude-and-longitude-on-a-spherical-earth" class="exampleblock">
+<div class="title">Example X.X. Latitude and longitude on a spherical Earth</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  lat = 18 ;
+  lon = 36 ;
+variables:
+  double lat(lat) ;
+  double lon(lon) ;
+  float temp(lat, lon) ;
+    temp:long_name = "temperature" ;
+    temp:units = "K" ;
+    temp:grid_mapping = "crs" ;
+  int crs ;
+    crs:grid_mapping_name = "latitude_longitude"
+    crs:semi_major_axis = 6371000.0 ;
+    crs:inverse_flattening = 0 ;</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="latitude-and-longitude-on-the-wgs-1984-datum" class="exampleblock">
+<div class="title">Example X.X. Latitude and longitude on the WGS 1984 datum</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+  lat = 18 ;
+  lon = 36 ;
+variables:
+  double lat(lat) ;
+  double lon(lon) ;
+  float temp(lat, lon) ;
+    temp:long_name = "temperature" ;
+    temp:units = "K" ;
+    temp:grid_mapping = "crs" ;
+  int crs ;
+    crs:grid_mapping_name = "latitude_longitude";
+    crs:longitude_of_prime_meridian = 0.0 ;
+    crs:semi_major_axis = 6378137.0 ;
+    crs:inverse_flattening = 298.257223563 ;</pre>
+</div>
+</div>
+</div>
+</div>
+<div id="british-national-grid" class="exampleblock">
+<div class="title">Example X.X. British National Grid</div>
+<div class="content">
+<div class="listingblock">
+<div class="content">
+<pre>dimensions:
+    z = 100;
+    y = 100000 ;
+    x = 100000 ;
+  variables:
+    double x(x) ;
+      x:standard_name = "projection_x_coordinate" ;
+      x:long_name = "Easting" ;
+      x:units = "m" ;
+    double y(y) ;
+      y:standard_name = "projection_y_coordinate" ;
+      y:long_name = "Northing" ;
+      y:units = "m" ;
+    double z(z) ;
+      z:standard_name = "height_above_reference_ellipsoid" ;
+      z:long_name = "height_above_osgb_newlyn_datum_masl" ;
+      z:units = "m" ;
+    double lat(y, x) ;
+      lat:standard_name = "latitude" ;
+      lat:units = "degrees_north" ;
+    double lon(y, x) ;
+      lon:standard_name = "longitude" ;
+      lon:units = "degrees_east" ;
+    float temp(z, y, x) ;
+      temp:standard_name = "air_temperature" ;
+      temp:units = "K" ;
+      temp:coordinates = "lat lon" ;
+      temp:grid_mapping = "crsOSGB: x y crsWGS84: lat lon" ;
+    float pres(z, y, x) ;
+      pres:standard_name = "air_pressure" ;
+      pres:units = "Pa" ;
+      pres:coordinates = "lat lon" ;
+      pres:grid_mapping = "crsOSGB: x y crsWGS84: lat lon" ;
+    int crsOSGB ;
+      crsOSGB:grid_mapping_name = "transverse_mercator";
+      crsOSGB:semi_major_axis = 6377563.396 ;
+      crsOSGB:inverse_flattening = 299.3249646 ;
+      crsOSGB:longitude_of_prime_meridian = 0.0 ;
+      crsOSGB:latitude_of_projection_origin = 49.0 ;
+      crsOSGB:longitude_of_central_meridian = -2.0 ;
+      crsOSGB:scale_factor_at_central_meridian = 0.9996012717 ;
+      crsOSGB:false_easting = 400000.0 ;
+      crsOSGB:false_northing = -100000.0 ;
+      crsOSGB:unit = "metre" ;
+    int crsWGS84 ;
+      crsWGS84:grid_mapping_name = "latitude_longitude";
+      crsWGS84:longitude_of_prime_meridian = 0.0 ;
+      crsWGS84:semi_major_axis = 6378137.0 ;
+      crsWGS84:inverse_flattening = 298.257223563 ;</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+To be migrated: the grid mappings and their attributes, and the <strong><code>crs_wkt</code></strong> attribute. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-grid-mappings" target="_blank" rel="noopener" title="Appendix F: Grid Mappings"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>F</span><span class="visually-hidden">: Grid Mappings</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#use-of-the-crs-well-known-text-format" target="_blank" rel="noopener" title="Section 5.6.1: Use of the CRS Well-known Text Format"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6.1</span><span class="visually-hidden">: Use of the CRS Well-known Text Format</span></a>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
