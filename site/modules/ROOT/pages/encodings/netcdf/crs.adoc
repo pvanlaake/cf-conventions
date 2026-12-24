@@ -2,14 +2,14 @@
 
 cfref:5.6[] cfref:5.6.1[] cfref:F[]
 
-A coordinate reference system is a grid mapping variable, referenced by a data variable in its **`grid_mapping`** attribute. cfref:5.6[]
+A coordinate reference system is contained ina _grid mapping variable_, referenced by a data variable in its **`grid_mapping`** attribute. cfref:5.6[]
 A grid mapping variable provides the description of the mapping via a collection of attached attributes.
 It is of arbitrary type since it contains no data; its purpose is to act as a container for the attributes that define the mapping.
 The one attribute that all grid mapping variables must have is **`grid_mapping_name`**, which takes a string value that contains the mapping's name.
 The other attributes that define a specific mapping depend on the value of **`grid_mapping_name`**. cfref:F[]
 
 If no grid mapping variable is provided and the coordinate variables for a horizontal grid are not longitude and latitude, then the latitude and longitude coordinates must be supplied via the **`coordinates`** attribute. cfref:5.6[]
-A grid mapping variable may be needed when the coordinate variables for a horizontal grid are longitude and latitude, to identify their datum; the **`grid_mapping_name`** of **`latitude_longitude`** should be used in this case.
+A grid mapping variable may be needed when the coordinate variables for a horizontal grid are longitude and latitude, to identify their reference frame; the **`grid_mapping_name`** of **`latitude_longitude`** should be used in this case.
 
 == The grid_mapping attribute
 
@@ -17,7 +17,7 @@ The **`grid_mapping`** attribute is attached to data variables so that variables
 It takes a string value with two possible formats. cfref:5.6[]
 
 . A single word, which names a grid mapping variable.
-Then 2D latitude and longitude coordinates for a projected coordinate reference system use the same geographic coordinate reference system (ellipsoid and prime meridian) as the projection is projected from.
+Then 2D latitude and longitude coordinates for a projected coordinate reference system use the same geographic reference frame (ellipsoid and prime meridian) as the projection is projected from.
 . A blank-separated list of words **`<gridMappingVariable>: <coordinatesVariable> [<coordinatesVariable> ...] [<gridMappingVariable>: <coordinatesVariable>...]`**, which identifies one or more grid mapping variables, and with each grid mapping associates one or more coordinate variables or auxiliary coordinate variables.
 This form is required to store coordinate information for more than one coordinate reference system.
 All coordinates and auxiliary coordinates of the data variable not named in the attribute are then unrelated to any grid mapping variable.
@@ -38,7 +38,7 @@ dimensions:
   rlat = 64 ;
   lev = 18 ;
 variables:
-  float T(lev,rlat,rlon) ;
+  float T(lev, rlat, rlon) ;
     T:long_name = "temperature" ;
     T:units = "K" ;
     T:coordinates = "lon lat" ;
@@ -66,8 +66,7 @@ variables:
     lat:units = "degrees_north" ;
 ----
 
-
-A CF compliant application can determine that rlon and rlat are longitude and latitude values in the rotated grid by recognizing the standard names `grid_longitude` and `grid_latitude`.
+A CF compliant application can determine that `rlon` and `rlat` are longitude and latitude values in the rotated grid by recognizing the standard names `grid_longitude` and `grid_latitude`.
 Note that the units of the rotated longitude and latitude axes are given as `degrees`.
 This should prevent applications that identify coordinates by their units from mistaking the variables `rlon` and `rlat` to be actual longitude and latitude coordinates.
 The entries for these names in the standard name table indicate the appropriate sign conventions for the units of `degrees`.
@@ -83,7 +82,6 @@ dimensions:
   y = 228 ;
   x = 306 ;
   time = 41 ;
-
 variables:
   int Lambert_Conformal ;
     Lambert_Conformal:grid_mapping_name = "lambert_conformal_conic" ;
@@ -174,7 +172,7 @@ variables:
 ====
 ----
 dimensions:
-    z = 100;
+    z = 100 ;
     y = 100000 ;
     x = 100000 ;
   variables:
@@ -218,7 +216,7 @@ dimensions:
       crsOSGB:false_northing = -100000.0 ;
       crsOSGB:unit = "metre" ;
     int crsWGS84 ;
-      crsWGS84:grid_mapping_name = "latitude_longitude";
+      crsWGS84:grid_mapping_name = "latitude_longitude" ;
       crsWGS84:longitude_of_prime_meridian = 0.0 ;
       crsWGS84:semi_major_axis = 6378137.0 ;
       crsWGS84:inverse_flattening = 298.257223563 ;

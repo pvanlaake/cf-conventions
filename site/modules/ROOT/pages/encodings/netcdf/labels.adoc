@@ -25,7 +25,7 @@ dimensions:
   lat = 5 ;
   lbl = 1 ;
 variables:
-  float n_heat_transport(time,lat,lbl) ;
+  float n_heat_transport(time, lat, lbl) ;
     n_heat_transport:units = "W" ;
     n_heat_transport:coordinates = "geo_region" ;
     n_heat_transport:standard_name = "northward_ocean_heat_transport" ;
@@ -64,12 +64,12 @@ variables:
     time:standard_name = "time" ;
     time:units = "days since 2019-01-01" ;
     time:calendar = "standard" ;
-  float abundance(time,taxon) ;
+  float abundance(time, taxon) ;
     abundance:standard_name = "number_concentration_of_biological_taxon_in_sea_water" ;
     abundance:coordinates = "taxon_lsid taxon_name" ;
-  char taxon_name(taxon,string80) ;
+  char taxon_name(taxon, string80) ;
     taxon_name:standard_name = "biological_taxon_name" ;
-  char taxon_lsid(taxon,string80) ;
+  char taxon_lsid(taxon, string80) ;
     taxon_lsid:standard_name = "biological_taxon_lsid" ;
 data:
   time = // 100 values ;
@@ -93,14 +93,14 @@ For such alternative coordinate variables, there are no mandatory attributes, bu
 Levels on a vertical axis may be described by both the physical coordinate and the ordinal model level number.
 
 ----
-float xwind(sigma,lat);
-  xwind:coordinates="model_level";
-float sigma(sigma); // physical height coordinate
-  sigma:long_name="sigma";
-  sigma:positive="down";
-int model_level(sigma); // model level number at each height
-  model_level:long_name="model level number";
-  model_level:positive="up";
+float xwind(sigma, lat) ;
+  xwind:coordinates = "model_level" ;
+float sigma(sigma) ; // physical height coordinate
+  sigma:long_name = "sigma" ;
+  sigma:positive = "down" ;
+int model_level(sigma) ; // model level number at each height
+  model_level:long_name = "model level number" ;
+  model_level:positive = "up" ;
 ----
 
 ====
