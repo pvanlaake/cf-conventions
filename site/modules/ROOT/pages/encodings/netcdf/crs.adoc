@@ -25,7 +25,10 @@ All coordinates and auxiliary coordinates of the data variable not named in the 
 In the second format, the order of the coordinate variables within a definition provides an explicit order for these coordinate value variables, which is used if they are to be combined into individual coordinate tuples.
 This order is only significant if **`crs_wkt`** is also specified within the referenced grid mapping variable. cfref:5.6[]
 
-To associate the coordinate variables with the independent variables of the mapping, a **`standard_name`** is assigned to each coordinate variable; the appropriate values depend on the grid mapping. cfref:5.6[] cfref:F[]
+In order to make use of a grid mapping to directly calculate latitude and longitude values it is necessary to associate the coordinate variables with the independent variables of the mapping.
+This is done by assigning a `standard_name` to the coordinate variable.
+The appropriate values of the `standard_name` depend on the grid mapping and are given in cfref:F[].
+
 
 [[rotated-pole-grid-ex]]
 [caption="Example X.X. "]

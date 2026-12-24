@@ -338,7 +338,3 @@ If no coordinate reference system is declared, the boundaries in latitude and lo
 === Multiple coordinate reference systems
 The coordinates of a data variable MAY be related to more than one coordinate reference system.
 Each coordinate is then related to no more than one of them.
-
-[#conv-crs-identification,depends="conv-crs-declare"]
-=== Coordinates of a projection
-To compute latitude and longitude from the coordinates of a map projection, the coordinates MUST be identified with the standard names given for that projection.
