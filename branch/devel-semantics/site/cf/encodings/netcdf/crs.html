@@ -254,7 +254,7 @@
 <p><a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#use-of-the-crs-well-known-text-format" target="_blank" rel="noopener" title="Section 5.6.1: Use of the CRS Well-known Text Format"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6.1</span><span class="visually-hidden">: Use of the CRS Well-known Text Format</span></a> <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#appendix-grid-mappings" target="_blank" rel="noopener" title="Appendix F: Grid Mappings"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> appendix </span><span class="cf-badge-section"><span aria-hidden="true">App </span>F</span><span class="visually-hidden">: Grid Mappings</span></a></p>
 </div>
 <div class="paragraph">
-<p>A coordinate reference system is a grid mapping variable, referenced by a data variable in its <strong><code>grid_mapping</code></strong> attribute. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
+<p>A coordinate reference system is contained ina <em>grid mapping variable</em>, referenced by a data variable in its <strong><code>grid_mapping</code></strong> attribute. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
 A grid mapping variable provides the description of the mapping via a collection of attached attributes.
 It is of arbitrary type since it contains no data; its purpose is to act as a container for the attributes that define the mapping.
 The one attribute that all grid mapping variables must have is <strong><code>grid_mapping_name</code></strong>, which takes a string value that contains the mapping&#8217;s name.
@@ -262,7 +262,7 @@ The other attributes that define a specific mapping depend on the value of <stro
 </div>
 <div class="paragraph">
 <p>If no grid mapping variable is provided and the coordinate variables for a horizontal grid are not longitude and latitude, then the latitude and longitude coordinates must be supplied via the <strong><code>coordinates</code></strong> attribute. <a class="cf-badge" href="https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html#grid-mappings-and-projections" target="_blank" rel="noopener" title="Section 5.6: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections"><span class="cf-badge-version">CF-1.13</span><span class="visually-hidden"> section </span><span class="cf-badge-section"><span aria-hidden="true">§</span>5.6</span><span class="visually-hidden">: Horizontal Coordinate Reference Systems, Grid Mappings, and Projections</span></a>
-A grid mapping variable may be needed when the coordinate variables for a horizontal grid are longitude and latitude, to identify their datum; the <strong><code>grid_mapping_name</code></strong> of <strong><code>latitude_longitude</code></strong> should be used in this case.</p>
+A grid mapping variable may be needed when the coordinate variables for a horizontal grid are longitude and latitude, to identify their reference frame; the <strong><code>grid_mapping_name</code></strong> of <strong><code>latitude_longitude</code></strong> should be used in this case.</p>
 </div>
 </div>
 </div>
@@ -277,7 +277,7 @@ It takes a string value with two possible formats. <a class="cf-badge" href="htt
 <ol class="arabic">
 <li>
 <p>A single word, which names a grid mapping variable.
-Then 2D latitude and longitude coordinates for a projected coordinate reference system use the same geographic coordinate reference system (ellipsoid and prime meridian) as the projection is projected from.</p>
+Then 2D latitude and longitude coordinates for a projected coordinate reference system use the same geographic reference frame (ellipsoid and prime meridian) as the projection is projected from.</p>
 </li>
 <li>
 <p>A blank-separated list of words <strong><code>&lt;gridMappingVariable&gt;: &lt;coordinatesVariable&gt; [&lt;coordinatesVariable&gt; &#8230;&#8203;] [&lt;gridMappingVariable&gt;: &lt;coordinatesVariable&gt;&#8230;&#8203;]</code></strong>, which identifies one or more grid mapping variables, and with each grid mapping associates one or more coordinate variables or auxiliary coordinate variables.
@@ -303,7 +303,7 @@ This order is only significant if <strong><code>crs_wkt</code></strong> is also 
   rlat = 64 ;
   lev = 18 ;
 variables:
-  float T(lev,rlat,rlon) ;
+  float T(lev, rlat, rlon) ;
     T:long_name = "temperature" ;
     T:units = "K" ;
     T:coordinates = "lon lat" ;
@@ -332,7 +332,7 @@ variables:
 </div>
 </div>
 <div class="paragraph">
-<p>A CF compliant application can determine that rlon and rlat are longitude and latitude values in the rotated grid by recognizing the standard names <code>grid_longitude</code> and <code>grid_latitude</code>.
+<p>A CF compliant application can determine that <code>rlon</code> and <code>rlat</code> are longitude and latitude values in the rotated grid by recognizing the standard names <code>grid_longitude</code> and <code>grid_latitude</code>.
 Note that the units of the rotated longitude and latitude axes are given as <code>degrees</code>.
 This should prevent applications that identify coordinates by their units from mistaking the variables <code>rlon</code> and <code>rlat</code> to be actual longitude and latitude coordinates.
 The entries for these names in the standard name table indicate the appropriate sign conventions for the units of <code>degrees</code>.</p>
@@ -348,7 +348,6 @@ The entries for these names in the standard name table indicate the appropriate 
   y = 228 ;
   x = 306 ;
   time = 41 ;
-
 variables:
   int Lambert_Conformal ;
     Lambert_Conformal:grid_mapping_name = "lambert_conformal_conic" ;
@@ -442,7 +441,7 @@ variables:
 <div class="listingblock">
 <div class="content">
 <pre>dimensions:
-    z = 100;
+    z = 100 ;
     y = 100000 ;
     x = 100000 ;
   variables:
@@ -486,7 +485,7 @@ variables:
       crsOSGB:false_northing = -100000.0 ;
       crsOSGB:unit = "metre" ;
     int crsWGS84 ;
-      crsWGS84:grid_mapping_name = "latitude_longitude";
+      crsWGS84:grid_mapping_name = "latitude_longitude" ;
       crsWGS84:longitude_of_prime_meridian = 0.0 ;
       crsWGS84:semi_major_axis = 6378137.0 ;
       crsWGS84:inverse_flattening = 298.257223563 ;</pre>
