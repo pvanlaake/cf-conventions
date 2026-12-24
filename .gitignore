@@ -16,3 +16,6 @@ node_modules/
 build/site/
 site/modules/ROOT/nav.html
 site/modules/ROOT/pages/**/*.html
+# pixi environments
+.pixi/*
+!.pixi/config.toml
